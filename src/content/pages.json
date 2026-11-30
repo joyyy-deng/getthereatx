@@ -93,7 +93,7 @@
       "intro": "Take our quick quiz to discover your commute style and get personalized travel recommendations.",
       "button": {
         "label": "Find My Commute Style",
-        "to": "#directory"
+        "to": "/resources/quiz"
       }
     },
     "title": "Resources",

@@ -12,9 +12,10 @@ const PAGE_NAMES: Record<string, PageName> = {
   '/community': 'community',
   '/resources': 'resources',
   '/resources/students': 'students',
+  '/resources/quiz': 'quiz',
 };
 
-export type PageName = 'home' | 'plan' | 'community' | 'resources' | 'students';
+export type PageName = 'home' | 'plan' | 'community' | 'resources' | 'students' | 'quiz';
 export type PageUrls = Record<PageName, string>;
 
 let pageUrls: PageUrls | null = null;

@@ -121,8 +121,8 @@ export function Home() {
           </h2>
           <div className="flex flex-col gap-6 lg:flex-row lg:gap-10">
             <ul className="m-0 flex list-none flex-col gap-6 p-0 lg:flex-1 lg:gap-8">
-              {/* Directory items tagged Happening in Austin (pages.json "featured", or in WordPress the
-                  "Show on Home" checkbox). A site opens in a new tab; a guide or event opens its page. */}
+              {/* The picked items (pages.json "featured"; in WordPress, Featured Posts), else Happening in
+                  Austin posts (happeningItems). A site opens in a new tab; a guide or event opens its page. */}
               {data.happening.map((item) => {
                 const a = item.action;
                 const cardClass =

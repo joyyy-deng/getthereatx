@@ -419,3 +419,55 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Commuter quiz: each question's answers rise in one after another (--rise-i is the
+   tile's place), and the result picture's animal lifts in over the skyline. */
+/* A wipe, not a fade, so the words are never see-through (axe checks contrast mid-animation). */
+@keyframes quiz-rise {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(12px); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
+.quiz-rise {
+  animation: quiz-rise 500ms var(--ease-glide) both;
+  animation-delay: calc(var(--rise-i, 0) * 50ms);
+}
+@keyframes quiz-art {
+  from { opacity: 0; transform: translate(-50%, 24px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.quiz-art {
+  animation: quiz-art 800ms var(--ease-glide) 150ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-rise,
+  .quiz-art {
+    animation: none;
+  }
+}
+
+/* Quiz question layout (Figma Q1–Q7). Phones: back link and count, progress, question,
+   answers, then the Next button at the bottom. 1024px and up: the question on the left
+   with progress and Back at the bottom; answers on the right with Next under them. */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas:
+    'back count'
+    'progress progress'
+    'title title'
+    'options options'
+    'next next';
+}
+@media (min-width: 1024px) {
+  .quiz-grid {
+    grid-template-columns: 457px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-areas:
+      'count options'
+      'title options'
+      '. options'
+      'progress next'
+      'back next';
+  }
+}

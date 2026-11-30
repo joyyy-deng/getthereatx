@@ -12,6 +12,7 @@ import {
   Places,
   PlanModes,
   PlanPreferences,
+  Quiz,
   ResourceList,
   Posts,
   Programs,
@@ -44,6 +45,7 @@ export const CONTENT_FILES = {
   'student-tabs': StudentTabs,
   'resource-modes': ResourceModeCards,
   personas: Personas,
+  quiz: Quiz,
   theme: Theme,
 } as const;
 

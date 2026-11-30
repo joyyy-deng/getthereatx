@@ -10,7 +10,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { ConnectCards, PageContent, ResourceList, Resources } from '../src/content/schema';
+import { ConnectCards, PageContent, Quiz, ResourceList, Resources } from '../src/content/schema';
 import { PROGRAM_TAG } from '../src/lib/directoryItems';
 
 const root = resolve(import.meta.dirname, '..');
@@ -20,6 +20,7 @@ const pictures = read('share-images.json') as Record<string, { src: string }>;
 const cards = ConnectCards.parse(read('connect-cards.json'));
 const registry = Resources.parse(read('resources.json'));
 const pages = PageContent.parse(read('pages.json'));
+const quiz = Quiz.parse(read('quiz.json'));
 
 /** Aliased tags (Carpool/vanpool) become the tag they count as, so WordPress has one term each. */
 const resolveTags = (tags: string[]) => [...new Set(tags.map((t) => list.tagAliases[t] ?? t))];
@@ -62,6 +63,13 @@ const seed = {
     const r = list.resources.find((x) => x.id === key);
     return r ? [{ url: ownSite(r.url), ...extra }] : [];
   }),
+  // The commute quiz's styles (quiz.json), for WP admin → Featured Posts, and each one's starting
+  // posts by slug ("post:<slug>" ids in quiz.json).
+  quizStyles: quiz.results.map((r) => ({
+    id: r.id,
+    name: r.name,
+    posts: r.posts.flatMap((id) => (id.startsWith('post:') ? [id.slice('post:'.length)] : [])),
+  })),
 };
 
 const out = resolve(root, 'wordpress/gtatx-tools/data/directory-seed.json');

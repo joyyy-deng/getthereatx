@@ -14,6 +14,7 @@ export {
   getPost,
   getPosts,
   getPrograms,
+  getQuiz,
   getResource,
   getResources,
   getResourceList,
@@ -24,6 +25,7 @@ export {
   getThemeNow,
   getWpDirectory,
   setWpDirectory,
+  setWpQuizPicks,
   isLive,
 } from './local';
 export type { BusLeg, DateRange, PostFilter, ResourceFilter } from './local';

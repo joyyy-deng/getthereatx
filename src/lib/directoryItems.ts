@@ -171,14 +171,27 @@ export function directoryEntries(d: DirectorySources): DirectoryItem[] {
   return [...guides, ...sites, ...programs.sort(byTitle), ...events];
 }
 
+/** The "Type of info" tag for how-tos and guides (the list's tag). */
+export const GUIDES_TAG = 'Howtos/guides';
+
+/** A blog post (prototype `post:…`, WordPress `wp:post-…`). Directory lists put them newest first. */
+export const isPostItem = (i: DirectoryItem) => i.id.startsWith('post:') || i.id.startsWith('wp:post-');
+
+/** The items picked by id, in the order picked; ids that are missing (unpublished, expired, deleted) drop out. */
+const pickedItems = (items: DirectoryItem[], ids: string[]) => ids.flatMap((id) => items.filter((i) => i.id === id));
+
 /**
  * Home's "See what's going on in Austin." photo cards: the items picked in `featured`
- * (directory ids, in that order), else the first `count` Happening in Austin items with a picture.
+ * (directory ids, in that order; Featured Posts in WordPress), else the newest blog posts
+ * tagged Happening in Austin that have a picture. If no post has that tag, other items
+ * tagged Happening in Austin (events, websites) with a picture, so the section is never empty.
  */
 export function happeningItems(items: DirectoryItem[], featured: string[], count = 2): DirectoryItem[] {
-  const picked = featured.flatMap((id) => items.filter((i) => i.id === id));
+  const picked = pickedItems(items, featured).filter((i) => i.photo);
   if (picked.length) return picked.slice(0, count);
-  return items.filter((i) => i.tags.includes(EVENT_TAG) && i.photo).slice(0, count);
+  const happening = items.filter((i) => i.tags.includes(EVENT_TAG) && i.photo);
+  const posts = happening.filter(isPostItem);
+  return (posts.length ? posts : happening).slice(0, count);
 }
 
 /** One "New to this?" row picked on Home: a directory id plus the short row name and optional overrides. */
@@ -191,11 +204,35 @@ export interface HomeGuidePick {
 }
 
 /**
- * Home's "New to this?" rows: the picked directory items in order (with their row names),
- * else every guide with "101" in its title, A–Z, named by its own title.
+ * Home's "New to this?" rows: the picked directory items in order (with their row names;
+ * Featured Posts in WordPress), else the `count` newest blog posts tagged How-tos / guides,
+ * each named by its own title.
  */
-export function newToThisItems(items: DirectoryItem[], picks: HomeGuidePick[]): { pick: HomeGuidePick; item: DirectoryItem }[] {
+export function newToThisItems(items: DirectoryItem[], picks: HomeGuidePick[], count = 5): { pick: HomeGuidePick; item: DirectoryItem }[] {
   const rows = picks.flatMap((pick) => items.filter((i) => i.id === pick.id).map((item) => ({ pick, item })));
   if (rows.length) return rows;
-  return items.filter((i) => i.id.startsWith('post:') && /\b101\b/.test(i.title)).map((item) => ({ pick: { id: item.id, title: item.title }, item }));
+  return items
+    .filter((i) => isPostItem(i) && i.tags.includes(GUIDES_TAG))
+    .slice(0, count)
+    .map((item) => ({ pick: { id: item.id, title: item.title }, item }));
+}
+
+/**
+ * A commute quiz result's posts (up to `count`): the ones picked for that style (Featured Posts
+ * in WordPress, quiz.json here), else the newest posts tagged with any of the style's "Ways of
+ * getting around" tags, else the newest How-tos / guides. Then, when the person said who they
+ * are (Student, Family…), posts with that "Who are you?" tag move to the front, otherwise in the
+ * same order. The first card is the best match.
+ */
+export function quizItems(
+  items: DirectoryItem[],
+  { picks, tags, who, count = 3 }: { picks: string[]; tags: string[]; who?: string; count?: number },
+): DirectoryItem[] {
+  const posts = items.filter(isPostItem);
+  let chosen = pickedItems(posts, picks);
+  if (!chosen.length) chosen = posts.filter((i) => i.tags.some((t) => tags.includes(t)));
+  if (!chosen.length) chosen = posts.filter((i) => i.tags.includes(GUIDES_TAG));
+  chosen = chosen.slice(0, count);
+  if (!who) return chosen;
+  return [...chosen.filter((i) => i.tags.includes(who)), ...chosen.filter((i) => !i.tags.includes(who))];
 }

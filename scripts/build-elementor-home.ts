@@ -90,8 +90,8 @@ const masthead = band(
 // ---------- 2. New to this? (Home.tsx: second <section>) ----------
 // Desktop: title + 400px card on the left, accordion on the right, 40 apart.
 // Phones and tablets: title, accordion, then the card.
-// The rows are the plugin's [gtatx_new_to_this] shortcode: posts and External resources with
-// "Show in 'New to this?'" ticked in WP admin (the starter import ticks the prototype's five).
+// The rows are the plugin's [gtatx_new_to_this] shortcode: the rows picked in WP admin → Featured Posts
+// (the starter import fills in the prototype's five), else the 5 newest How-tos / guides posts.
 const accordion = widget('shortcode', { shortcode: '[gtatx_new_to_this]' });
 
 const seeAll = (extra: Settings) =>
@@ -107,8 +107,8 @@ const guides = band({ ...pad(box(40, 48, 64, 48), box(32, 48, 40, 48), box(32, 2
 ]);
 
 // ---------- 3. See what's going on (Home.tsx: third <section>) ----------
-// The photo cards are the plugin's [gtatx_happening] shortcode: External resources, posts and events
-// with "Show on Home" ticked in WP admin (else the first Happening in Austin resources with a picture).
+// The photo cards are the plugin's [gtatx_happening] shortcode: the two picked in WP admin → Featured Posts,
+// else the newest posts tagged Happening in Austin with a picture (else other such items).
 const happening = widget('shortcode', { shortcode: '[gtatx_happening count="2"]' });
 
 const discover = band(

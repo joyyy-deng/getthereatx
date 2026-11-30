@@ -371,8 +371,8 @@ export const PageContent = z.object({
       /**
        * "New to this?" rows: Resources directory items by id ("post:transit-101", "list:drivetexas"),
        * in order. Each row shows the item's picture, line and link; `title` is the short row name.
-       * Empty = every guide with "101" in its title. In WordPress the "Show in 'New to this?'"
-       * checkbox does this ([gtatx_new_to_this], includes/directory.php).
+       * Empty = the 5 newest posts tagged How-tos / guides. In WordPress these are picked in
+       * WP admin → Featured Posts ([gtatx_new_to_this], includes/featured.php).
        */
       featured: z
         .array(
@@ -393,8 +393,8 @@ export const PageContent = z.object({
       title: Text,
       /**
        * Directory items shown as the photo cards, by their directory id ("list:<resource id>",
-       * "event:<id>", "post:<id>"). Empty = the first two Happening in Austin items with a picture.
-       * In WordPress the "Show on Home" checkbox does this ([gtatx_happening], includes/directory.php).
+       * "event:<id>", "post:<id>"). Empty = the newest posts tagged Happening in Austin with a picture
+       * (else other such items). In WordPress these are picked in WP admin → Featured Posts ([gtatx_happening]).
        */
       featured: z.array(z.string().min(1)).max(4).default([]),
       explore: LinkCard,
@@ -613,3 +613,95 @@ export const Posts = z.array(Post);
 export const Events = z.array(Event);
 export const Programs = z.array(Program);
 export const Alerts = z.array(Alert);
+
+/**
+ * The commuter quiz (Figma "Commute quiz" 965:1645), quiz.json. Each answer votes for
+ * results by id; the most votes wins (lib/quiz.ts). Question 1 asks who is getting
+ * around and votes for nothing.
+ */
+export const QuizModeId = z.enum(['walk', 'bike', 'transit', 'scooter', 'wheels', 'carpool']);
+export type QuizModeId = z.infer<typeof QuizModeId>;
+
+export const QuizMode = z.object({
+  id: QuizModeId,
+  label: z.string(),
+  sub: z.string(),
+  /** The Plan Your Trip card this way of getting around opens (`/plan?mode=`). */
+  planMode: z.string(),
+  /** Its "Ways of getting around" directory tags. With no posts picked for a style, its result shows the newest posts with any of these. */
+  tags: z.array(z.string()).min(1),
+  /** The animal, drawn at its Figma size in the 688 × 460 result picture. */
+  art: Img.extend({ width: z.number().positive(), height: z.number().positive() }),
+  /** Where the animal sits in its 150px "Meet the whole crew" tile (Figma px, desktop). */
+  crew: z.object({ left: z.number(), top: z.number(), width: z.number().positive() }),
+});
+export type QuizMode = z.infer<typeof QuizMode>;
+
+export const QuizResult = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string(),
+  mode: QuizModeId,
+  blurb: z.string(),
+  /** The other ways of getting around tagged MATCH in "Meet the whole crew" (Figma). */
+  matches: z.array(QuizModeId),
+  /**
+   * The posts picked for this style, best match first: directory ids ("post:<slug>"). In WordPress
+   * these come from WP admin → Featured Posts instead. Empty = the fallback (lib/directoryItems.ts quizItems).
+   */
+  posts: z.array(z.string()).max(3),
+});
+export type QuizResult = z.infer<typeof QuizResult>;
+
+export const Quiz = z
+  .object({
+    labels: z.object({
+      progress: z.string(),
+      backFirst: z.object({ label: z.string(), to: z.string() }),
+      back: z.string(),
+      next: z.string(),
+      finish: z.string(),
+      resultEyebrow: z.string(),
+      plan: z.string(),
+      retake: z.string(),
+      bestWays: z.string(),
+      bestMatch: z.string(),
+      crewTitle: z.string(),
+      match: z.string(),
+    }),
+    modes: z.array(QuizMode).min(1),
+    questions: z
+      .array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          options: z
+            .array(
+              z.object({
+                id: z.string(),
+                label: z.string(),
+                /** A "Who are you?" directory tag: the result puts posts with it first (question 1). */
+                tag: z.string().optional(),
+                votes: z.array(z.string()),
+              }),
+            )
+            .min(2),
+        }),
+      )
+      .min(1),
+    results: z.array(QuizResult).min(1),
+  })
+  .superRefine((q, ctx) => {
+    const results = new Set(q.results.map((r) => r.id));
+    const modes = new Set(q.modes.map((m) => m.id));
+    for (const question of q.questions)
+      for (const o of question.options)
+        for (const v of o.votes)
+          if (!results.has(v)) ctx.addIssue({ code: 'custom', message: `"${o.label}" votes for unknown result "${v}"` });
+    for (const r of q.results)
+      for (const m of [r.mode, ...r.matches])
+        if (!modes.has(m)) ctx.addIssue({ code: 'custom', message: `${r.name} uses mode "${m}", which is not in modes` });
+    for (const m of q.modes)
+      if (!q.results.some((r) => r.mode === m.id))
+        ctx.addIssue({ code: 'custom', message: `no result for mode "${m.id}" (its crew tile links to one)` });
+  });
+export type Quiz = z.infer<typeof Quiz>;

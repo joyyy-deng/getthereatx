@@ -12,6 +12,7 @@ import type {
   Place,
   PlanMode,
   PlanPreference,
+  Quiz,
   Post,
   Program,
   Resource,
@@ -54,6 +55,7 @@ const resourceModes = load('resource-modes');
 const personas = load('personas');
 const resourceList = load('resource-list');
 const theme = load('theme');
+const quiz = load('quiz');
 
 /** `?preview=1` shows drafts, so the future admin "Preview" button just works. */
 function isPreview(): boolean {
@@ -166,7 +168,10 @@ export interface BusLeg {
 }
 
 /** CapMetro routes for a trip, in riding order, plus a UT shuttle when one runs direct ([] when none is known). */
-export async function getBusRoutes(): Promise<(fromId: string, toId: string) => { legs: BusLeg[]; ut: BusLeg[] }> {
+export async function getBusRoutes(now = new Date()): Promise<(fromId: string, toId: string) => { legs: BusLeg[]; ut: BusLeg[] }> {
+  // Past the CapMetro schedule's end date the numbers may be wrong, so show none (cards keep time and cost).
+  const end = busRoutes.source.match(/to (\d{4})(\d{2})(\d{2})/);
+  if (end && now > new Date(`${end[1]}-${end[2]}-${end[3]}T23:59:59`)) return () => ({ legs: [], ut: [] });
   const legs = (numbers: string[] = []) => numbers.map((number) => ({ number, name: busRoutes.routes[number] ?? number }));
   return (fromId, toId) => ({
     legs: legs(busRoutes.trips[`${fromId}>${toId}`]),
@@ -214,6 +219,26 @@ export function setWpDirectory(raw: unknown): void {
 /** The directory from WordPress (resources, posts, events), or null to use the built-in list. */
 export async function getWpDirectory(): Promise<WpDirectory | null> {
   return wpDirectory;
+}
+
+/** Inside WordPress: each quiz style's posts from WP admin → Featured Posts ("post-12" ids), or null. */
+let wpQuizPicks: Record<string, string[]> | null = null;
+
+/** Called by the WordPress entry (src/wp/main.tsx) with window.gtatxTools.featured.quiz. */
+export function setWpQuizPicks(picks: unknown): void {
+  const ok = picks && typeof picks === 'object' && Object.values(picks).every((v) => Array.isArray(v) && v.every((x) => typeof x === 'string'));
+  if (ok) wpQuizPicks = picks as Record<string, string[]>;
+  else console.warn('GetThereATX: the quiz picks from WordPress did not match, using the built-in ones.', picks);
+}
+
+/**
+ * The commuter quiz: questions, results and labels (quiz.json). Inside WordPress each result's
+ * posts are the ones picked in Featured Posts (directory ids "wp:post-12"); none = the fallback.
+ */
+export async function getQuiz(): Promise<Quiz> {
+  if (!wpQuizPicks) return quiz;
+  const picks = wpQuizPicks;
+  return { ...quiz, results: quiz.results.map((r) => ({ ...r, posts: (picks[r.id] ?? []).map((id) => `wp:${id}`) })) };
 }
 
 /** Headings, intros and labels for every page (pages.json). */

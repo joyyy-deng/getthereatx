@@ -1071,5 +1071,60 @@
       "body": "Live road closures, construction and traffic conditions across Texas.",
       "linkLabel": "Check traffic & road conditions"
     }
+  ],
+  "quizStyles": [
+    {
+      "id": "shade-hopper",
+      "name": "The Shade Hopper",
+      "posts": [
+        "wishbone-bridge-poster",
+        "bikeshare-101",
+        "transit-101"
+      ]
+    },
+    {
+      "id": "breeze-chaser",
+      "name": "The Breeze Chaser",
+      "posts": [
+        "bike-infrastructure",
+        "bikeshare-101",
+        "how-to-put-your-bike-on-the-bus"
+      ]
+    },
+    {
+      "id": "window-seat-pro",
+      "name": "The Window Seat Pro",
+      "posts": [
+        "transit-etiquette-101",
+        "transit-101",
+        "how-to-put-your-bike-on-the-rail"
+      ]
+    },
+    {
+      "id": "curb-cruiser",
+      "name": "The Curb Cruiser",
+      "posts": [
+        "bike-infrastructure",
+        "bicycle-parking-and-theft",
+        "transit-101"
+      ]
+    },
+    {
+      "id": "sidewalk-surfer",
+      "name": "The Sidewalk Surfer",
+      "posts": [
+        "5-steps-of-a-helmet-fitting",
+        "bike-infrastructure",
+        "wishbone-bridge-poster"
+      ]
+    },
+    {
+      "id": "co-pilot",
+      "name": "The Co-Pilot",
+      "posts": [
+        "parent-back-to-school-transportation-guide",
+        "transit-101"
+      ]
+    }
   ]
 }

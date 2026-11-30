@@ -35,6 +35,14 @@ const TOOL_IMAGES = [
   'icons/arrow-left-right.svg',
   // Resources hero.
   'images/resources/commuter.jpg',
+  // Commute quiz ([gtatx_quiz]): the scene and the six critters.
+  'images/quiz/hero-scene.svg',
+  'images/quiz/walk.svg',
+  'images/quiz/bike.svg',
+  'images/quiz/transit.svg',
+  'images/quiz/scooter.svg',
+  'images/quiz/wheels.svg',
+  'images/quiz/carpool.svg',
 ];
 
 /**

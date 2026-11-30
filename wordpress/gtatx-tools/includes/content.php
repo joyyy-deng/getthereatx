@@ -444,6 +444,7 @@ unset( $gtatx_type );
 
 /* External resources and the Resources directory: includes/directory.php. */
 require_once __DIR__ . '/directory.php';
+require_once __DIR__ . '/featured.php';
 
 /* -------------------------------------------------------------------------
  * Post body blocks (Option B, the "fill in the boxes" way to write a post).

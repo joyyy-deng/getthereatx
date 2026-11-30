@@ -3,15 +3,16 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import '../styles/index.css';
 import './wp.css';
-import { getThemeNow, setWpDirectory } from '../data';
+import { getThemeNow, setWpDirectory, setWpQuizPicks } from '../data';
 import { setAssetBase } from '../lib/asset';
 import { setPageUrls, type PageUrls } from '../lib/pageLinks';
 import { applyTheme } from '../lib/theme';
 import { PlanTrip } from '../pages/PlanTrip';
+import { QuizTool } from '../pages/Quiz';
 import { Resources } from '../pages/Resources';
 
 // WordPress entry (gtatx-tools plugin). Each shortcode prints
-// <div class="gtatx-app" data-gtatx-mount="plan|resources">; this mounts the
+// <div class="gtatx-app" data-gtatx-mount="plan|resources|quiz">; this mounts the
 // matching tool there. No Nav or Footer: the WordPress theme provides them.
 // All CSS is scoped under .gtatx-app by vite.wp.config.ts.
 
@@ -22,6 +23,8 @@ interface WpConfig {
   pages: PageUrls;
   /** The Resources directory from WP admin (includes/directory.php); absent until the starter import has run. */
   directory?: unknown;
+  /** WP admin → Featured Posts (includes/featured.php): each quiz style's posts. */
+  featured?: { quiz?: unknown };
 }
 
 declare global {
@@ -36,16 +39,19 @@ const DEFAULT_PAGES: PageUrls = {
   community: '/community/',
   resources: '/resources/',
   students: '/resources/students/',
+  quiz: '/resources/quiz/',
 };
 
 const config = window.gtatxTools ?? {};
 if (config.assetBase) setAssetBase(config.assetBase);
 setPageUrls({ ...DEFAULT_PAGES, ...config.pages });
 if (config.directory) setWpDirectory(config.directory);
+if (config.featured?.quiz) setWpQuizPicks(config.featured.quiz);
 
 const TOOLS: Record<string, () => ReactNode> = {
   plan: () => <PlanTrip />,
   resources: () => <Resources />,
+  quiz: () => <QuizTool />,
 };
 
 /**

@@ -5,7 +5,7 @@ import { box, css, DESKTOP, expectAccessible, expectImagesNotStretched, expectNo
 // Figma's exact type sizes, ↗ arrows, the page-frame nav and footer, the
 // phone menu, and Figma's Resources and Community filters.
 
-const PAGES = ['/', '/plan', '/plan?from=downtown&to=ut-austin&mode=bike', '/resources', '/community'];
+const PAGES = ['/', '/plan', '/plan?from=downtown&to=ut-austin&mode=bike', '/resources', '/community', '/resources/quiz', '/resources/quiz/breeze-chaser'];
 
 for (const path of PAGES) {
   test(`${path}: no sideways scroll at any width`, async ({ page }) => {
@@ -175,4 +175,25 @@ test('guides: the live articles are copied in full', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Read the full post on getthereatx.com/ })).toHaveCount(0);
   await open(page, '/guides/parent-back-to-school-transportation-guide', DESKTOP);
   await expect(page.getByRole('heading', { name: 'Carpooling' })).toBeVisible();
+});
+
+test('quiz: Resources opens it, seven answers give a result, and the result plans the trip', async ({ page }) => {
+  await open(page, '/resources', DESKTOP);
+  await page.getByRole('link', { name: /Find My Commute Style/ }).click();
+  await expect(page).toHaveURL(/\/resources\/quiz$/);
+  const next = page.getByRole('button', { name: /Next question|See my results/ });
+  for (const answer of ['Visitor', '10+ miles', 'AC, please', 'Just me', 'Chilling out', 'Let someone else drive', 'Kick back and relax']) {
+    await expect(next).toBeDisabled();
+    await page.getByText(answer, { exact: true }).click();
+    await next.click();
+  }
+  // The first answer rides along, so the result can put posts for visitors first.
+  await expect(page).toHaveURL(/\/resources\/quiz\/window-seat-pro\?who=visitor$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Window Seat Pro');
+  // Retake starts over; the result link still works after.
+  await page.getByRole('link', { name: 'Retake the quiz' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("Who's getting around?");
+  await page.goBack();
+  await page.getByRole('link', { name: /Plan my trip/ }).click();
+  await expect(page).toHaveURL(/\/plan\?mode=bus$/);
 });

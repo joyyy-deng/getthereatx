@@ -1,0 +1,225 @@
+{
+  "labels": {
+    "progress": "Question {n} of {total}",
+    "backFirst": { "label": "Back to resources", "to": "/resources" },
+    "back": "Back",
+    "next": "Next question",
+    "finish": "See my results",
+    "resultEyebrow": "Your commute style",
+    "plan": "Plan my trip",
+    "retake": "Retake the quiz",
+    "bestWays": "Your best ways to get around",
+    "bestMatch": "Best match",
+    "crewTitle": "Meet the whole crew",
+    "match": "Match"
+  },
+  "modes": [
+    {
+      "id": "walk",
+      "label": "Walk",
+      "sub": "On foot",
+      "planMode": "walk",
+      "tags": ["Walking"],
+      "art": { "src": "/images/quiz/walk.svg", "alt": "A walker in a hat", "width": 182.266, "height": 364 },
+      "crew": { "left": 15, "top": 30, "width": 68 }
+    },
+    {
+      "id": "bike",
+      "label": "Bike",
+      "sub": "Bikes & bikeshare",
+      "planMode": "bike",
+      "tags": ["Biking", "Bikeshare"],
+      "art": { "src": "/images/quiz/bike.svg", "alt": "A bat above a bike", "width": 339.449, "height": 364 },
+      "crew": { "left": -11, "top": 35, "width": 120 }
+    },
+    {
+      "id": "transit",
+      "label": "Transit",
+      "sub": "Bus & rail",
+      "planMode": "bus",
+      "tags": ["Publictransit", "bus", "CapMetro", "Parkandride"],
+      "art": { "src": "/images/quiz/transit.svg", "alt": "A sloth riding a bus", "width": 385.132, "height": 285.555 },
+      "crew": { "left": -13, "top": 53, "width": 134.87 }
+    },
+    {
+      "id": "scooter",
+      "label": "Scooter",
+      "sub": "Scooters",
+      "planMode": "bike",
+      "tags": ["Scooters", "E-scooters"],
+      "art": { "src": "/images/quiz/scooter.svg", "alt": "An armadillo on a scooter", "width": 296.543, "height": 347.744 },
+      "crew": { "left": -4, "top": 41, "width": 96 }
+    },
+    {
+      "id": "wheels",
+      "label": "Wheels",
+      "sub": "Skates & skateboards",
+      "planMode": "walk",
+      "tags": ["Rolling"],
+      "art": { "src": "/images/quiz/wheels.svg", "alt": "An axolotl on a skateboard", "width": 331.384, "height": 268.488 },
+      "crew": { "left": -11, "top": 53, "width": 123.43 }
+    },
+    {
+      "id": "carpool",
+      "label": "Carpool",
+      "sub": "Share a ride",
+      "planMode": "drive",
+      "tags": ["Carpool"],
+      "art": { "src": "/images/quiz/carpool.svg", "alt": "Three dogs riding in a car", "width": 453.116, "height": 331.574 },
+      "crew": { "left": -8, "top": 50, "width": 135.65 }
+    }
+  ],
+  "questions": [
+    {
+      "id": "who",
+      "title": "Who's getting around?",
+      "options": [
+        { "id": "student", "label": "Student", "tag": "Students", "votes": [] },
+        { "id": "commuter", "label": "Everyday commuter", "tag": "Commuter", "votes": [] },
+        { "id": "family", "label": "Family", "tag": "Families/youth", "votes": [] },
+        { "id": "older-adult", "label": "Older adult", "tag": "Seniors", "votes": [] },
+        { "id": "visitor", "label": "Visitor", "tag": "visitors", "votes": [] },
+        { "id": "exploring", "label": "Just exploring", "votes": [] }
+      ]
+    },
+    {
+      "id": "distance",
+      "title": "How far is your usual trip?",
+      "options": [
+        { "id": "under-1", "label": "Under a mile", "votes": ["shade-hopper", "sidewalk-surfer"] },
+        { "id": "1-3", "label": "1–3 miles", "votes": ["breeze-chaser", "curb-cruiser"] },
+        { "id": "3-10", "label": "3–10 miles", "votes": ["window-seat-pro", "co-pilot"] },
+        { "id": "10-plus", "label": "10+ miles", "votes": ["window-seat-pro"] }
+      ]
+    },
+    {
+      "id": "hot-day",
+      "title": "It's 98°. What's your move?",
+      "options": [
+        { "id": "shade-hop", "label": "Shade-hop on foot", "votes": ["shade-hopper"] },
+        { "id": "pedal", "label": "Pedal through it", "votes": ["breeze-chaser"] },
+        { "id": "scoot", "label": "Scoot or roll", "votes": ["curb-cruiser", "sidewalk-surfer"] },
+        { "id": "ac", "label": "AC, please", "votes": ["window-seat-pro"] },
+        { "id": "ride-together", "label": "Ride together", "votes": ["co-pilot"] },
+        { "id": "crew", "label": "Bring the crew", "votes": ["co-pilot"] }
+      ]
+    },
+    {
+      "id": "company",
+      "title": "Who's coming along?",
+      "options": [
+        { "id": "just-me", "label": "Just me", "votes": ["shade-hopper", "breeze-chaser", "curb-cruiser", "sidewalk-surfer"] },
+        { "id": "friend", "label": "A friend or two", "votes": ["co-pilot"] },
+        { "id": "whole-crew", "label": "A whole crew", "votes": ["co-pilot"] },
+        { "id": "kids", "label": "Kids in tow", "votes": ["co-pilot", "window-seat-pro"] }
+      ]
+    },
+    {
+      "id": "priority",
+      "title": "What matters most?",
+      "options": [
+        { "id": "money", "label": "Saving money", "votes": ["shade-hopper", "window-seat-pro"] },
+        { "id": "fast", "label": "Getting there fast", "votes": ["curb-cruiser"] },
+        { "id": "active", "label": "Staying active", "votes": ["shade-hopper", "breeze-chaser"] },
+        { "id": "chill", "label": "Chilling out", "votes": ["window-seat-pro"] },
+        { "id": "fun", "label": "Having fun", "votes": ["sidewalk-surfer"] },
+        { "id": "together", "label": "Going together", "votes": ["co-pilot"] }
+      ]
+    },
+    {
+      "id": "streets",
+      "title": "How do you feel about busy streets?",
+      "options": [
+        { "id": "sidewalks", "label": "Sidewalks and trails", "votes": ["shade-hopper", "sidewalk-surfer"] },
+        { "id": "bike-lanes", "label": "Bike lanes are fine", "votes": ["breeze-chaser", "curb-cruiser"] },
+        { "id": "anywhere", "label": "I'm cool anywhere", "votes": ["breeze-chaser", "curb-cruiser"] },
+        { "id": "someone-else", "label": "Let someone else drive", "votes": ["window-seat-pro", "co-pilot"] }
+      ]
+    },
+    {
+      "id": "pace",
+      "title": "What's your pace?",
+      "options": [
+        { "id": "scenic", "label": "Slow and scenic", "votes": ["shade-hopper"] },
+        { "id": "breezy", "label": "Quick and breezy", "votes": ["breeze-chaser", "curb-cruiser"] },
+        { "id": "kick-back", "label": "Kick back and relax", "votes": ["window-seat-pro"] },
+        { "id": "no-fuss", "label": "No-fuss and reliable", "votes": ["window-seat-pro"] },
+        { "id": "style", "label": "Rolling in style", "votes": ["sidewalk-surfer"] },
+        { "id": "chatty", "label": "Chatty and together", "votes": ["co-pilot"] }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "shade-hopper",
+      "name": "The Shade Hopper",
+      "mode": "walk",
+      "blurb": "You like to take your time. Short trips on foot, with a little shade and a lot of neighborhood, are your sweet spot.",
+      "matches": ["walk", "bike", "transit"],
+      "posts": [
+        "post:wishbone-bridge-poster",
+        "post:bikeshare-101",
+        "post:transit-101"
+      ]
+    },
+    {
+      "id": "breeze-chaser",
+      "name": "The Breeze Chaser",
+      "mode": "bike",
+      "blurb": "You like fresh air and a little speed. Bikes and bikeshare get you across town on your own schedule.",
+      "matches": ["bike", "scooter", "transit"],
+      "posts": [
+        "post:bike-infrastructure",
+        "post:bikeshare-101",
+        "post:how-to-put-your-bike-on-the-bus"
+      ]
+    },
+    {
+      "id": "window-seat-pro",
+      "name": "The Window Seat Pro",
+      "mode": "transit",
+      "blurb": "You'd rather read, scroll, or just watch the city go by. Bus and rail let someone else do the driving.",
+      "matches": ["transit", "walk", "bike"],
+      "posts": [
+        "post:transit-etiquette-101",
+        "post:transit-101",
+        "post:how-to-put-your-bike-on-the-rail"
+      ]
+    },
+    {
+      "id": "curb-cruiser",
+      "name": "The Curb Cruiser",
+      "mode": "scooter",
+      "blurb": "You've got places to be and not much time. Scooters make short trips quick, with the bus ready when it gets hot.",
+      "matches": ["scooter", "bike", "transit"],
+      "posts": [
+        "post:bike-infrastructure",
+        "post:bicycle-parking-and-theft",
+        "post:transit-101"
+      ]
+    },
+    {
+      "id": "sidewalk-surfer",
+      "name": "The Sidewalk Surfer",
+      "mode": "wheels",
+      "blurb": "You roll your own way. Skateboards and skates turn short trips into the fun part of the day.",
+      "matches": ["wheels", "scooter", "walk"],
+      "posts": [
+        "post:5-steps-of-a-helmet-fitting",
+        "post:bike-infrastructure",
+        "post:wishbone-bridge-poster"
+      ]
+    },
+    {
+      "id": "co-pilot",
+      "name": "The Co-Pilot",
+      "mode": "carpool",
+      "blurb": "You'd rather share the ride. Splitting the drive saves money and makes the trip way more fun.",
+      "matches": ["carpool", "transit"],
+      "posts": [
+        "post:parent-back-to-school-transportation-guide",
+        "post:transit-101"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       GetThereATX Tools
- * Description:       The GetThereATX trip planner and resources directory (shortcodes [gtatx_trip_planner] and [gtatx_resources]), plus the fields and Elementor dynamic tags for blog posts and community events.
- * Version:           0.3.1
+ * Description:       The GetThereATX trip planner, resources directory and commute quiz (shortcodes [gtatx_trip_planner], [gtatx_resources] and [gtatx_quiz]), WP admin → Featured Posts, plus the fields and Elementor dynamic tags for blog posts and community events.
+ * Version:           0.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            WKRM (UT Austin) for Austin Transportation and Public Works
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const GTATX_TOOLS_VERSION = '0.3.1';
+const GTATX_TOOLS_VERSION = '0.4.0';
 const GTATX_TOOLS_FILE    = __FILE__;
 const GTATX_TOOLS_HANDLE  = 'gtatx-tools';
 
@@ -44,6 +44,7 @@ function gtatx_tools_register_assets() {
 			'community' => home_url( '/community/' ),
 			'resources' => home_url( '/resources/' ),
 			'students'  => home_url( '/resources/students/' ),
+			'quiz'      => home_url( '/resources/quiz/' ),
 		)
 	);
 
@@ -66,7 +67,7 @@ function gtatx_tools_enqueue_early() {
 	if ( ! is_singular() || ! $post ) {
 		return;
 	}
-	if ( has_shortcode( $post->post_content, 'gtatx_trip_planner' ) || has_shortcode( $post->post_content, 'gtatx_resources' ) ) {
+	if ( has_shortcode( $post->post_content, 'gtatx_trip_planner' ) || has_shortcode( $post->post_content, 'gtatx_resources' ) || has_shortcode( $post->post_content, 'gtatx_quiz' ) ) {
 		wp_enqueue_style( GTATX_TOOLS_HANDLE );
 	}
 }
@@ -112,6 +113,18 @@ function gtatx_tools_resources_shortcode( $atts ) {
 	return gtatx_tools_mount( 'resources', gtatx_tools_width_attr( $atts, 'gtatx_resources' ) );
 }
 add_shortcode( 'gtatx_resources', 'gtatx_tools_resources_shortcode' );
+
+/**
+ * [gtatx_quiz]: the commute quiz. One page holds the questions and every result
+ * (?result=shade-hopper&who=student). Each result's posts are picked in WP admin →
+ * Featured Posts (includes/featured.php); it reads the posts' Directory tags for the rest.
+ */
+function gtatx_tools_quiz_shortcode( $atts ) {
+	gtatx_directory_send();
+	gtatx_featured_send_quiz();
+	return gtatx_tools_mount( 'quiz', gtatx_tools_width_attr( $atts, 'gtatx_quiz' ) );
+}
+add_shortcode( 'gtatx_quiz', 'gtatx_tools_quiz_shortcode' );
 
 /* WP admin → Tools → GetThereATX theme switch: check and copy before moving to Hello Elementor. */
 if ( is_admin() ) {

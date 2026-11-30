@@ -51,11 +51,11 @@ function gtatx_register_directory_types() {
 	register_post_meta( 'gtatx_resource', 'gtatx_description', gtatx_meta_args( 'string', 'sanitize_textarea_field' ) );
 	// A picture bundled with the plugin ("/images/resources/sites/…"), set by the import. A featured image wins over it.
 	register_post_meta( 'gtatx_resource', 'gtatx_photo', gtatx_meta_args( 'string', 'sanitize_text_field' ) );
-	// "Show on Home": the item is a photo card in Home's "See what's going on in Austin." ([gtatx_happening]).
+	// Old "Show on Home" box (now WP admin → Featured Posts); kept so its values can be copied over once.
 	foreach ( array( 'gtatx_resource', 'post', 'tribe_events' ) as $type ) {
 		register_post_meta( $type, 'gtatx_home_featured', gtatx_meta_args( 'boolean', 'rest_sanitize_boolean' ) );
 	}
-	// "Show in 'New to this?'": a row in Home's guides accordion ([gtatx_new_to_this]).
+	// Old "Show in 'New to this?'" boxes (now WP admin → Featured Posts); kept so their values can be copied over once.
 	foreach ( array( 'gtatx_resource', 'post' ) as $type ) {
 		register_post_meta( $type, 'gtatx_home_guide', gtatx_meta_args( 'boolean', 'rest_sanitize_boolean' ) );
 		register_post_meta( $type, 'gtatx_home_guide_title', gtatx_meta_args( 'string', 'sanitize_text_field' ) );
@@ -112,69 +112,9 @@ function gtatx_register_directory_fields() {
 }
 add_action( 'acf/init', 'gtatx_register_directory_fields' );
 
-function gtatx_register_home_field() {
-	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
-		return;
-	}
-	acf_add_local_field_group(
-		array(
-			'key'      => 'group_gtatx_home_featured',
-			'title'    => 'Home page',
-			'position' => 'side',
-			'fields'   => array(
-				array(
-					'key'           => 'field_gtatx_home_featured',
-					'name'          => 'gtatx_home_featured',
-					'label'         => 'Show on Home',
-					'type'          => 'true_false',
-					'ui'            => 1,
-					'default_value' => 0,
-					'instructions'  => 'Shows this as a photo card in "See what\'s going on in Austin." (the 2 most recently changed ones). Needs a picture. Tag it "Happening in Austin" too.',
-				),
-			),
-			'location' => array(
-				array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'gtatx_resource' ) ),
-				array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'post' ) ),
-				array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'tribe_events' ) ),
-			),
-		)
-	);
-}
-add_action( 'acf/init', 'gtatx_register_home_field' );
-
-function gtatx_register_home_guide_fields() {
-	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
-		return;
-	}
-	$shown = array( array( array( 'field' => 'field_gtatx_home_guide', 'operator' => '==', 'value' => '1' ) ) );
-	acf_add_local_field_group(
-		array(
-			'key'      => 'group_gtatx_home_guide',
-			'title'    => 'Home: "New to this?"',
-			'position' => 'side',
-			'fields'   => array(
-				array(
-					'key'           => 'field_gtatx_home_guide',
-					'name'          => 'gtatx_home_guide',
-					'label'         => 'Show in "New to this?"',
-					'type'          => 'true_false',
-					'ui'            => 1,
-					'default_value' => 0,
-					'instructions'  => 'A row in the Home guides list, with this item\'s picture and link. Meant for the 101 guides. With none ticked, every post with "101" in its title shows.',
-				),
-				array( 'key' => 'field_gtatx_home_guide_title', 'name' => 'gtatx_home_guide_title', 'label' => 'Row name', 'type' => 'text', 'placeholder' => 'Bike', 'instructions' => 'Short, e.g. "Bike". Empty = the title.', 'conditional_logic' => $shown ),
-				array( 'key' => 'field_gtatx_home_guide_body', 'name' => 'gtatx_home_guide_body', 'label' => 'Line (optional)', 'type' => 'textarea', 'rows' => 2, 'instructions' => 'Empty = the excerpt or description.', 'conditional_logic' => $shown ),
-				array( 'key' => 'field_gtatx_home_guide_link', 'name' => 'gtatx_home_guide_link', 'label' => 'Link text (optional)', 'type' => 'text', 'placeholder' => 'Read the guide', 'conditional_logic' => $shown ),
-				array( 'key' => 'field_gtatx_home_guide_order', 'name' => 'gtatx_home_guide_order', 'label' => 'Order', 'type' => 'number', 'min' => 0, 'default_value' => 10, 'instructions' => 'Smaller comes first.', 'conditional_logic' => $shown ),
-			),
-			'location' => array(
-				array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'gtatx_resource' ) ),
-				array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'post' ) ),
-			),
-		)
-	);
-}
-add_action( 'acf/init', 'gtatx_register_home_guide_fields' );
+/* The old "Show on Home" and "Show in 'New to this?'" boxes on each post are gone: both lists are
+   picked in WP admin → Featured Posts (includes/featured.php). Their saved values are read once,
+   to fill that page the first time. */
 
 /* ---------- Reading the tree ---------- */
 
@@ -392,26 +332,6 @@ function gtatx_url_key( $url ) {
 	return strtolower( untrailingslashit( preg_replace( '#^https?://(www\.)?#i', '', $url ) ) );
 }
 
-/** Published External resources whose address isn't in the starter list (shown on the import page). */
-function gtatx_directory_unlisted() {
-	$file = plugin_dir_path( GTATX_TOOLS_FILE ) . 'data/directory-seed.json';
-	$seed = file_exists( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
-	if ( ! is_array( $seed ) ) {
-		return array();
-	}
-	$in_list = array();
-	foreach ( $seed['resources'] as $r ) {
-		$in_list[ gtatx_url_key( $r['url'] ) ] = true;
-	}
-	$out = array();
-	foreach ( get_posts( array( 'post_type' => 'gtatx_resource', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $p ) {
-		if ( ! get_post_meta( $p->ID, 'gtatx_program', true ) && ! isset( $in_list[ gtatx_url_key( get_post_meta( $p->ID, 'gtatx_url', true ) ) ] ) ) {
-			$out[] = $p;
-		}
-	}
-	return $out;
-}
-
 /** Finds the term with this list tag, or makes it. */
 function gtatx_ensure_tag( $key, $label, $parent, $order ) {
 	$found = get_terms(
@@ -449,7 +369,7 @@ function gtatx_ensure_tag( $key, $label, $parent, $order ) {
 }
 
 /** Creates the tag tree, the External resources and the posts' tags from data/directory-seed.json. Safe to run twice. */
-function gtatx_directory_import( $replace_old = false ) {
+function gtatx_directory_import() {
 	$file = plugin_dir_path( GTATX_TOOLS_FILE ) . 'data/directory-seed.json';
 	$seed = file_exists( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
 	if ( ! is_array( $seed ) ) {
@@ -459,7 +379,6 @@ function gtatx_directory_import( $replace_old = false ) {
 		'tags'           => 0,
 		'resources'      => 0,
 		'updated'        => 0,
-		'drafted'        => 0,
 		'guides'         => 0,
 		'missing_guides' => array(),
 	);
@@ -490,18 +409,10 @@ function gtatx_directory_import( $replace_old = false ) {
 			$have[ gtatx_url_key( get_post_meta( $id, 'gtatx_url', true ) ) ] = $id;
 		}
 	}
-	$in_list = array();
 	foreach ( $seed['resources'] as $r ) {
 		$key             = gtatx_url_key( $r['url'] );
-		$in_list[ $key ] = true;
 		if ( isset( $have[ $key ] ) ) {
 			$id = $have[ $key ];
-			if ( $replace_old ) {
-				// Older entry (plugin 0.2): take the list's own title and description, verbatim.
-				wp_update_post( array( 'ID' => $id, 'post_title' => $r['title'], 'post_status' => 'publish' ) );
-				update_post_meta( $id, 'gtatx_description', $r['description'] ?? '' );
-				wp_set_object_terms( $id, $term_ids( $r['tags'] ), GTATX_TAG_TAX );
-			}
 			if ( ! empty( $r['description'] ) && ! get_post_meta( $id, 'gtatx_description', true ) ) {
 				update_post_meta( $id, 'gtatx_description', $r['description'] );
 			}
@@ -559,16 +470,6 @@ function gtatx_directory_import( $replace_old = false ) {
 		++$report['programs'];
 	}
 
-	// Older External resources that aren't in the list (e.g. from plugin 0.2): to Draft, only if asked.
-	if ( $replace_old ) {
-		foreach ( $have as $key => $id ) {
-			if ( ! isset( $in_list[ $key ] ) && 'publish' === get_post_status( $id ) ) {
-				wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) );
-				++$report['drafted'];
-			}
-		}
-	}
-
 	// Blog posts: add the list's tags to the post with the same address (adds; never removes tags).
 	foreach ( $seed['guides'] as $g ) {
 		$post = get_page_by_path( $g['slug'], OBJECT, 'post' );
@@ -580,38 +481,20 @@ function gtatx_directory_import( $replace_old = false ) {
 		++$report['guides'];
 	}
 
-	// Home's "New to this?" rows: set once; an item staff already set (ticked or not) is left alone.
+	// Featured Posts (includes/featured.php): fill "New to this?" and the quiz from the starter list
+	// where nothing has been picked yet (now that the External resources exist). Picks are left alone.
+	$featured = gtatx_featured();
 	$report['home_guides'] = 0;
-	foreach ( $seed['homeGuides'] ?? array() as $i => $g ) {
-		$id = 0;
-		if ( ! empty( $g['slug'] ) ) {
-			$post = get_page_by_path( $g['slug'], OBJECT, 'post' );
-			$id   = $post ? $post->ID : 0;
-		} elseif ( ! empty( $g['url'] ) ) {
-			$id = $have[ gtatx_url_key( $g['url'] ) ] ?? 0;
-			if ( ! $id ) {
-				foreach ( get_posts( array( 'post_type' => 'gtatx_resource', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $rid ) {
-					if ( ! get_post_meta( $rid, 'gtatx_program', true ) && gtatx_url_key( get_post_meta( $rid, 'gtatx_url', true ) ) === gtatx_url_key( $g['url'] ) ) {
-						$id = $rid;
-						break;
-					}
-				}
-			}
-		}
-		if ( ! $id || metadata_exists( 'post', $id, 'gtatx_home_guide' ) ) {
-			continue;
-		}
-		update_post_meta( $id, 'gtatx_home_guide', 1 );
-		update_post_meta( $id, 'gtatx_home_guide_title', $g['title'] );
-		update_post_meta( $id, 'gtatx_home_guide_order', (int) $g['order'] );
-		if ( ! empty( $g['body'] ) ) {
-			update_post_meta( $id, 'gtatx_home_guide_body', $g['body'] );
-		}
-		if ( ! empty( $g['linkLabel'] ) ) {
-			update_post_meta( $id, 'gtatx_home_guide_link', $g['linkLabel'] );
-		}
-		++$report['home_guides'];
+	if ( ! $featured['new_to_this'] ) {
+		$featured['new_to_this'] = gtatx_featured_seed_guide_rows();
+		$report['home_guides']   = count( $featured['new_to_this'] );
 	}
+	foreach ( gtatx_featured_seed_quiz() as $style => $ids ) {
+		if ( empty( $featured['quiz'][ $style ] ) ) {
+			$featured['quiz'][ $style ] = $ids;
+		}
+	}
+	update_option( GTATX_FEATURED_OPTION, $featured, false );
 
 	// Events: the "Happening in Austin" filter finds every event without a tag.
 	return $report;
@@ -629,12 +512,11 @@ function gtatx_directory_admin_page() {
 	$report = null;
 	if ( isset( $_POST['gtatx_directory_import'] ) ) {
 		check_admin_referer( 'gtatx_directory_import' );
-		$report = gtatx_directory_import( ! empty( $_POST['gtatx_replace_old'] ) );
+		$report = gtatx_directory_import();
 	}
 	$resources = wp_count_posts( 'gtatx_resource' );
 	$tags      = wp_count_terms( array( 'taxonomy' => GTATX_TAG_TAX, 'hide_empty' => false ) );
 	$ready     = null !== gtatx_directory_groups();
-	$unlisted  = gtatx_directory_unlisted();
 	?>
 	<div class="wrap">
 		<h1>GetThereATX directory</h1>
@@ -644,12 +526,11 @@ function gtatx_directory_admin_page() {
 			<div class="notice notice-success"><p>
 				<?php
 				printf(
-					'Done: %d tags, %d new External resources, %d new program cards, %d existing ones matched, %d older ones moved to Draft, tags added to %d blog posts, %d "New to this?" rows set.',
+					'Done: %d tags, %d new External resources, %d new program cards, %d existing ones matched, tags added to %d blog posts, %d "New to this?" rows set.',
 					(int) $report['tags'],
 					(int) $report['resources'],
 					(int) $report['programs'],
 					(int) $report['updated'],
-					(int) $report['drafted'],
 					(int) $report['guides'],
 					(int) $report['home_guides']
 				);
@@ -672,13 +553,6 @@ function gtatx_directory_admin_page() {
 		<p>Run once. It creates the tag tree and one External resource per site from the WKRM resource list, and adds the list's tags to matching blog posts. Running it again only adds what is missing; it never changes or deletes your edits.</p>
 		<form method="post">
 			<?php wp_nonce_field( 'gtatx_directory_import' ); ?>
-			<?php if ( ( $resources->publish ?? 0 ) > 0 ) : ?>
-				<p><label><input type="checkbox" name="gtatx_replace_old" value="1">
-					Replace the older External resources (from plugin 0.2): ones with an address in the list take the list's title,
-					description and tags; the <?php echo count( $unlisted ); ?> not in the list move to Draft (kept in WP admin, hidden from the Resources page):
-					<?php echo esc_html( implode( ', ', wp_list_pluck( array_slice( $unlisted, 0, 8 ), 'post_title' ) ) . ( count( $unlisted ) > 8 ? ', …' : '' ) ); ?>
-				</label></p>
-			<?php endif; ?>
 			<p><button type="submit" name="gtatx_directory_import" value="1" class="button button-primary">Import the starter list</button></p>
 		</form>
 
@@ -706,25 +580,13 @@ function gtatx_card_photo( $post ) {
 }
 
 /**
- * The cards: items with "Show on Home" ticked (most recently changed first), else the first
- * External resources tagged Happening in Austin that have a picture (A–Z), so the section is
- * never empty. Same rule as the prototype (src/lib/directoryItems.ts, happeningItems).
+ * The cards: the ones picked in WP admin → Featured Posts (with a picture), else the newest blog
+ * posts tagged Happening in Austin that have a picture, else other items with that tag and a
+ * picture (events, External resources), so the section is never empty.
+ * Same rule as the prototype (src/lib/directoryItems.ts, happeningItems).
  */
 function gtatx_happening_posts( $count ) {
-	$base   = array(
-		'post_status' => 'publish',
-		'numberposts' => $count * 3,
-	);
-	$picked = get_posts(
-		$base + array(
-			'post_type'  => array( 'gtatx_resource', 'post', 'tribe_events' ),
-			'meta_key'   => 'gtatx_home_featured', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value' => '1', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'orderby'    => 'modified',
-			'order'      => 'DESC',
-		)
-	);
-	$picked = array_values( array_filter( $picked, 'gtatx_card_photo' ) );
+	$picked = gtatx_featured_happening();
 	if ( $picked ) {
 		return array_slice( $picked, 0, $count );
 	}
@@ -740,17 +602,21 @@ function gtatx_happening_posts( $count ) {
 	if ( is_wp_error( $tag ) || ! $tag ) {
 		return array();
 	}
-	$fallback = get_posts(
+	$tagged = fn( $types ) => get_posts(
 		array(
-			'post_type'   => 'gtatx_resource',
+			'post_type'   => $types,
 			'post_status' => 'publish',
 			'numberposts' => -1,
-			'orderby'     => 'title',
-			'order'       => 'ASC',
+			'orderby'     => 'date',
+			'order'       => 'DESC',
 			'tax_query'   => array( array( 'taxonomy' => GTATX_TAG_TAX, 'terms' => $tag[0]->term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 		)
 	);
-	return array_slice( array_values( array_filter( $fallback, 'gtatx_card_photo' ) ), 0, $count );
+	$posts = array_values( array_filter( $tagged( 'post' ), 'gtatx_card_photo' ) );
+	if ( ! $posts ) {
+		$posts = array_values( array_filter( $tagged( array( 'tribe_events', 'gtatx_resource' ) ), 'gtatx_card_photo' ) );
+	}
+	return array_slice( $posts, 0, $count );
 }
 
 /** [gtatx_happening count="2"]: the photo cards, styled like the prototype's Home. */
@@ -805,24 +671,39 @@ function gtatx_happening_style() {
 
 /* ---------- Home: "New to this? We got you." ([gtatx_new_to_this]) ---------- */
 
-/** The rows: items with "Show in 'New to this?'" ticked, by Order; else every post with "101" in its title, A–Z. */
+/**
+ * The rows: [ WP_Post, row name, line, link text ]. The ones picked in WP admin → Featured Posts,
+ * in order; else the 5 newest blog posts tagged How-tos / guides, named by their own titles.
+ * Same rule as the prototype (src/lib/directoryItems.ts, newToThisItems).
+ */
 function gtatx_new_to_this_posts() {
-	$picked = get_posts(
-		array(
-			'post_type'   => array( 'gtatx_resource', 'post' ),
-			'post_status' => 'publish',
-			'numberposts' => 8,
-			'meta_key'    => 'gtatx_home_guide', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'  => '1', // phpcs:ignore WordPress.DB.SlowDBQuery
-		)
-	);
+	$picked = gtatx_featured_guides();
 	if ( $picked ) {
-		$order = fn( $p ) => (int) ( get_post_meta( $p->ID, 'gtatx_home_guide_order', true ) ?: 10 );
-		usort( $picked, fn( $a, $b ) => $order( $a ) <=> $order( $b ) ?: strcasecmp( $a->post_title, $b->post_title ) );
 		return $picked;
 	}
-	$all = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) );
-	return array_values( array_filter( $all, fn( $p ) => preg_match( '/\b101\b/', $p->post_title ) ) );
+	$tag = get_terms(
+		array(
+			'taxonomy'   => GTATX_TAG_TAX,
+			'hide_empty' => false,
+			'meta_key'   => 'gtatx_key', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value' => 'Howtos/guides', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'number'     => 1,
+		)
+	);
+	if ( is_wp_error( $tag ) || ! $tag ) {
+		return array();
+	}
+	$posts = get_posts(
+		array(
+			'post_type'   => 'post',
+			'post_status' => 'publish',
+			'numberposts' => 5,
+			'orderby'     => 'date',
+			'order'       => 'DESC',
+			'tax_query'   => array( array( 'taxonomy' => GTATX_TAG_TAX, 'terms' => $tag[0]->term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	return array_map( fn( $p ) => array( $p, '', '', '' ), $posts );
 }
 
 /** [gtatx_new_to_this]: the accordion, one row open at a time (the first, to start), like the prototype's Home. */
@@ -833,15 +714,13 @@ function gtatx_new_to_this_shortcode() {
 	}
 	gtatx_new_to_this_style();
 	$html = '<div class="gtatx-guides">';
-	foreach ( $posts as $i => $p ) {
+	foreach ( $posts as $i => $row ) {
+		list( $p, $name, $body, $label ) = $row;
 		$res   = 'gtatx_resource' === $p->post_type;
 		$url   = $res ? gtatx_full_url( get_post_meta( $p->ID, 'gtatx_url', true ) ) : get_permalink( $p );
 		$out   = gtatx_is_external( $url );
-		$name  = get_post_meta( $p->ID, 'gtatx_home_guide_title', true );
 		$name  = $name ? $name : wp_strip_all_tags( get_the_title( $p ) );
-		$body  = get_post_meta( $p->ID, 'gtatx_home_guide_body', true );
 		$body  = $body ? $body : ( $res ? get_post_meta( $p->ID, 'gtatx_description', true ) : gtatx_plain( get_the_excerpt( $p ) ) );
-		$label = get_post_meta( $p->ID, 'gtatx_home_guide_link', true );
 		$label = $label ? $label : ( $out ? 'Visit website' : ( get_post_meta( $p->ID, 'gtatx_hero_video', true ) ? 'Watch the video' : 'Read the guide' ) );
 		$photo = gtatx_card_photo( $p );
 		$html .= sprintf(
