@@ -5,10 +5,8 @@ import { CONTENT_FILES, type ContentFile, type ContentOf } from '../content/regi
 import type {
   Alert,
   ConnectCard,
-  ExplorePlace,
   Meta,
   PageContent,
-  Persona,
   Place,
   PlanMode,
   PlanPreference,
@@ -17,7 +15,6 @@ import type {
   Program,
   Resource,
   ResourceList,
-  ResourceModeCard,
   StudentTab,
   Theme,
   WpDirectory,
@@ -49,10 +46,7 @@ const planModes = load('plan-modes');
 const planPreferences = load('plan-preferences');
 const busRoutes = load('bus-routes');
 const connectCards = load('connect-cards');
-const explorePlaces = load('explore-places');
 const studentTabs = load('student-tabs');
-const resourceModes = load('resource-modes');
-const personas = load('personas');
 const resourceList = load('resource-list');
 const theme = load('theme');
 const quiz = load('quiz');
@@ -168,10 +162,7 @@ export interface BusLeg {
 }
 
 /** CapMetro routes for a trip, in riding order, plus a UT shuttle when one runs direct ([] when none is known). */
-export async function getBusRoutes(now = new Date()): Promise<(fromId: string, toId: string) => { legs: BusLeg[]; ut: BusLeg[] }> {
-  // Past the CapMetro schedule's end date the numbers may be wrong, so show none (cards keep time and cost).
-  const end = busRoutes.source.match(/to (\d{4})(\d{2})(\d{2})/);
-  if (end && now > new Date(`${end[1]}-${end[2]}-${end[3]}T23:59:59`)) return () => ({ legs: [], ut: [] });
+export async function getBusRoutes(): Promise<(fromId: string, toId: string) => { legs: BusLeg[]; ut: BusLeg[] }> {
   const legs = (numbers: string[] = []) => numbers.map((number) => ({ number, name: busRoutes.routes[number] ?? number }));
   return (fromId, toId) => ({
     legs: legs(busRoutes.trips[`${fromId}>${toId}`]),
@@ -189,17 +180,8 @@ export async function getConnectCards(): Promise<ConnectCard[]> {
   return connectCards;
 }
 
-export async function getExplorePlaces(): Promise<ExplorePlace[]> {
-  return explorePlaces;
-}
-
 export async function getStudentTabs(): Promise<StudentTab[]> {
   return studentTabs;
-}
-
-/** Mode cards and "Which sounds most like you?" cards on Resources. */
-export async function getResourcesPage(): Promise<{ modes: ResourceModeCard[]; personas: Persona[] }> {
-  return { modes: resourceModes, personas };
 }
 
 /** The owner's resource list: directory entries, filter groups (tag hierarchy) and blog-post tags. */

@@ -141,14 +141,6 @@ if (list.success) {
   for (const p of postUrls)
     if (!guides.some((g) => g.url.toLowerCase().replace(/\/+$/, '') === p)) console.warn(`  ! resource-list: no blog note for the post ${p}, so it has no tags`);
 
-  const modeTags = new Set(groups.find((g) => g.id === 'mode')!.tags.flatMap((t) => [t.tag, ...(t.children ?? []).map((c) => c.tag)]));
-  const whoTags = new Set(groups.find((g) => g.id === 'who')!.tags.map((t) => t.tag));
-  for (const m of load('resource-modes') as { mode: string; transportation: string }[])
-    if (!modeTags.has(m.transportation)) fail('resource-modes', `${m.mode}: no "Ways of getting around" tag "${m.transportation}"`);
-  for (const p of load('personas') as { id: string; filter?: { who?: string; mode?: string } }[]) {
-    if (p.filter?.who && !whoTags.has(p.filter.who)) fail('personas', `${p.id}: no "Who are you?" tag "${p.filter.who}"`);
-    if (p.filter?.mode && !modeTags.has(p.filter.mode)) fail('personas', `${p.id}: no "Ways of getting around" tag "${p.filter.mode}"`);
-  }
 }
 
 // Bus route numbers come from one CapMetro schedule (bus-routes.json). CapMetro changes

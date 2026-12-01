@@ -59,7 +59,6 @@ export function Community() {
             to={copy.explore.to}
             tone="leaf"
             layout="side"
-            titleSize={[36, 45]}
             mascot={{ src: '/images/mascots/mode-drive-dogs.svg' }}
             hover="peek"
           />

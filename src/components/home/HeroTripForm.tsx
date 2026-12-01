@@ -58,8 +58,10 @@ export function HeroTripForm({
       >
         {title}
       </h2>
-      <div className="flex flex-col gap-[14px] lg:flex-row lg:items-center lg:gap-6">
-        <div className="flex flex-1 flex-col gap-[14px] lg:gap-6">
+      {/* Phones (865:5600): From full width, then To beside the round button. From lg: both fields
+          stacked on the left, the big button on the right. */}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[14px] lg:gap-6">
+        <div className="col-span-2 lg:col-span-1">
           <PlaceCombobox
             label="From"
             placeholder={fromPlaceholder}
@@ -74,6 +76,8 @@ export function HeroTripForm({
             tone="white"
             chevron={false}
           />
+        </div>
+        <div className="min-w-0">
           <PlaceCombobox
             label="To"
             placeholder={toPlaceholder}
@@ -93,7 +97,7 @@ export function HeroTripForm({
           type="submit"
           aria-label={buttonLabel}
           // No hover animation (Joy 2026-11-19).
-          className="grid size-16 shrink-0 place-items-center rounded-pill bg-navy text-bg lg:size-[124px]"
+          className="grid size-16 shrink-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 place-items-center rounded-pill bg-navy text-bg lg:size-[124px]"
         >
           <Arrow still className="size-7 lg:size-10" />
         </button>

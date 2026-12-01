@@ -24,7 +24,7 @@ Everything the site says lives in this folder as JSON. To change wording, a link
 | Site-wide alert banners | `alerts.json` |
 | The fixed lists (modes, audiences, needs, place categories) and their labels | `taxonomies.ts` |
 
-Not shown on the current design, kept for later: `explore-places.json`, `resource-modes.json`, `personas.json`, `plan-preferences.json`.
+Not shown on the current design, kept for later: `plan-preferences.json` (only the /dev/sitemap page reads it).
 
 ## Changing colors
 

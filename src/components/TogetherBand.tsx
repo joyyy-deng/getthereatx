@@ -21,11 +21,11 @@ const SIZES = {
     details: 'w-[240px] shrink-0 sm:w-auto',
   },
   community: {
-    title: '[--m:48] [--d:45] leading-[1.05]',
+    title: '[--m:32] [--d:45] leading-[1.15] lg:leading-[1.05]',
     button: 'bg-white',
     card: 'flex-row sm:flex-col lg:h-[295px]',
-    pic: 'w-[76px] shrink-0 sm:h-[200px] sm:w-auto lg:h-auto lg:min-h-0 lg:flex-1',
-    details: 'justify-center sm:justify-start',
+    pic: 'min-w-0 flex-1 sm:h-[200px] sm:flex-none lg:h-auto lg:min-h-0 lg:flex-1',
+    details: 'w-[240px] shrink-0 sm:w-auto',
   },
 };
 

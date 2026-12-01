@@ -89,7 +89,7 @@ export function Home() {
       {/* New to this? We got you. (desktop 775:3274, phone 865:5702). Phones: title,
           guides, card. Desktop: title + 400px card left, guides right, 40 apart. */}
       <section className="px-article pb-10 pt-8 lg:pb-16 lg:pt-10">
-        <div className="grid gap-6 lg:grid-cols-[minmax(280px,400px)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(280px,400px)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
           <h2 className="m-0 text-fluid font-semibold leading-[1.15] tracking-[-0.01em] text-ink [--d:57] [--m:32] lg:leading-[1.05]">
             {copy.guides.title.map((line, i) => (
               <Fragment key={i}>

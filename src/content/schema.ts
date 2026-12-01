@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AUDIENCES, MODES, NEEDS, PLACE_CATEGORIES } from './taxonomies';
+import { AUDIENCES, MODES, NEEDS } from './taxonomies';
 
 // Schemas are the contract. Each one maps 1:1 to a WordPress custom post type
 // plus ACF field group, and later validates admin form input too.
@@ -294,17 +294,6 @@ export const ConnectCard = z.object({
 });
 export type ConnectCard = z.infer<typeof ConnectCard>;
 
-/** Explore Austin cards on Community. */
-export const ExplorePlace = z.object({
-  id: z.string().min(1),
-  name: L,
-  categories: z.array(z.enum(PLACE_CATEGORIES)).min(1),
-  image: Img,
-  url: z.string().url(),
-  provider: z.string().min(1),
-});
-export type ExplorePlace = z.infer<typeof ExplorePlace>;
-
 /** A tab on the Student resources page. */
 export const StudentTab = z.object({
   id: z.string().min(1),
@@ -312,29 +301,6 @@ export const StudentTab = z.object({
   resourceIds: z.array(z.string().min(1)).min(1),
 });
 export type StudentTab = z.infer<typeof StudentTab>;
-
-/** Mode cards ("Bus", "Bike/Scooter/Skate", ...) on Resources. Each filters the directory. */
-export const ResourceModeCard = z.object({
-  mode: z.enum(MODES),
-  title: L,
-  /** The Transportation option this card selects (resource-list.json). */
-  transportation: z.string().min(1),
-  image: Img.optional(),
-});
-export type ResourceModeCard = z.infer<typeof ResourceModeCard>;
-
-/** "Which sounds most like you?" cards on Resources. */
-export const Persona = z
-  .object({
-    id: z.string().min(1),
-    title: L,
-    body: L,
-    /** Either go to a page, or set directory filters (tags from resource-list.json). */
-    to: z.string().startsWith('/').optional(),
-    filter: z.object({ who: z.string().min(1).optional(), mode: z.string().min(1).optional() }).optional(),
-  })
-  .refine((p) => !!p.to !== !!p.filter, { message: 'a persona needs exactly one of `to` or `filter`' });
-export type Persona = z.infer<typeof Persona>;
 
 const Text = z.string().min(1);
 
@@ -463,9 +429,6 @@ export const PageContent = z.object({
       featuredLabel: Text,
       linkLabel: Text,
       empty: Text,
-      noMatch: Text,
-      /** Figma's filter row: Event type, Date, Location (first option = no filter). */
-      filters: z.object({ type: Text, date: Text, location: Text, thisWeek: Text, thisMonth: Text, nextMonth: Text }),
     }),
     explore: LinkCard,
   }),
@@ -589,10 +552,7 @@ export type Theme = z.infer<typeof Theme>;
 
 export const Resources = z.array(Resource);
 export const ConnectCards = z.array(ConnectCard);
-export const ExplorePlaces = z.array(ExplorePlace);
 export const StudentTabs = z.array(StudentTab);
-export const ResourceModeCards = z.array(ResourceModeCard);
-export const Personas = z.array(Persona);
 export const Places = z.array(Place);
 export const PlanModes = z.array(PlanMode);
 

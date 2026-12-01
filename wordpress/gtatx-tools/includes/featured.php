@@ -255,6 +255,12 @@ function gtatx_featured_page() {
 	$quiz_posts = gtatx_featured_choices( array( 'post' ), true );
 	$styles     = gtatx_featured_styles();
 	$fallback   = fn( $text ) => '<p class="description"><strong>If this is empty:</strong> ' . $text . '</p>';
+	// A picture of where the section shows on the site (from the prototype, so the posts in it are examples).
+	$shot = fn( $file, $alt ) => sprintf(
+		'<figure style="margin:0.75rem 0 1rem;max-width:40rem"><img src="%s" alt="%s" style="display:block;width:100%%;height:auto;border:1px solid #c3c4c7"><figcaption class="description">Where this shows on the site. The posts in the picture are examples.</figcaption></figure>',
+		esc_url( plugin_dir_url( GTATX_TOOLS_FILE ) . 'admin-images/featured-' . $file ),
+		esc_attr( $alt )
+	);
 	?>
 	<div class="wrap">
 		<h1>Featured Posts</h1>
@@ -267,6 +273,7 @@ function gtatx_featured_page() {
 			<?php wp_nonce_field( 'gtatx_featured_save' ); ?>
 
 			<h2>Home: “New to this? We got you.”</h2>
+			<?php echo $shot( 'new-to-this.jpg', 'Home page, “New to this? We got you.”: five rows (CapMetro Bus, Bike, Walk, Scooter, Drive); the open row shows a picture, a line and a guide link.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php echo $fallback( 'the 5 newest blog posts tagged “How-tos / guides”, each named by its own title.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<table class="widefat striped" style="max-width:72rem">
 				<thead><tr><th style="width:3rem">Order</th><th>Post or resource</th><th>Row name</th><th>Line (optional)</th><th>Link text (optional)</th></tr></thead>
@@ -287,6 +294,7 @@ function gtatx_featured_page() {
 			</table>
 
 			<h2 style="margin-top:2.5rem">Home: “See what’s going on in Austin.”</h2>
+			<?php echo $shot( 'happening.jpg', 'Home page, “See what’s going on in Austin.”: two picture cards on the left (card 1 on top), Explore more on the right.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php echo $fallback( 'the 2 newest blog posts tagged “Happening in Austin” that have a featured image. If no post has that tag, other items tagged “Happening in Austin” (events, External resources) with a picture.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<p class="description">Each needs a picture (its featured image).</p>
 			<?php for ( $i = 0; $i < GTATX_FEATURED_HAPPENING; $i++ ) : ?>
@@ -295,6 +303,7 @@ function gtatx_featured_page() {
 			<?php endfor; ?>
 
 			<h2 style="margin-top:2.5rem">Commute quiz results</h2>
+			<?php echo $shot( 'quiz.jpg', 'A quiz result page, “Your best ways to get around”: three post cards, the first marked Best match.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php echo $fallback( 'the 3 newest blog posts tagged with that style’s “Ways of getting around” tags (e.g. Biking or Bikeshare for the Breeze Chaser). If none have those tags, the 3 newest “How-tos / guides”.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<p class="description">The first post is shown as the best match. Posts with the “Who are you?” tag that matches the person’s answer (Students, Families / youth, Seniors…) move to the front. Only blog posts with at least one Directory tag can be picked.</p>
 			<?php if ( ! $styles ) : ?>

@@ -142,13 +142,13 @@ export function Resources() {
         />
         <div aria-hidden="true" className="absolute inset-0 bg-[rgb(0_0_0/0.75)]" />
         <div className="relative flex flex-col items-start gap-5 lg:gap-4">
-          <h1 className="m-0 text-fluid font-bold leading-[1.08] tracking-[-0.03em] text-white [--d:45] [--m:38] lg:font-semibold lg:leading-[1.05] lg:tracking-[-0.01em]">
+          <h1 className="m-0 text-fluid font-semibold leading-[1.15] tracking-[-0.01em] text-white [--d:45] [--m:32] lg:leading-[1.05]">
             {copy.hero.title}
           </h1>
           <p className="m-0 max-w-[640px] text-[16px] leading-[1.5] text-white lg:leading-[24px] lg:tracking-[0.01em]">{copy.hero.intro}</p>
           <PageLink
             to={copy.hero.button.to}
-            className="flex min-h-[44px] items-center gap-3 bg-bg px-4 text-[14px] leading-[20px] tracking-[0.01em] text-ink btn-slant lg:min-h-[56px] lg:gap-8 lg:px-5 lg:font-semibold"
+            className="flex min-h-[56px] items-center gap-2 bg-bg px-4 text-[14px] font-semibold leading-[20px] tracking-[0.01em] text-ink btn-slant lg:gap-8 lg:px-5"
           >
             {copy.hero.button.label}
             <Arrow className="size-3" />
@@ -227,20 +227,19 @@ export function Resources() {
                 </p>
               ) : (
                 <>
-                  <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
+                  {/* Phones (865:6071): every entry is a row. From sm: the first two are big photo cards. */}
+                  <div className="hidden gap-6 sm:grid sm:grid-cols-2 lg:gap-8">
                     {shown.slice(0, FEATURED).map((e) => (
                       <DirectoryEntryCard key={e.id} item={e} featured />
                     ))}
                   </div>
-                  {shown.length > FEATURED && (
-                    <ul className="m-0 list-none border-b border-line p-0">
-                      {shown.slice(FEATURED).map((e) => (
-                        <li key={e.id}>
-                          <DirectoryEntryCard item={e} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <ul className="m-0 list-none p-0 sm:border-b sm:border-line">
+                    {shown.map((e, i) => (
+                      <li key={e.id} className={i < FEATURED ? 'sm:hidden' : undefined}>
+                        <DirectoryEntryCard item={e} />
+                      </li>
+                    ))}
+                  </ul>
                   <Pagination
                     label="Resources pages"
                     page={page}

@@ -118,17 +118,6 @@ test('Resources: guides carry the list\'s tags', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Read the guide|Watch the video/ }).first()).toBeVisible();
 });
 
-test('Community filters: Event type, Date, Location', async ({ page }) => {
-  await open(page, '/community', DESKTOP);
-  const filters = page.getByRole('group', { name: 'Filter events' });
-  await expect(filters.getByRole('combobox')).toHaveCount(3);
-  // Events come and go with the calendar; the one still running is the repair clinic.
-  await filters.getByRole('combobox', { name: 'Date' }).selectOption('next30');
-  await expect(page.getByText('Bicycle Repair Clinic @ Central APL')).toBeVisible();
-  await filters.getByRole('combobox', { name: 'Date' }).selectOption('week');
-  await expect(page.getByText('Bicycle Repair Clinic @ Central APL')).toHaveCount(0);
-});
-
 test('Explore Austin opens Resources filtered to Happening in Austin (community events)', async ({ page }) => {
   await open(page, '/community', DESKTOP);
   await page.getByRole('link', { name: /Explore\s*Austin/ }).click();

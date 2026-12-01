@@ -56,7 +56,7 @@ export function ModeCard({
       aria-pressed={selected}
       onClick={onSelect}
       className={cx(
-        'flex h-full min-h-[132px] w-full flex-col justify-center gap-2 border p-4 text-left transition-opacity duration-[320ms] ease-[var(--ease-lab)] motion-reduce:transition-none lg:min-h-[120px] lg:gap-2 lg:px-[13px] lg:py-3',
+        'flex h-full min-h-[150px] w-full flex-col justify-center gap-2 border p-4 text-left transition-opacity duration-[320ms] ease-[var(--ease-lab)] motion-reduce:transition-none lg:min-h-[120px] lg:gap-2 lg:px-[13px] lg:py-3',
         selected
           ? 'border-charcoal bg-surface-muted lg:border-border-control lg:bg-sky lg:text-navy'
           : 'border-line bg-bg opacity-[.55] hover:border-ink-muted hover:opacity-100 focus-visible:opacity-100 lg:border-border-control',

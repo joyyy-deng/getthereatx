@@ -134,16 +134,7 @@
       "title": "Trade a little screen time for outside time.",
       "featuredLabel": "Featured",
       "linkLabel": "RSVP",
-      "empty": "No upcoming events right now.",
-      "noMatch": "No events match these filters.",
-      "filters": {
-        "type": "Event type",
-        "date": "Date",
-        "location": "Location",
-        "thisWeek": "This week",
-        "thisMonth": "This month",
-        "nextMonth": "Next 30 days"
-      }
+      "empty": "No upcoming events right now."
     },
     "explore": {
       "title": [
