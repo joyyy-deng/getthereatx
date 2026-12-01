@@ -49,7 +49,8 @@ test('footer: 32px invitation, 22px Demibold links; Contact goes to getthereatx.
 test('Type sizes: Home poster 80 / 45 (shortened from Figma 96 at Joy\'s request), Resources and Community titles 36 / 28', async ({ page }) => {
   await open(page, '/', DESKTOP);
   expect(await css(page.locator('h1'), 'font-size')).toBe('80px');
-  expect(await page.locator('h1').textContent()).toBe('Austin, your way.');
+  // "your way." sits on its own line (a <br>), so compare the visible text with the break as a space.
+  expect((await page.locator('h1').innerText()).replace(/\s+/g, ' ')).toBe('Austin, your way.');
   await open(page, '/', PHONE);
   expect(await css(page.locator('h1'), 'font-size')).toBe('45px');
   await open(page, '/resources', DESKTOP);
@@ -93,8 +94,8 @@ test('Resources filters: the list\'s tag groups, parents contain their children,
   await page.getByRole('checkbox', { name: 'Rolling', exact: true }).click();
   await expect(page).toHaveURL(/mode=Rolling/);
   expect(await countFor()).toBeGreaterThan(0);
-  // Eyebrows are the tag labels joined with a dot.
-  await expect(page.locator('#directory article p').filter({ hasText: /^(Biking|Rolling|Bikeshare)/ }).first()).toBeVisible();
+  // Each entry shows its tag labels as chips.
+  await expect(page.locator('#directory article li:visible').filter({ hasText: /^(Biking|Rolling|Bikeshare)$/ }).first()).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search' }).fill('capmetro bikeshare');
   await expect(page.getByRole('heading', { name: 'CapMetro bikeshare' })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Search' }).fill('');
@@ -150,11 +151,12 @@ test('Resources: every card shows a picture of the site or a plain panel, never 
   await expect(img).toHaveAttribute('alt', '');
 });
 
-test('Plan: four cards (Bus + walk removed, Joy 2026-11-17) with cost pills, "Go" on desktop', async ({ page }) => {
+test('Plan: four cards (Bus + walk removed, Joy 2026-11-17), best first and driving last, with cost pills, "Go" on desktop', async ({ page }) => {
   await open(page, '/plan?from=downtown&to=mueller&mode=bike', DESKTOP);
   const cards = page.getByRole('region', { name: /Compare ways/ }).getByRole('button');
   await expect(cards).toHaveCount(4);
-  await expect(cards.first()).toContainText('Walking');
+  await expect(cards.first()).toContainText('Biking');
+  await expect(cards.last()).toContainText('Driving');
   await expect(page.getByText('$1.25 fare', { exact: true }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Go' })).toBeVisible();
 });

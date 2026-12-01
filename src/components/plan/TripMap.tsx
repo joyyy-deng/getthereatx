@@ -66,6 +66,15 @@ function frame(picked: Place[]) {
   return latLngBounds(picked.length > 1 ? picked.map(center) : (picked[0].polygon ?? [center(picked[0])]));
 }
 
+/** Drops Leaflet's own "Leaflet" link and flag from the credits; the map data credits stay (their terms require them). */
+function NoLeafletPrefix() {
+  const map = useMap();
+  useEffect(() => {
+    map.attributionControl?.setPrefix(false);
+  }, [map]);
+  return null;
+}
+
 /** Frames the trip (or Austin) whenever From or To changes. */
 function FitTrip({ from, to }: Pick<TripMapProps, 'from' | 'to'>) {
   const map = useMap();
@@ -227,10 +236,11 @@ export function TripMap({ places, from, to, badge, mode, onPick }: TripMapProps)
         attributionControl
         aria-label="Map of Austin. Click a neighborhood or pin to set From, then To. You can also use the From and To fields."
       >
+        <NoLeafletPrefix />
         {/* Esri light-gray basemap: free for prototypes, no API key. */}
         <TileLayer
           url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
-          attribution="Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors · Neighborhoods: City of Austin"
+          attribution="&copy; Esri, HERE, Garmin, OpenStreetMap contributors · City of Austin"
           maxZoom={16}
         />
         <TileLayer

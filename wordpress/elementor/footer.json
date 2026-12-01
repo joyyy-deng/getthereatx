@@ -4,7 +4,7 @@
  "type": "footer",
  "content": [
   {
-   "id": "8eda64a",
+   "id": "c09b6b2",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -88,7 +88,7 @@
    },
    "elements": [
     {
-     "id": "9aa5821",
+     "id": "d1b166f",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -160,7 +160,7 @@
      },
      "elements": [
       {
-       "id": "87d288b",
+       "id": "8b01db4",
        "elType": "widget",
        "widgetType": "image",
        "settings": {
@@ -198,7 +198,7 @@
        "elements": []
       },
       {
-       "id": "bf4030c",
+       "id": "6c2c4ee",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {
@@ -259,7 +259,7 @@
      ]
     },
     {
-     "id": "01c9d89",
+     "id": "3df05a1",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -333,7 +333,7 @@
      },
      "elements": [
       {
-       "id": "37de841",
+       "id": "49b0b5e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -405,7 +405,7 @@
        },
        "elements": [
         {
-         "id": "e9dd9c0",
+         "id": "01df097",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -477,7 +477,7 @@
          },
          "elements": [
           {
-           "id": "604c131",
+           "id": "60e3d4b",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -566,7 +566,7 @@
            "elements": []
           },
           {
-           "id": "03b8aa0",
+           "id": "d255060",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -657,7 +657,7 @@
          ]
         },
         {
-         "id": "504229b",
+         "id": "8ec8c4d",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -729,7 +729,7 @@
          },
          "elements": [
           {
-           "id": "00cde7d",
+           "id": "477925a",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -818,7 +818,7 @@
            "elements": []
           },
           {
-           "id": "c97c601",
+           "id": "c7f1f31",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -911,7 +911,7 @@
        ]
       },
       {
-       "id": "509966c",
+       "id": "434f23c",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -983,7 +983,7 @@
        },
        "elements": [
         {
-         "id": "147c36f",
+         "id": "c639974",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1080,7 +1080,7 @@
          },
          "elements": [
           {
-           "id": "469b762",
+           "id": "734e48d",
            "elType": "widget",
            "widgetType": "icon",
            "settings": {
@@ -1110,7 +1110,7 @@
            "elements": []
           },
           {
-           "id": "9bfd964",
+           "id": "b95a5b2",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1171,7 +1171,7 @@
          ]
         },
         {
-         "id": "039dabe",
+         "id": "7710e16",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1268,7 +1268,7 @@
          },
          "elements": [
           {
-           "id": "3220229",
+           "id": "ccc859b",
            "elType": "widget",
            "widgetType": "icon",
            "settings": {
@@ -1298,7 +1298,7 @@
            "elements": []
           },
           {
-           "id": "43b6565",
+           "id": "9825ceb",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1359,7 +1359,7 @@
          ]
         },
         {
-         "id": "bfde91f",
+         "id": "d6610b3",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1456,7 +1456,7 @@
          },
          "elements": [
           {
-           "id": "54cc69d",
+           "id": "2f289ee",
            "elType": "widget",
            "widgetType": "icon",
            "settings": {
@@ -1486,7 +1486,7 @@
            "elements": []
           },
           {
-           "id": "d108673",
+           "id": "4bf9193",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1549,7 +1549,7 @@
        ]
       },
       {
-       "id": "1e6e532",
+       "id": "a0e49a3",
        "elType": "widget",
        "widgetType": "divider",
        "settings": {
@@ -1591,7 +1591,7 @@
        "elements": []
       },
       {
-       "id": "e1321a4",
+       "id": "fbb82fc",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1669,7 +1669,7 @@
        },
        "elements": [
         {
-         "id": "57f713b",
+         "id": "a46c192",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -1728,7 +1728,7 @@
          "elements": []
         },
         {
-         "id": "d53473f",
+         "id": "d6de8a6",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1800,7 +1800,7 @@
          },
          "elements": [
           {
-           "id": "a049817",
+           "id": "62c5dbf",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1889,7 +1889,7 @@
            "elements": []
           },
           {
-           "id": "3430415",
+           "id": "d32a429",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1945,8 +1945,8 @@
              "sizes": []
             },
             "link": {
-             "url": "/privacy-policy/",
-             "is_external": "",
+             "url": "https://www.austintexas.gov/privacy-notice",
+             "is_external": "on",
              "nofollow": "",
              "custom_attributes": ""
             },

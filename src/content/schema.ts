@@ -254,6 +254,8 @@ export const PlanMode = z.object({
   chip: z.object({ label: L, tone: z.enum(['free', 'fare', 'drive']) }).optional(),
   /** Scales the mode's time estimate (a bus straight there is quicker than bus + walk). */
   minutesFactor: z.number().positive().optional(),
+  /** What the trip costs, for ranking the cards (lib/trip.ts planCards). Left out = not ranked by cost. */
+  dollars: z.number().min(0).optional(),
   title: L,
   image: Img.optional(),
   /** Trait shown above the time, e.g. "Less effort, more waiting". */

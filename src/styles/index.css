@@ -55,6 +55,14 @@
 .trip-map .leaflet-tile-pane {
   opacity: 0.88;
 }
+/* Map credits: required by the map data's terms, so kept, but one small quiet line (Joy, 2026-12-01). */
+.trip-map .leaflet-control-attribution {
+  padding: 0 4px;
+  background: rgb(255 255 255 / 0.6);
+  font-size: 9px;
+  line-height: 14px;
+  color: var(--color-ink-muted);
+}
 .trip-map-label {
   @apply absolute left-0 top-0 whitespace-nowrap bg-bg p-2 text-[13px] font-medium leading-[1.3] text-ink;
   transform: translate(-50%, -50%);
@@ -191,6 +199,22 @@
   transform: translate(120%, -120%);
 }
 :is(a, button, .group):is(:hover, :focus-visible) .arrow-exit > svg + svg {
+  transform: none;
+  transition-delay: 150ms;
+}
+/* .arrow-click: the same arrow, but it plays when the button is clicked ([data-go]), not on hover
+   (Home's round plan button). */
+.arrow-click:not([data-go]) .arrow-exit > svg:first-child {
+  transform: none;
+}
+.arrow-click:not([data-go]) .arrow-exit > svg + svg {
+  transform: translate(-120%, 120%);
+  transition-delay: 0ms;
+}
+.arrow-click[data-go] .arrow-exit > svg:first-child {
+  transform: translate(120%, -120%);
+}
+.arrow-click[data-go] .arrow-exit > svg + svg {
   transform: none;
   transition-delay: 150ms;
 }
@@ -432,15 +456,66 @@
   animation-delay: calc(var(--rise-i, 0) * 50ms);
 }
 @keyframes quiz-art {
-  from { opacity: 0; transform: translate(-50%, 24px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+/* The critter you got: a slow bob at rest, a bumpy ride over two bumps when you hover, focus or tap it. */
+@keyframes quiz-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.8%); }
+}
+@keyframes quiz-bump {
+  0% { transform: none; }
+  10% { transform: scale(1.06, 0.92); }
+  28% { transform: translateY(-7%) scale(0.96, 1.06) rotate(-2deg); }
+  44% { transform: translateY(0) scale(1.05, 0.93); }
+  62% { transform: translateY(-4%) scale(0.98, 1.03) rotate(1.5deg); }
+  80% { transform: translateY(0) scale(1.02, 0.97); }
+  100% { transform: none; }
+}
+@keyframes quiz-lines {
+  0%, 100% { opacity: 0; transform: translateX(14px); }
+  20%, 70% { opacity: 1; transform: none; }
+}
+.quiz-critter {
+  transform-origin: 50% 100%;
+}
+.quiz-critter > img {
+  transform-origin: 50% 100%;
+  animation: quiz-art 800ms var(--ease-glide) 150ms both, quiz-bob 3.6s ease-in-out 1.2s infinite;
+}
+.quiz-critter:is(:hover, :focus-visible) > img {
+  animation: quiz-bump 900ms var(--ease-lab) both;
+}
+/* Three speed lines trail behind while it bumps. */
+.quiz-critter::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 48%;
+  width: 14%;
+  height: 22%;
+  margin-right: 2%;
+  color: var(--color-navy, #17324d);
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 3px no-repeat,
+    linear-gradient(currentColor, currentColor) 35% 50% / 65% 3px no-repeat,
+    linear-gradient(currentColor, currentColor) 15% 100% / 80% 3px no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+.quiz-critter:is(:hover, :focus-visible)::before {
+  animation: quiz-lines 900ms var(--ease-lab) both;
 }
 .quiz-art {
   animation: quiz-art 800ms var(--ease-glide) 150ms both;
 }
 @media (prefers-reduced-motion: reduce) {
   .quiz-rise,
-  .quiz-art {
+  .quiz-art,
+  .quiz-critter > img,
+  .quiz-critter:is(:hover, :focus-visible) > img,
+  .quiz-critter:is(:hover, :focus-visible)::before {
     animation: none;
   }
 }
@@ -469,5 +544,61 @@
       '. options'
       'progress next'
       'back next';
+  }
+}
+
+/* Home hero, Motion Lab "On the road" exactly (Joy, 2026-12-01): lane lines rush under the bus, the bus
+   bumps along and the skyline drifts past behind it. All loop. The layers share one box. */
+.hero-road {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 18%;
+  background: #b9c9da;
+  overflow: hidden;
+  perspective: 120px;
+}
+.hero-road i {
+  position: absolute;
+  left: 50%;
+  top: -40%;
+  width: 4%;
+  height: 40%;
+  margin-left: -2%;
+  background: #fff;
+  animation: hero-dash 1s linear infinite;
+}
+.hero-road i:nth-child(2) {
+  animation-delay: -0.5s;
+}
+/* The bus faces us, so the lines run away from us (bottom to top), shrinking toward the horizon. */
+@keyframes hero-dash {
+  from { top: 110%; transform: scaleX(2.4); }
+  to { top: -40%; transform: none; }
+}
+/* Gentler than the Lab's bump, and everything at half speed (Joy, 2026-12-01: too bouncy). */
+@keyframes hero-bump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-1%) scale(0.99, 1.015); }
+  55% { transform: translateY(0) scale(1.015, 0.98); }
+  70% { transform: translateY(-0.3%) scale(1, 1); }
+}
+@keyframes hero-drift {
+  to { transform: translateX(-6%); }
+}
+.hero-bus {
+  top: auto !important;
+  bottom: 8%;
+  transform-origin: 50% 100%;
+  animation: hero-bump 1.8s ease-in-out infinite;
+}
+.hero-skyline {
+  animation: hero-drift 28s linear infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-skyline,
+  .hero-bus,
+  .hero-road i {
+    animation: none;
   }
 }

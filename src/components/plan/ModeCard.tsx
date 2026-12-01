@@ -56,16 +56,16 @@ export function ModeCard({
       aria-pressed={selected}
       onClick={onSelect}
       className={cx(
-        'flex h-full min-h-[150px] w-full flex-col justify-center gap-2 border p-4 text-left transition-opacity duration-[320ms] ease-[var(--ease-lab)] motion-reduce:transition-none lg:min-h-[120px] lg:gap-2 lg:px-[13px] lg:py-3',
+        'flex h-full w-full min-w-0 flex-col justify-center gap-2 border p-2 text-left max-lg:justify-start lg:min-h-[120px] lg:p-4 transition-opacity duration-[320ms] ease-[var(--ease-lab)] motion-reduce:transition-none lg:gap-2 lg:px-[13px] lg:py-3',
         selected
           ? 'border-charcoal bg-surface-muted lg:border-border-control lg:bg-sky lg:text-navy'
           : 'border-line bg-bg opacity-[.55] hover:border-ink-muted hover:opacity-100 focus-visible:opacity-100 lg:border-border-control',
       )}
     >
-      <span className="flex w-full items-center gap-3">
-        <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 leading-[1.3]">
-          <span className="text-[16px] font-semibold leading-[1.3] tracking-[-0.04em] lg:leading-[24px] lg:tracking-normal">{text(mode.title)}</span>
-          <span className="tabular text-time font-medium lg:text-[22px] lg:font-normal lg:leading-[28px]">{typicalMinutes(minutes)} min</span>
+      <span className="flex w-full items-center gap-3 max-lg:contents">
+        <span className="flex min-w-0 flex-1 flex-col justify-center gap-0 leading-[1.3] max-lg:flex-none lg:gap-1">
+          <span className="text-[12px] font-semibold leading-[1.3] tracking-[-0.02em] lg:text-[16px] lg:tracking-[-0.04em] lg:leading-[24px] lg:tracking-normal">{text(mode.title)}</span>
+          <span className="tabular text-[15px] font-medium max-lg:leading-[1.3] lg:text-time lg:text-[22px] lg:font-normal lg:leading-[28px]">{typicalMinutes(minutes)} min</span>
           {/* "5.2 miles", with the cost as a pill under it (Joy: pills on phones too); modes without a pill keep "· cost". */}
           <span className="text-[12px] leading-[1.3] text-ink-soft lg:text-[14px] lg:leading-[20px] lg:tracking-[0.01em] lg:text-ink-muted">
             {longRide ? (
@@ -83,18 +83,18 @@ export function ModeCard({
             ref={mascot}
             src={asset(mode.image.src)}
             alt=""
-            className="block h-auto max-h-[107px] w-[100px] shrink-0 object-contain lg:max-h-[72px] lg:w-[80px]"
+            className="block h-auto max-h-[44px] w-auto max-w-full shrink-0 object-contain max-lg:order-2 max-lg:my-1 max-lg:self-center lg:max-h-[72px] lg:w-[80px]"
           />
         )}
       </span>
       {/* The cost pill and, on bus cards, the route pills: one row across the whole card, so a narrow
           desktop card doesn't stack them one per line (Plan fits one screen, Joy 2026-11-17). */}
       {(mode.chip || route || utShuttle) && !longRide && (
-        <span className="flex flex-wrap gap-1">
+        <span className="flex min-w-0 max-w-full flex-wrap gap-1 max-lg:order-3">
           {mode.chip && (
             <span
               className={cx(
-                'whitespace-nowrap rounded-pill border bg-bg px-[6px] py-1 text-[11px] leading-[16px] tracking-[0.01em]',
+                'whitespace-nowrap rounded-pill border bg-bg px-[6px] py-1 text-[11px] leading-[16px] tracking-[0.01em] max-lg:px-[5px] max-lg:py-[1px] max-lg:text-[10px] max-lg:leading-[14px]',
                 { free: 'border-leaf', fare: 'border-[#fdc601]', drive: 'border-[#e62841]' }[mode.chip.tone],
               )}
             >
@@ -102,12 +102,12 @@ export function ModeCard({
             </span>
           )}
           {route && (
-            <span className="whitespace-nowrap rounded-pill border border-charcoal bg-bg px-[6px] py-1 text-[11px] font-semibold leading-[16px] tracking-[0.01em] text-ink">
+            <span className="whitespace-nowrap rounded-pill border border-charcoal bg-bg px-[6px] py-1 text-[11px] font-semibold leading-[16px] tracking-[0.01em] text-ink max-lg:px-[5px] max-lg:py-[1px] max-lg:text-[10px] max-lg:leading-[14px]">
               {route}
             </span>
           )}
           {utShuttle && (
-            <span className="whitespace-nowrap rounded-pill border border-[#bf5700] bg-bg px-[6px] py-1 text-[11px] font-semibold leading-[16px] tracking-[0.01em] text-ink">
+            <span className="whitespace-nowrap rounded-pill border border-[#bf5700] bg-bg px-[6px] py-1 text-[11px] font-semibold leading-[16px] tracking-[0.01em] text-ink max-lg:px-[5px] max-lg:py-[1px] max-lg:text-[10px] max-lg:leading-[14px]">
               {utShuttle}
             </span>
           )}

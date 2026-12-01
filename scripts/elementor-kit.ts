@@ -210,7 +210,7 @@ export const arrow = (color: 'ink' | 'navy' | 'white', d: number, m = d, extra: 
  * A call-to-action link: a container that is one link (React: 56px tall, 20px
  * side padding, label 14/20 Demibold, 12px arrow 28px after it). Hugs its text.
  */
-export function cta(label: string, url: string, bg: string, fg: string, arrowColor: 'ink' | 'navy' | 'white', external = false): El {
+export function cta(label: string, url: string, bg: string, fg: string, arrowColor: 'ink' | 'navy' | 'white', external = false, extra: Settings = {}): El {
   return box_(
     {
       ...dir('row'),
@@ -223,6 +223,7 @@ export function cta(label: string, url: string, bg: string, fg: string, arrowCol
       background_color: bg,
       html_tag: 'a',
       link: { url, is_external: external ? 'on' : '', nofollow: '', custom_attributes: '' },
+      ...extra,
     },
     [heading(label, 'span', fg, ty(14, 14, '600', { lh: '20px', ls: 0.01 })), arrow(arrowColor, 12)],
   );
@@ -283,7 +284,7 @@ export function together(copy: TogetherCopy, variant: 'home' | 'community'): El 
       [
         // The picture fills its box, whatever the card's size (a background, so it stretches with the card).
         box_({
-          ...wd('100%', '100%', home ? '30%' : '22%'),
+          ...wd('100%', '100%', '30%'),
           ...minH(home ? 230 : 130, 200, home ? 131 : 110),
           background_background: 'classic',
           background_color: c('color-sky'),
@@ -295,8 +296,8 @@ export function together(copy: TogetherCopy, variant: 'home' | 'community'): El 
           {
             ...gap(10),
             ...pad(box(24)),
-            ...wd('100%', '100%', home ? '70%' : '78%'),
-            ...justify('flex-start', 'flex-start', home ? 'flex-start' : 'center'),
+            ...wd('100%', '100%', '70%'),
+            ...justify('flex-start'),
             ...minH(165, 0, 0),
           },
           [
@@ -318,8 +319,12 @@ export function together(copy: TogetherCopy, variant: 'home' | 'community'): El 
     },
     [
       box_({ ...wd('38.6%', '100%', '100%'), ...gap(24), ...align('flex-start') }, [
-        heading(copy.title, variant === 'home' ? 'h2' : 'h1', '#ffffff', home ? ty(57, 32, '600', { lh: [1.05, 1.15], ls: -0.01 }) : ty(45, 48, '600', { lh: 1.05, ls: -0.01 })),
-        cta(copy.button.label, href(copy.button.to), c('color-leaf'), c('color-ink'), 'ink'),
+        heading(copy.title, variant === 'home' ? 'h2' : 'h1', '#ffffff', home ? ty(57, 32, '600', { lh: [1.05, 1.15], ls: -0.01 }) : ty(45, 32, '600', { lh: [1.05, 1.15], ls: -0.01 })),
+        // Green on phones and tablets, white on desktop (TogetherBand.tsx, Joy 2026-12-01). Elementor has no
+        // per-screen background color, so desktop gets it from the element's own CSS (Elementor Pro).
+        cta(copy.button.label, href(copy.button.to), c('color-leaf'), c('color-ink'), 'ink', false, {
+          custom_css: '@media (min-width: 1025px) { selector { background-color: #ffffff; } }',
+        }),
       ]),
       box_({ ...dir('row', 'row', 'column'), ...gap(6, 16, 16), ...wd('56%', '100%', '100%'), ...align('stretch') }, cards.map(card)),
     ],

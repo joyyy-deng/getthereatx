@@ -99,6 +99,21 @@ export function Resources() {
     return items.filter((i) => matchesTags(data.list, i.tags, f) && matchesQuery(q, i.title, i.description, ...i.tagLabels));
   }, [data, items, modeKey, whoKey, typeKey, q]);
 
+  // Page buttons: once the new page has rendered, put the directory's top (the end of the quiz
+  // photo) right under the nav, every time (Joy, 2026-12-01). Scrolling before the render
+  // aimed at the old page's layout and landed in different places.
+  const scrollToDirectory = useRef(false);
+  const pageParam = params.get('page');
+  useEffect(() => {
+    if (!scrollToDirectory.current) return;
+    scrollToDirectory.current = false;
+    // Phones: land on the filter boxes, just under Search. Desktop: the directory's top.
+    const target = window.matchMedia('(min-width: 1024px)').matches
+      ? directoryRef.current
+      : document.getElementById('directory-filters');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [pageParam]);
+
   if (!data) return <PageLoading />;
   const { copy } = data;
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
@@ -133,22 +148,22 @@ export function Resources() {
   return (
     <>
       {/* Learn and commute */}
-      <section className="relative flex flex-col justify-center overflow-hidden px-article py-12 lg:min-h-[406px] lg:py-16">
+      <section className="relative flex flex-col justify-center overflow-hidden px-article py-9 lg:min-h-[406px] lg:py-16">
         <img
           src={asset('/images/resources/commuter.jpg')}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 size-full object-cover grayscale"
+          className="absolute inset-0 size-full object-cover"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-[rgb(0_0_0/0.75)]" />
-        <div className="relative flex flex-col items-start gap-5 lg:gap-4">
-          <h1 className="m-0 text-fluid font-semibold leading-[1.15] tracking-[-0.01em] text-white [--d:45] [--m:32] lg:leading-[1.05]">
+        <div className="relative flex flex-col items-start gap-3 lg:gap-4">
+          <h1 className="m-0 text-fluid font-semibold leading-[1.15] tracking-[-0.01em] text-white [--d:45] [--m:24] lg:leading-[1.05]">
             {copy.hero.title}
           </h1>
-          <p className="m-0 max-w-[640px] text-[16px] leading-[1.5] text-white lg:leading-[24px] lg:tracking-[0.01em]">{copy.hero.intro}</p>
+          <p className="m-0 hidden max-w-[640px] text-[16px] leading-[1.5] text-white lg:block lg:leading-[24px] lg:tracking-[0.01em]">{copy.hero.intro}</p>
           <PageLink
             to={copy.hero.button.to}
-            className="flex min-h-[56px] items-center gap-2 bg-bg px-4 text-[14px] font-semibold leading-[20px] tracking-[0.01em] text-ink btn-slant lg:gap-8 lg:px-5"
+            className="flex min-h-[44px] items-center gap-2 bg-leaf px-4 lg:min-h-[56px] text-[14px] font-semibold lg:bg-bg leading-[20px] tracking-[0.01em] text-ink btn-slant lg:gap-8 lg:px-5"
           >
             {copy.hero.button.label}
             <Arrow className="size-3" />
@@ -157,7 +172,7 @@ export function Resources() {
       </section>
 
       {/* Directory */}
-      <section ref={directoryRef} id="directory" aria-labelledby="directory-title" className="scroll-mt-[96px] px-article py-10 lg:py-14">
+      <section ref={directoryRef} id="directory" aria-labelledby="directory-title" className="scroll-mt-[56px] lg:scroll-mt-[72px] px-article py-10 lg:py-14">
         <div className="flex flex-col gap-6 lg:gap-8">
           <h2
             id="directory-title"
@@ -245,8 +260,8 @@ export function Resources() {
                     page={page}
                     pages={pages}
                     onChange={(n) => {
+                      scrollToDirectory.current = true;
                       setFilter('page', n > 1 ? String(n) : undefined);
-                      directoryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
                   />
                 </>

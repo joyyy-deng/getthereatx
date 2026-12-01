@@ -85,7 +85,9 @@ export function CommuteQuiz() {
     'flex min-h-[44px] w-fit items-center gap-2 text-[14px] font-bold leading-normal text-ink lg:mt-6 lg:min-h-0 lg:text-[16px]';
 
   return (
-    <section className="quiz-grid min-h-[calc(100svh-80px)] gap-y-6 px-6 pb-10 pt-6 lg:min-h-[calc(100svh-72px)] lg:gap-x-16 lg:gap-y-0 lg:p-16">
+    // Phones: exactly one screen under the 56px nav, so Next always sits at the bottom without scrolling
+    // (Joy, 2026-12-01). The answers share the space left; on a very short screen only they scroll.
+    <section className="quiz-grid h-[calc(100dvh-56px)] gap-y-3 px-6 pb-4 pt-3 lg:h-auto lg:min-h-[calc(100svh-72px)] lg:gap-x-16 lg:gap-y-0 lg:p-16">
       {step === 0 ? (
         <PageLink to={labels.backFirst.to} className={cx(backClass, '[grid-area:back]')}>
           <ArrowLeft className="size-4" />
@@ -97,10 +99,6 @@ export function CommuteQuiz() {
           {labels.back}
         </button>
       )}
-
-      <p className={cx(eyebrow, 'self-center [grid-area:count] lg:self-start')} aria-live="polite">
-        {labels.progress.replace('{n}', String(step + 1)).replace('{total}', String(questions.length))}
-      </p>
 
       <div aria-hidden="true" className="flex gap-1 [grid-area:progress] lg:gap-[6px]">
         {questions.map((q, i) => (
@@ -114,15 +112,15 @@ export function CommuteQuiz() {
       <h1
         ref={titleRef}
         tabIndex={-1}
-        className="m-0 text-[44px] font-bold leading-[0.98] tracking-[-0.04em] text-ink outline-none [grid-area:title] lg:mt-5 lg:text-[60px]"
+        className="m-0 text-[36px] font-bold leading-[0.98] tracking-[-0.04em] text-ink outline-none [grid-area:title] lg:mt-5 lg:text-[60px]"
       >
         {question.title}
       </h1>
 
-      <fieldset className="m-0 min-w-0 border-0 p-0 [grid-area:options]">
+      <fieldset className="-m-1 min-h-0 min-w-0 overflow-y-auto border-0 p-1 [grid-area:options] lg:m-0 lg:overflow-visible lg:p-0">
         <legend className="sr-only">{question.title}</legend>
         {/* Keyed by question so each new set of answers rises in. */}
-        <div key={question.id} className="grid gap-2 lg:grid-cols-2 lg:gap-3">
+        <div key={question.id} className="flex h-full flex-col gap-[6px] lg:grid lg:h-auto lg:grid-cols-2 lg:gap-3">
           {question.options.map((o, i) => {
             const on = answers[question.id] === o.id;
             return (
@@ -130,7 +128,7 @@ export function CommuteQuiz() {
                 key={o.id}
                 style={{ '--rise-i': i } as CSSProperties}
                 className={cx(
-                  'quiz-rise flex cursor-pointer items-center gap-3 px-5 py-[18px] transition-colors duration-hover ease-out lg:h-[88px] lg:p-6',
+                  'quiz-rise flex max-h-[64px] min-h-[44px] flex-1 cursor-pointer items-center gap-3 px-5 py-2 transition-colors duration-hover ease-out lg:h-[88px] lg:max-h-none lg:flex-none lg:p-6',
                   'has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus',
                   on ? 'bg-navy text-white' : 'bg-mist text-ink hover:bg-sky',
                 )}
@@ -143,7 +141,7 @@ export function CommuteQuiz() {
                   onChange={() => setAnswers((a) => ({ ...a, [question.id]: o.id }))}
                   className="sr-only"
                 />
-                <span className="min-w-0 flex-1 text-[20px] font-bold leading-[1.1] tracking-[-0.03em] lg:text-[22px]">
+                <span className="min-w-0 flex-1 text-[18px] font-bold leading-[1.1] tracking-[-0.03em] lg:text-[22px]">
                   {o.label}
                 </span>
                 {on && (
@@ -195,15 +193,23 @@ function ResultArt({ mode }: { mode: QuizMode }) {
     // (313 of 345 on phones, 569 of 688 on desktop).
     <div className="relative aspect-[345/300] w-full overflow-hidden [--g:90.72%] lg:aspect-[688/460] lg:[--g:82.7%]">
       <Scene />
-      <img
+      {/* Motion Lab "Idle bob" resting, "Bumpy ride" (squash and stretch over bumps, with speed lines) on
+          hover, focus or tap (Joy, 2026-12-01: the critter you got should have more umph). The crew tiles
+          below keep their own lift. */}
+      <div
         key={mode.id}
-        src={asset(art.src)}
-        alt={art.alt}
-        width={art.width}
-        height={art.height}
+        tabIndex={0}
         style={{ width: `calc(var(--g) * ${art.width / 569})` }}
-        className="quiz-art absolute bottom-0 left-1/2 h-auto -translate-x-1/2"
-      />
+        className="quiz-critter absolute bottom-0 left-1/2 -translate-x-1/2 outline-none"
+      >
+        <img
+          src={asset(art.src)}
+          alt={art.alt}
+          width={art.width}
+          height={art.height}
+          className="quiz-art block h-auto w-full"
+        />
+      </div>
     </div>
   );
 }

@@ -283,7 +283,7 @@ const singlePost = container(
       { _css_classes: 'gtatx-if-hero_video' },
     ),
     column({ padding: box(40, 48, 56, 48), padding_mobile: box(24) }, [
-      backLink(G.backLabel, PAGES.resources, { hide_mobile: 'hidden-mobile' }),
+      backLink(G.backLabel, PAGES.resources),
       container({ flex_gap: gap(20), flex_gap_mobile: gap(16) }, [
         widget('spacer', { space: px(15) }), // Figma's removed eyebrow line
         widget('theme-post-title', { header_size: 'h1', title_color: c('color-ink'), ...type(72, 44, '700', { lh: 0.98, ls: -2.88 }) }),

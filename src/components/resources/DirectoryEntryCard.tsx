@@ -17,7 +17,20 @@ function Art({ photo, className }: { photo?: string; className: string }) {
   return <span aria-hidden="true" className={cx('block shrink-0 bg-sky', className)} />;
 }
 
-const eyebrow = 'text-[12px] uppercase leading-[15px] tracking-[1.4px] text-charcoal';
+/** The item's labels (its eyebrow, split on " · ") as outlined chips, on every screen (Joy, 2026-12-01: desktop matches phones). */
+function Chips({ eyebrow }: { eyebrow?: string }) {
+  const labels = eyebrow ? eyebrow.split(' · ') : [];
+  if (labels.length === 0) return null;
+  return (
+    <ul className="m-0 flex list-none flex-wrap gap-1 p-0">
+      {labels.map((l) => (
+        <li key={l} className="rounded-pill border border-[#888] bg-bg px-[6px] py-1 text-[11px] leading-[16px] tracking-[0.01em] text-ink">
+          {l}
+        </li>
+      ))}
+    </ul>
+  );
+}
 // The action link stretches over its whole card (after:inset-0), so a click anywhere on the card follows it.
 const actionClass =
   "inline-flex items-center gap-2 self-start text-[14px] font-semibold leading-[20px] tracking-[0.01em] text-charcoal outline-none after:absolute after:inset-0 after:content-['']";
@@ -66,9 +79,9 @@ export function DirectoryEntryCard({ item, featured }: { item: DirectoryItem; fe
     return (
       <article className={cx('-m-3 flex h-[calc(100%+1.5rem)] min-w-0 flex-col gap-3 p-3', cardHover)}>
         <Art photo={item.photo} className="h-[200px] w-full lg:h-[220px]" />
-        {item.eyebrow && <p className={cx('m-0', eyebrow)}>{item.eyebrow}</p>}
         <h3 className={titleClass}>{item.title}</h3>
         {item.description && <p className={descClass}>{item.description}</p>}
+        <Chips eyebrow={item.eyebrow} />
         <div className="mt-auto flex flex-col gap-3 pt-1">
           {item.meta && <p className="m-0 text-[11px] leading-[16px] tracking-[0.01em] text-ink">{item.meta}</p>}
           <Action item={item} />
@@ -76,27 +89,17 @@ export function DirectoryEntryCard({ item, featured }: { item: DirectoryItem; fe
       </article>
     );
   }
-  // Phones (Figma 1067:2818): 80px square picture, title 22/28, text 14/20 muted, the eyebrow's
-  // labels as outlined chips, then the link. From sm: the larger row with an eyebrow.
-  const labels = item.eyebrow ? item.eyebrow.split(' · ') : [];
+  // Phones (Figma 1067:2818): 80px square picture, title 22/28, text 14/20 muted, the labels
+  // as outlined chips, then the link. From sm: the larger row.
   return (
     <article className={cx('-mx-3 flex items-start gap-4 border-t border-surface-muted px-3 py-6 sm:gap-5 sm:border-line sm:py-5', cardHover)}>
       <Art photo={item.photo} className="size-[80px] sm:h-[116px] sm:w-[120px]" />
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 self-stretch sm:gap-[6px]">
-        {item.eyebrow && <p className={cx('m-0 hidden sm:block', eyebrow)}>{item.eyebrow}</p>}
         <h3 className={cx(titleClass, 'max-sm:text-[22px] max-sm:font-normal max-sm:leading-[28px] max-sm:tracking-normal')}>{item.title}</h3>
         {item.description && (
-          <p className={cx(descClass, 'max-sm:leading-[20px] max-sm:tracking-[0.01em] max-sm:text-ink-muted')}>{item.description}</p>
+          <p className={cx(descClass, 'max-sm:line-clamp-3 max-sm:leading-[20px] max-sm:tracking-[0.01em] max-sm:text-ink-muted')}>{item.description}</p>
         )}
-        {labels.length > 0 && (
-          <ul className="m-0 flex list-none flex-wrap gap-1 p-0 sm:hidden">
-            {labels.map((l) => (
-              <li key={l} className="rounded-pill border border-[#888] bg-bg px-[6px] py-1 text-[11px] leading-[16px] tracking-[0.01em] text-ink">
-                {l}
-              </li>
-            ))}
-          </ul>
-        )}
+        <Chips eyebrow={item.eyebrow} />
         {item.meta && <p className="m-0 text-[11px] leading-[16px] tracking-[0.01em] text-ink">{item.meta}</p>}
         <Action item={item} row />
       </div>

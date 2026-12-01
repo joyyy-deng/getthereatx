@@ -1,6 +1,7 @@
 [
   {
     "id": "walk",
+    "dollars": 0,
     "title": {
       "en": "Walking"
     },
@@ -42,6 +43,7 @@
   },
   {
     "id": "bike",
+    "dollars": 0,
     "title": {
       "en": "Biking"
     },
@@ -95,6 +97,7 @@
   },
   {
     "id": "bus",
+    "dollars": 1.25,
     "title": {
       "en": "Bus"
     },

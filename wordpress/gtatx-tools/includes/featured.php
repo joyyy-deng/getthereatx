@@ -21,8 +21,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 const GTATX_FEATURED_OPTION = 'gtatx_featured';
-/** Rows shown on the page for "New to this?" (empty ones are skipped). */
+/** How many ticked posts the first fill takes over for "New to this?" (the old per-post boxes). */
 const GTATX_FEATURED_GUIDE_ROWS = 8;
+/** "New to this?" rows the page starts with; staff add or delete rows from there (Joy, 2026-12-01). */
+const GTATX_FEATURED_GUIDE_START_ROWS = 5;
 const GTATX_FEATURED_HAPPENING = 2;
 const GTATX_FEATURED_QUIZ_POSTS = 3;
 
@@ -275,23 +277,65 @@ function gtatx_featured_page() {
 			<h2>Home: “New to this? We got you.”</h2>
 			<?php echo $shot( 'new-to-this.jpg', 'Home page, “New to this? We got you.”: five rows (CapMetro Bus, Bike, Walk, Scooter, Drive); the open row shows a picture, a line and a guide link.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php echo $fallback( 'the 5 newest blog posts tagged “How-tos / guides”, each named by its own title.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<table class="widefat striped" style="max-width:72rem">
-				<thead><tr><th style="width:3rem">Order</th><th>Post or resource</th><th>Row name</th><th>Line (optional)</th><th>Link text (optional)</th></tr></thead>
+			<?php
+			// One table row. $i is the row's key in the form ('__i__' in the template the Add button copies).
+			$guide_row = function ( $i, $row ) use ( $guides ) {
+				ob_start();
+				?>
+				<tr>
+					<td class="gtatx-row-n"></td>
+					<td><?php echo gtatx_featured_select( "gtatx_featured[new_to_this][$i][id]", $row['id'] ?? 0, $guides, 'New to this? row' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
+					<td><input type="text" class="regular-text" style="width:10rem" name="gtatx_featured[new_to_this][<?php echo esc_attr( $i ); ?>][title]" value="<?php echo esc_attr( $row['title'] ?? '' ); ?>" placeholder="e.g. Bike (empty = title)"></td>
+					<td><textarea rows="2" style="width:100%" name="gtatx_featured[new_to_this][<?php echo esc_attr( $i ); ?>][body]" placeholder="Empty = the excerpt"><?php echo esc_textarea( $row['body'] ?? '' ); ?></textarea></td>
+					<td><input type="text" style="width:12rem" name="gtatx_featured[new_to_this][<?php echo esc_attr( $i ); ?>][link]" value="<?php echo esc_attr( $row['link'] ?? '' ); ?>" placeholder="Read the guide"></td>
+					<td><button type="button" class="button-link button-link-delete gtatx-row-delete">Delete</button></td>
+				</tr>
+				<?php
+				return ob_get_clean();
+			};
+			$shown = max( GTATX_FEATURED_GUIDE_START_ROWS, count( $f['new_to_this'] ) );
+			?>
+			<table class="widefat striped" style="max-width:72rem" id="gtatx-guide-rows">
+				<thead><tr><th style="width:3rem">Order</th><th>Post or resource</th><th>Row name</th><th>Line (optional)</th><th>Link text (optional)</th><th style="width:4rem"><span class="screen-reader-text">Delete</span></th></tr></thead>
 				<tbody>
 				<?php
-				for ( $i = 0; $i < GTATX_FEATURED_GUIDE_ROWS; $i++ ) :
-					$row = $f['new_to_this'][ $i ] ?? array();
-					?>
-					<tr>
-						<td><?php echo (int) ( $i + 1 ); ?></td>
-						<td><?php echo gtatx_featured_select( "gtatx_featured[new_to_this][$i][id]", $row['id'] ?? 0, $guides, 'New to this? row ' . ( $i + 1 ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></td>
-						<td><input type="text" class="regular-text" style="width:10rem" name="gtatx_featured[new_to_this][<?php echo (int) $i; ?>][title]" value="<?php echo esc_attr( $row['title'] ?? '' ); ?>" placeholder="e.g. Bike (empty = title)"></td>
-						<td><textarea rows="2" style="width:100%" name="gtatx_featured[new_to_this][<?php echo (int) $i; ?>][body]" placeholder="Empty = the excerpt"><?php echo esc_textarea( $row['body'] ?? '' ); ?></textarea></td>
-						<td><input type="text" style="width:12rem" name="gtatx_featured[new_to_this][<?php echo (int) $i; ?>][link]" value="<?php echo esc_attr( $row['link'] ?? '' ); ?>" placeholder="Read the guide"></td>
-					</tr>
-				<?php endfor; ?>
+				for ( $i = 0; $i < $shown; $i++ ) {
+					echo $guide_row( $i, $f['new_to_this'][ $i ] ?? array() ); // phpcs:ignore WordPress.Security.EscapeOutput
+				}
+				?>
 				</tbody>
 			</table>
+			<template id="gtatx-guide-row"><?php echo $guide_row( '__i__', array() ); // phpcs:ignore WordPress.Security.EscapeOutput ?></template>
+			<p><button type="button" class="button" id="gtatx-guide-add">Add a row</button></p>
+			<script>
+			( function () {
+				var body = document.querySelector( '#gtatx-guide-rows tbody' );
+				var tpl = document.getElementById( 'gtatx-guide-row' );
+				var next = body.rows.length;
+				// Order numbers and labels follow the rows as they are now.
+				function renumber() {
+					Array.prototype.forEach.call( body.rows, function ( tr, n ) {
+						tr.querySelector( '.gtatx-row-n' ).textContent = n + 1;
+						tr.querySelector( 'select' ).setAttribute( 'aria-label', 'New to this? row ' + ( n + 1 ) );
+						tr.querySelector( '.gtatx-row-delete' ).setAttribute( 'aria-label', 'Delete row ' + ( n + 1 ) );
+					} );
+				}
+				document.getElementById( 'gtatx-guide-add' ).addEventListener( 'click', function () {
+					var html = tpl.innerHTML.replace( /__i__/g, String( next++ ) );
+					body.insertAdjacentHTML( 'beforeend', html );
+					renumber();
+					body.rows[ body.rows.length - 1 ].querySelector( 'select' ).focus();
+				} );
+				body.addEventListener( 'click', function ( e ) {
+					var del = e.target.closest( '.gtatx-row-delete' );
+					if ( ! del ) return;
+					del.closest( 'tr' ).remove();
+					renumber();
+					document.getElementById( 'gtatx-guide-add' ).focus();
+				} );
+				renumber();
+			} )();
+			</script>
 
 			<h2 style="margin-top:2.5rem">Home: “See what’s going on in Austin.”</h2>
 			<?php echo $shot( 'happening.jpg', 'Home page, “See what’s going on in Austin.”: two picture cards on the left (card 1 on top), Explore more on the right.' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -352,7 +396,7 @@ function gtatx_featured_save() {
 	update_option(
 		GTATX_FEATURED_OPTION,
 		array(
-			'new_to_this' => array_slice( $guides, 0, GTATX_FEATURED_GUIDE_ROWS ),
+			'new_to_this' => $guides,
 			'happening'   => array_slice( array_values( array_unique( $ids( $in['happening'] ?? array() ) ) ), 0, GTATX_FEATURED_HAPPENING ),
 			'quiz'        => $quiz,
 		),

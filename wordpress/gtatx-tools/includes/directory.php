@@ -659,12 +659,12 @@ function gtatx_happening_style() {
 		'gtatx-happening',
 		'.gtatx-happening{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:32px}'
 		. '.gtatx-happening li{margin:0}'
-		. '.gtatx-happening-card{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;height:218px;padding:16px;overflow:hidden;border:1px solid #fff;background:#d9e8f4;color:#fff!important;text-decoration:none!important}'
-		. '.gtatx-happening-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .15s ease-out}'
+		. '.gtatx-happening-card{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;height:218px;padding:16px;overflow:hidden;isolation:isolate;border:1px solid #fff;background:#d9e8f4;color:#fff!important;text-decoration:none!important}'
+		. '.gtatx-happening-card img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform .15s ease-out}'
 		. '.gtatx-happening-card:hover img{transform:scale(1.02)}'
-		. '.gtatx-happening-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.7))}'
-		. '.gtatx-happening-title{position:relative;z-index:1;font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.01em}'
-		. '.gtatx-happening-card svg{position:relative;z-index:1;flex:none}'
+		. '.gtatx-happening-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,transparent 35%,rgba(0,0,0,.85))}'
+		. '.gtatx-happening-title{position:relative;z-index:2;font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.01em}'
+		. '.gtatx-happening-card svg{position:relative;z-index:2;flex:none}'
 		. '@media (max-width:1023px){.gtatx-happening{gap:24px}.gtatx-happening-card{height:200px}.gtatx-happening-title{font-size:24px}}'
 	);
 }

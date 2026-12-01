@@ -276,7 +276,7 @@ export function RelatedCard({
       </span>
       <span className="flex flex-1 flex-col gap-[10px] p-6">
         {eyebrow && <span className="text-a-eyebrow uppercase text-ink-soft">{eyebrow}</span>}
-        <span className="u-draw text-a-card font-medium text-ink">{title}</span>
+        <span className="text-a-card font-medium text-ink">{title}</span>
         <span className="mt-auto flex items-center justify-end gap-2 text-a-back font-semibold text-ink">
           {action}
           <ArrowIcon />

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import places from '../content/places.json';
+import planModes from '../content/plan-modes.json';
 import resources from '../content/resources.json';
-import { Places, Resources } from '../content/schema';
-import { handoffUrl } from './trip';
+import { Places, PlanModes, Resources } from '../content/schema';
+import { handoffUrl, planCards } from './trip';
 
 const P = Places.parse(places);
 const place = (id: string) => P.find((p) => p.id === id)!;
@@ -29,5 +30,20 @@ describe('Bike Streets hand-off (Bike card)', () => {
 
   it('opens the plain map when no place is picked', () => {
     expect(handoffUrl(bikeStreets, {})).toBe('https://bikestreets.com/tx/austin/');
+  });
+});
+
+describe('planCards order', () => {
+  const modes = PlanModes.parse(planModes);
+  const order = (from: string, to: string) => planCards(modes, place(from), place(to), []).map((c) => c.mode.id);
+
+  it('puts the best mix of time and cost first and driving last', () => {
+    const o = order('downtown', 'north-loop');
+    expect(o.at(-1)).toBe('drive');
+    expect(o.indexOf('bike')).toBeLessThan(o.indexOf('walk'));
+  });
+
+  it('keeps driving last even on a long trip', () => {
+    expect(order('downtown', 'domain').at(-1)).toBe('drive');
   });
 });

@@ -15,14 +15,14 @@ import { PageLink } from './ui/PageLink';
 const SIZES = {
   home: {
     title: '[--m:32] [--d:57] leading-[1.15] lg:leading-[1.05]',
-    button: 'bg-white',
+    button: 'bg-leaf lg:bg-white',
     card: 'flex-row sm:flex-col lg:h-[395px]',
     pic: 'h-[131px] min-w-0 flex-1 sm:h-[200px] sm:flex-none lg:h-[230px]',
     details: 'w-[240px] shrink-0 sm:w-auto',
   },
   community: {
     title: '[--m:32] [--d:45] leading-[1.15] lg:leading-[1.05]',
-    button: 'bg-white',
+    button: 'bg-leaf lg:bg-white',
     card: 'flex-row sm:flex-col lg:h-[295px]',
     pic: 'min-w-0 flex-1 sm:h-[200px] sm:flex-none lg:h-auto lg:min-h-0 lg:flex-1',
     details: 'w-[240px] shrink-0 sm:w-auto',
@@ -91,7 +91,7 @@ export function TogetherBand({
                         decoding="async"
                         src={asset(c.image.src)}
                         alt={c.image.alt}
-                        className="block size-full object-cover transition-transform duration-hover group-hover:scale-[1.02]"
+                        className="block size-full object-cover"
                       />
                     </span>
                     <span className={cx('flex flex-col gap-[10px] p-6 lg:h-[165px] lg:shrink-0', size.details)}>
@@ -118,7 +118,7 @@ export function TogetherBand({
                         decoding="async"
                         src={asset(c.image.src)}
                         alt={c.image.alt}
-                        className="block size-full object-cover transition-transform duration-hover group-hover:scale-[1.02]"
+                        className="block size-full object-cover"
                       />
                     </span>
                     <span className={cx('flex flex-col gap-[10px] p-6 lg:h-[165px] lg:shrink-0', size.details)}>

@@ -11,8 +11,8 @@ export function Logo({ className }: { className?: string; crop?: 'footer' | 'nav
     <img
       src={asset('/brand/logotype.svg')}
       alt="Get There ATX"
-      width={862}
-      height={80}
+      width={1194}
+      height={170}
       className={cx('block h-auto shrink-0', className)}
     />
   );

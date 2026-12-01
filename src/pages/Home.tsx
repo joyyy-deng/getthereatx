@@ -67,9 +67,15 @@ export function Home() {
       <section className="border-b border-navy px-article py-6 lg:border-ink lg:py-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-10">
           <div className="flex min-w-0 flex-col gap-8 lg:flex-1 lg:gap-8">
-            <div className="flex items-start gap-1">
-              <h1 className="m-0 min-w-0 max-w-[203px] flex-1 text-fluid font-semibold leading-[0.9] tracking-[-0.01em] text-ink [--d:80] [--m:45] lg:max-w-[400px]">
-                {copy.hero.title.join(' ')}
+            <div className="flex items-end gap-1 lg:items-start">
+              <h1 className="m-0 min-w-0 flex-1 whitespace-nowrap text-fluid font-semibold leading-[0.9] tracking-[-0.01em] text-ink [--d:80] [--m:45] lg:max-w-[400px]">
+                {/* "Austin," then "your way." on its own line, on every screen. */}
+                {copy.hero.title.join(' ').split(/(?<=,)\s+/).map((line, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <br />}
+                    {line}
+                  </Fragment>
+                ))}
               </h1>
               <CapitolIllustration alt={copy.hero.illustrationAlt} className="ml-auto w-[min(138px,40%)] shrink-0 lg:hidden" />
             </div>
@@ -108,7 +114,7 @@ export function Home() {
             layout="stacked"
             mascot={{ src: '/images/mascots/guides-kangaroo.svg' }}
             hover="fan"
-            className="lg:row-start-2"
+            className="lg:row-start-2 lg:self-end"
           />
         </div>
       </section>
@@ -126,19 +132,21 @@ export function Home() {
               {data.happening.map((item) => {
                 const a = item.action;
                 const cardClass =
-                  'group relative flex h-[200px] items-end justify-between gap-4 overflow-hidden border border-sky bg-sky p-4 lg:h-[218px] lg:border-white';
+                  'group relative isolate flex h-[200px] items-end justify-between gap-4 overflow-hidden border border-sky bg-sky p-4 lg:h-[218px] lg:border-white';
                 const inner = (
                   <>
                     {item.photo && (
                       <img loading="lazy" decoding="async"
                         src={asset(item.photo)}
                         alt=""
-                        className="absolute inset-0 size-full object-cover grayscale transition-transform duration-hover group-hover:scale-[1.02]"
+                        className="absolute inset-0 z-0 size-full object-cover transition-transform duration-hover group-hover:scale-[1.02]"
                       />
                     )}
-                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-[rgb(0_0_0/0.7)]" />
-                    <span className="relative text-fluid font-semibold leading-[1.15] tracking-[-0.01em] text-white [--d:28] [--m:24]">{item.title}</span>
-                    <Arrow className="relative size-4 shrink-0 text-white" />
+                    {/* Explicit layers (picture, gradient, text): some browsers lift the picture above the gradient
+                        once it loads or zooms, and the gradient seemed to vanish (Joy, 2026-12-01). */}
+                    <span aria-hidden="true" className="absolute inset-0 z-[1] bg-gradient-to-b from-transparent from-35% to-[rgb(0_0_0/0.85)]" />
+                    <span className="relative z-[2] text-fluid font-semibold leading-[1.15] tracking-[-0.01em] text-white [--d:28] [--m:24]">{item.title}</span>
+                    <Arrow className="relative z-[2] size-4 shrink-0 text-white" />
                   </>
                 );
                 return (

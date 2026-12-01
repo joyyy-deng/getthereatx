@@ -9,7 +9,7 @@ import { NAV_LINKS } from './siteLinks';
 // Figma "Nav" component (860:1645): 72px tall, logo 188 × 36 at 16px from the
 // edge, three tabs of 16/24px Real Text Demibold with 24px padding and 4px
 // apart, the current page tinted sky (#d9e8f4). No rule under it.
-// Phones and tablets (Figma "Mobile navigation" 865:6072): 80px bar, 24px side
+// Phones and tablets (Figma "Mobile navigation" 865:6072): 56px bar, 24px side
 // padding, 1px rule, logo and the menu icon; the menu opens a full panel (MobileMenu).
 
 export function Nav() {
@@ -22,9 +22,9 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-[1100] bg-bg">
-      <nav aria-label="Main" className="flex h-[80px] items-center justify-between border-b border-rule px-6 py-2 lg:h-[72px] lg:border-b-0 lg:p-0">
+      <nav aria-label="Main" className="flex h-[56px] items-center justify-between border-b border-rule px-6 py-2 lg:h-[72px] lg:border-b-0 lg:p-0">
         <Link to="/" aria-label="Get There ATX home" className="block lg:px-4">
-          <Logo className="w-[210px] lg:hidden" />
+          <Logo className="w-[150px] lg:hidden" />
           <Logo crop="nav" className="hidden w-[188px] lg:block" />
         </Link>
         <ul className="m-0 hidden h-full list-none items-stretch gap-1 p-0 lg:flex">

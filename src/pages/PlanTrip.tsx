@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ModeCard } from '../components/plan/ModeCard';
 import { PlaceCombobox } from '../components/plan/PlaceCombobox';
@@ -63,6 +63,15 @@ export function PlanTrip() {
     if (!from) update({ from: place });
     else if (place.id !== from.id) update({ to: place });
   }
+
+  // Phones: when a trip is set (or changes), start the screen at "Compare ways to get there" so the
+  // cards, headline and map are all in view (Joy, 2026-12-01). Picking a card doesn't move the page.
+  const tripKey = from && to ? `${from.id}>${to.id}` : '';
+  const ready = !!data;
+  useEffect(() => {
+    if (!tripKey || !ready || window.matchMedia('(min-width: 1024px)').matches) return;
+    compareRef.current?.scrollIntoView({ block: 'start' });
+  }, [tripKey, ready]);
 
   if (!data) return <PageLoading />;
   const { copy } = data;
@@ -194,13 +203,13 @@ export function PlanTrip() {
               id="compare-title"
               ref={compareRef}
               tabIndex={-1}
-              className="m-0 scroll-mt-[112px] text-title font-semibold text-ink outline-none lg:text-[28px]"
+              className="m-0 scroll-mt-[72px] text-title font-semibold text-ink outline-none lg:text-[28px]"
             >
               {copy.compareTitle}
             </h2>
-            <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:gap-4">
+            <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:gap-4">
               {cards.map((c) => (
-                <li key={cardKey(c.mode)}>
+                <li key={cardKey(c.mode)} className="min-w-0">
                   <ModeCard
                     card={c}
                     miles={miles}
@@ -244,7 +253,8 @@ export function PlanTrip() {
               </p>
               <p className="m-0 text-fine font-medium text-ink lg:hidden">{timing}</p>
             </div>
-            <div className="h-[300px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:h-auto lg:min-h-0">
+            <div className="relative h-[300px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:h-auto lg:min-h-0">
+              <div className="absolute inset-0">
               <TripMap
                 places={data.places}
                 from={from}
@@ -253,6 +263,7 @@ export function PlanTrip() {
                 mode={picked.mode.id}
                 onPick={pickOnMap}
               />
+              </div>
             </div>
             {/* Figma: A, a line down to B, B. */}
             <ol className="m-0 flex list-none flex-col p-0 text-lead text-ink">
@@ -328,7 +339,7 @@ function HandoffButton({
         resourceId={r.id}
         from="plan"
         mode={mode.id}
-        className="btn-slant flex min-h-[56px] w-full items-center justify-between !rounded-none !border-2 !border-ink !bg-white px-5 text-fine !text-ink !transition-none hover:!border-leaf focus-visible:!border-leaf lg:min-h-[48px] lg:font-semibold"
+        className="btn-slant flex min-h-[48px] w-full items-center justify-between !rounded-none !border-2 !border-ink !bg-white px-5 text-fine !text-ink !transition-none hover:!border-leaf focus-visible:!border-leaf lg:min-h-[48px] lg:font-semibold"
       />
     </div>
   );

@@ -6,7 +6,7 @@ import { DIRECTORY, LEGAL, NAV_LINKS, SOCIAL } from './siteLinks';
 
 /**
  * The phone and tablet menu (no Figma frame; designed from the system, Joy
- * 2026-11-12): fills the screen under the 80px bar. The three pages in large
+ * 2026-11-12): fills the screen under the 56px bar. The three pages in large
  * Demibold type (Figma Headline/Large, 32/1.15), one per row on rules, the
  * current page tinted sky as in the desktop nav; then the footer's mist panel
  * with Contact, the socials and the legal links.
@@ -30,7 +30,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
 
   const contact = DIRECTORY[1][1];
   return (
-    <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[80px] flex flex-col overflow-y-auto bg-bg lg:hidden">
+    <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[56px] flex flex-col overflow-y-auto bg-bg lg:hidden">
       <ul className="m-0 list-none p-0">
         {NAV_LINKS.map((l, i) => (
           <li key={l.to} className="border-b border-rule">

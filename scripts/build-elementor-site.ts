@@ -194,6 +194,7 @@ const eventsGrid = widget('loop-grid', {
   post_query_posts_per_page: 6,
   post_query_query_id: 'gtatx_upcoming_events',
   pagination_type: '',
+  ...hide('mobile'),
 });
 const eventsSection = band(
   {
@@ -203,8 +204,10 @@ const eventsSection = band(
   },
   [
     heading(community.events.title, 'h2', c('color-ink'), ty(36, 28, '600', { lh: [1.05, 1.15], ls: -0.01 })),
+    // Tablet and desktop: the picture cards. Phones: the date list (plugin [gtatx_event_list], Figma 865:6214).
     eventsGrid,
-    mascotCard({ title: community.explore.title, to: community.explore.to, tone: 'leaf', art: 'art-austin-dog.png', layout: 'side', titleSize: [36, 45] }),
+    widget('shortcode', { shortcode: '[gtatx_event_list count="5"]', ...hide('desktop', 'tablet') }),
+    mascotCard({ title: community.explore.title, to: community.explore.to, tone: 'leaf', art: 'art-austin-dog.png', layout: 'side' }),
   ],
 );
 

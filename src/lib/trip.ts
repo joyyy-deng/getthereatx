@@ -68,6 +68,9 @@ export interface CardPlan {
 }
 
 /** Which cards appear, in ranked order. */
+/** How much a dollar of fare weighs against time when ranking the cards. */
+const MINUTES_PER_DOLLAR = 10;
+
 export function planCards(modes: PlanMode[], from: Place, to: Place, prefs: PlanPreference[]): CardPlan[] {
   const mi = routeMiles(from, to);
   const airport = isAirportTrip(from, to);
@@ -89,10 +92,12 @@ export function planCards(modes: PlanMode[], from: Place, to: Place, prefs: Plan
       return sum + (i === -1 ? p.ranking.length : i);
     }, 0);
 
-  // Long rides always sink to the bottom; chips re-rank the rest. Ties keep
-  // the content order (walk, bike, bus, drive, as in Figma), so a tie never
-  // tips toward driving just because it's faster.
-  return cards.sort((a, b) => Number(a.longRide) - Number(b.longRide) || prefScore(a) - prefScore(b));
+  // Best first (Joy, 2026-12-01): a mix of time and cost, each dollar counting as MINUTES_PER_DOLLAR
+  // minutes. Driving always comes last and long rides just before it; chips (when used) break ties,
+  // then the content order (walk, bike, bus).
+  const score = (c: CardPlan) => typicalMinutes(c.minutes) + (c.mode.dollars ?? 0) * MINUTES_PER_DOLLAR;
+  const tier = (c: CardPlan) => (c.mode.id === 'drive' ? 2 : c.longRide ? 1 : 0);
+  return cards.sort((a, b) => tier(a) - tier(b) || score(a) - score(b) || prefScore(a) - prefScore(b));
 }
 
 /** Fill a resource's deepLink with this trip; falls back to its plain url. */

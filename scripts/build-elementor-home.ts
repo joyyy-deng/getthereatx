@@ -97,8 +97,10 @@ const accordion = widget('shortcode', { shortcode: '[gtatx_new_to_this]' });
 const seeAll = (extra: Settings) =>
   mascotCard({ title: home.guides.seeAll.title, to: home.guides.seeAll.to, tone: 'leaf', art: 'art-guides-kangaroo.png', layout: 'stacked', extra });
 
-const guides = band({ ...pad(box(40, 48, 64, 48), box(32, 48, 40, 48), box(32, 24, 40, 24)), ...dir('row', 'column', 'column'), ...gap(40, 24, 24), ...align('flex-start', 'stretch', 'stretch') }, [
-  box_({ ...wd('34%', '100%', '100%'), ...gap(24) }, [
+// Desktop: the left column is as tall as the accordion, title at the top and the card at the bottom,
+// so opening a row moves the card down with it (Joy, 2026-12-01).
+const guides = band({ ...pad(box(40, 48, 64, 48), box(32, 48, 40, 48), box(32, 24, 40, 24)), ...dir('row', 'column', 'column'), ...gap(40, 24, 24), ...align('stretch', 'stretch', 'stretch') }, [
+  box_({ ...wd('34%', '100%', '100%'), ...gap(24), ...justify('space-between') }, [
     sectionTitle(lines(home.guides.title), c('color-ink')),
     seeAll(hide('tablet', 'mobile')),
   ]),

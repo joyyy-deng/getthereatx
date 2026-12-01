@@ -25,7 +25,7 @@ function Chevron({ open }: { open: boolean }) {
       aria-hidden="true"
       viewBox="0 0 24 24"
       fill="none"
-      className={cx('filter-chevron size-4 shrink-0 lg:size-5', open && 'rotate-180')}
+      className={cx('filter-chevron size-[12px] shrink-0 lg:size-5', open && 'rotate-180')}
     >
       <path d="M7 10l5 5 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -53,7 +53,7 @@ function Group({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="flex h-11 w-full items-center justify-between gap-2 border border-line bg-bg px-3 text-left text-[11px] leading-[16px] tracking-[0.01em] text-ink lg:h-auto lg:border-0 lg:px-[10px] lg:py-3 lg:text-[22px] lg:leading-[28px] lg:tracking-normal"
+        className="flex w-full items-center justify-between gap-2 rounded-[2px] border border-border-control bg-bg px-[10px] py-2 text-left text-[11px] leading-[16px] tracking-[0.01em] text-ink lg:rounded-none lg:border-0 lg:py-3 lg:text-[22px] lg:leading-[28px] lg:tracking-normal"
       >
         <span className="min-w-0 max-lg:truncate">
           {group.label}
@@ -104,7 +104,7 @@ export function DirectoryFilters({
   // Figma: the first group starts open on desktop; on phones all start closed.
   const desktop = useMediaQuery('(min-width: 1024px)');
   return (
-    <div role="search" className="flex flex-col gap-4 lg:w-[240px] lg:shrink-0 lg:gap-6">
+    <div role="search" className="flex flex-col gap-3 lg:w-[240px] lg:shrink-0 lg:gap-4">
       <div className="relative">
         <label htmlFor={searchId} className="sr-only">
           {searchLabel}
@@ -116,20 +116,20 @@ export function DirectoryFilters({
           onChange={(e) => onQuery(e.target.value)}
           placeholder={searchLabel}
           // 16px on every screen so iOS doesn't zoom in when the field is focused.
-          className="h-12 w-full border border-border-control bg-bg pl-[10px] pr-10 text-[16px] leading-[24px] text-ink placeholder:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="h-12 w-full border border-border-control bg-bg pl-[14px] pr-10 lg:pl-[10px] text-[16px] leading-[24px] text-ink placeholder:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         />
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
-          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink"
+          className="pointer-events-none absolute right-[14px] top-1/2 size-[18px] -translate-y-1/2 text-ink lg:right-3 lg:size-4"
         >
           <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="2" />
           <path d="M15.5 15.5L20 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
       </div>
-      {/* Phones: the first group full width, the other two side by side. Desktop: one column. */}
-      <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-col lg:gap-0">
+      {/* Phones: the first group full width, the other two side by side. Desktop: one column. Page buttons scroll here on phones. */}
+      <div id="directory-filters" className="scroll-mt-[72px] grid grid-cols-2 gap-x-2 gap-y-1 lg:flex lg:flex-col lg:gap-0">
         {groups.map((g, i) => (
           <Group
             key={g.key}

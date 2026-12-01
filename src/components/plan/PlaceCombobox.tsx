@@ -192,9 +192,9 @@ export function PlaceCombobox({
           alt=""
           width={18}
           height={18}
-          className="mt-0 block size-[18px] shrink-0"
+          className="block size-[18px] shrink-0 self-center"
         />
-        <div className={cx('flex min-w-0 flex-1 flex-col gap-[3px] leading-[1.3]', chevron && 'pr-8')}>
+        <div className={cx('flex min-w-0 flex-1 flex-col gap-px leading-[1.3]', chevron && 'pr-8')}>
           <label
             htmlFor={`${id}-input`}
             className={cx('uppercase', tone === 'white' ? 'text-[12px] leading-[16px] tracking-[0.01em] text-ink-muted lg:text-[14px] lg:font-semibold lg:leading-[20px] lg:text-ink' : 'text-caption font-bold text-ink-soft')}

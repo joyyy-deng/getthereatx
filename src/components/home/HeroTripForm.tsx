@@ -5,6 +5,9 @@ import { Arrow } from '../ui/Arrow';
 import { text } from '../../lib/i18n';
 import { PlaceCombobox } from '../plan/PlaceCombobox';
 
+/** How long the arrow's fly-out and return take before Plan opens (index.css .arrow-exit: 700ms + 150ms delay). */
+const ARROW_EXIT_MS = 850;
+
 /** Motion Lab "Rolling examples": places the empty fields roll through (ids in places.json). */
 const FROM_EXAMPLES = ['ut-austin', 'downtown', 'east-riverside', 'hyde-park'];
 const TO_EXAMPLES = ['mueller', 'domain', 'zilker', 'airport'];
@@ -35,12 +38,18 @@ export function HeroTripForm({
   const examples = (ids: string[]) =>
     ids.map((id) => places.find((p) => p.id === id)).filter((p): p is Place => !!p).map((p) => text(p.name));
 
+  // The site's "Exit and return" arrow plays on click (not on hover), then Plan opens (Joy, 2026-12-01).
+  const [going, setGoing] = useState(false);
   function planTrip() {
+    if (going) return;
     const p = new URLSearchParams();
     if (from) p.set('from', from.id);
     if (to) p.set('to', to.id);
     const qs = p.toString();
-    navigate(qs ? `/plan?${qs}` : '/plan');
+    const go = () => navigate(qs ? `/plan?${qs}` : '/plan');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+    setGoing(true);
+    window.setTimeout(go, ARROW_EXIT_MS);
   }
 
   return (
@@ -96,10 +105,11 @@ export function HeroTripForm({
         <button
           type="submit"
           aria-label={buttonLabel}
-          // No hover animation (Joy 2026-11-19).
-          className="grid size-16 shrink-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 place-items-center rounded-pill bg-navy text-bg lg:size-[124px]"
+          // No hover animation (Joy 2026-11-19); the arrow flies out when clicked (index.css .arrow-click).
+          data-go={going || undefined}
+          className="arrow-click grid size-16 shrink-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 place-items-center rounded-pill bg-navy text-bg lg:size-[124px]"
         >
-          <Arrow still className="size-7 lg:size-10" />
+          <Arrow className="size-7 lg:size-10" />
         </button>
       </div>
     </form>

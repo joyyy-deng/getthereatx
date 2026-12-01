@@ -26,7 +26,7 @@
           "title": "CapMetro Bus",
           "body": "Find your stop, check the fare and signal before you get off.",
           "image": {
-            "src": "/images/home/first-bus-ride-bw.jpg",
+            "src": "/images/home/first-bus-ride.jpg",
             "alt": "A blue CapMetro bus on a downtown Austin street"
           },
           "linkLabel": "Read the first-time bus guide"
@@ -53,7 +53,10 @@
     },
     "discover": {
       "title": "See what’s going on in Austin.",
-      "featured": [],
+      "featured": [
+        "list:austin-downtown-to-airport-shuttle",
+        "list:ut-event-parking"
+      ],
       "explore": {
         "title": [
           "Explore more"

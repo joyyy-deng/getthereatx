@@ -554,10 +554,6 @@ table.gtatx-table {
 	font-size: 14px;
 	font-weight: 600;
 }
-.gtatx-card:hover .gtatx-card-title {
-	text-decoration: underline;
-}
-
 .gtatx-cta-wrap {
 	padding-bottom: 40px;
 }
