@@ -91,8 +91,8 @@ const header = box_(
   },
   [
     box_({ ...dir('row'), ...align('center'), ...justify('space-between'), ...gap(16), ...pad(box(0, 0, 0, 16), box(8, 24), box(8, 24)), ...minH(72, 80, 80) }, [
-      pic('art-logo-nav.png', 'Get There ATX', { w: 188, link: PAGES.home, ...hide('tablet', 'mobile') }),
-      pic('art-logo-footer.png', 'Get There ATX', { w: [210, 210, 210], link: PAGES.home, ...hide('desktop') }),
+      pic('art-logotype.png', 'Get There ATX', { w: 188, link: PAGES.home, ...hide('tablet', 'mobile') }),
+      pic('art-logotype.png', 'Get There ATX', { w: [150, 150, 150], link: PAGES.home, ...hide('desktop') }),
       // The links (or the menu button), then the language menu: GTranslate's own [gtranslate] widget,
       // styled by the plugin (content.php, .gtatx-lang) as a small "English" dropdown on desktop and a
       // globe before the menu button on tablets and phones (Joy, 2026-12-02).
@@ -160,7 +160,7 @@ const footer = box_(
   },
   [
     box_({ ...wd('38.9%', '100%', '100%'), ...gap(12, 24, 24), ...pad(box(40, 64), box(24), box(24)) }, [
-      pic('art-logo-footer.png', 'Get There ATX', { w: [330, 248, 248], link: PAGES.home }),
+      pic('art-logotype.png', 'Get There ATX', { w: [330, 248, 248], link: PAGES.home }),
       heading('Keep Austin<br>Moving.', 'p', c('color-ink'), ty(32, 22, '600', { lh: [1.15, '28px'], ls: -0.01 })),
       // Mailing list (React Footer, Joy 2026-11-19): white with a dark outline, green slant wash on hover.
       cta(MAILING_LIST.label, MAILING_LIST.href, '#ffffff', c('color-ink'), 'ink', true, {

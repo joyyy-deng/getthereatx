@@ -8,10 +8,7 @@
 //   art-austin-dog.png       Home "Explore more" mascot (already mirrored, as on the site)
 //   art-drive-dogs.png       Community "Explore Austin" dogs' car (peeks up on hover)
 //   art-arrow-{ink,navy,white}.png   Joy's angled arrow (↗, prototype Arrow.tsx), 16px design size at 6×
-//   art-logo-nav.png         desktop nav logo (188 × 36 crop of logo-2027.png)
-//   art-logo-footer.png      footer / phone-nav logo (330 × 106 crop)
-//
-// The crops use the same percentages as src/components/layout/Logo.tsx.
+//   art-logotype.png         the wordmark in the nav and footer (public/brand/logotype.svg, as Logo.tsx)
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -65,11 +62,8 @@ for (const [name, color] of [['ink', '#111111'], ['navy', '#17324d'], ['white', 
   );
 }
 
-// Logo crops (Logo.tsx): the image sits inside a fixed-aspect box at these percentages.
-const logo = join(ROOT, 'public', 'brand', 'logo-2027.png');
-const crop = (w: number, h: number, left: number, top: number, iw: number, ih: number) =>
-  `<div style="position:relative;width:${w}px;height:${h}px;overflow:hidden"><img src="file://${logo}" style="position:absolute;max-width:none;left:${left}%;top:${top}%;width:${iw}%;height:${ih}%"></div>`;
-await render('art-logo-nav.png', 188, 36, crop(188, 36, -6.11, -160.21, 222.13, 654.55), 3);
-await render('art-logo-footer.png', 330, 106, crop(330, 106, -5.7, -65.68, 207.22, 368.18), 3);
+// The wordmark (Logo.tsx uses public/brand/logotype.svg in the nav and footer; Joy 2026-12-02).
+// 1194 px wide, so it stays sharp up to the footer's 330 px on 3× screens.
+await svg('art-logotype.png', 'brand/logotype.svg', 1);
 
 await browser.close();

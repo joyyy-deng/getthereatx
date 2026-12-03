@@ -4,7 +4,7 @@
  "type": "header",
  "content": [
   {
-   "id": "acbdba7",
+   "id": "0ada797",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -130,7 +130,7 @@
    },
    "elements": [
     {
-     "id": "a5e4e59",
+     "id": "ceedf66",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -223,12 +223,12 @@
      },
      "elements": [
       {
-       "id": "9547a8d",
+       "id": "9d092ba",
        "elType": "widget",
        "widgetType": "image",
        "settings": {
         "image": {
-         "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-logo-nav.png",
+         "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-logotype.png",
          "id": "",
          "alt": "Get There ATX",
          "source": "library"
@@ -263,12 +263,12 @@
        "elements": []
       },
       {
-       "id": "138bf4f",
+       "id": "7aa2bb2",
        "elType": "widget",
        "widgetType": "image",
        "settings": {
         "image": {
-         "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-logo-footer.png",
+         "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-logotype.png",
          "id": "",
          "alt": "Get There ATX",
          "source": "library"
@@ -277,17 +277,17 @@
         "align": "left",
         "width": {
          "unit": "px",
-         "size": 210,
+         "size": 150,
          "sizes": []
         },
         "width_tablet": {
          "unit": "px",
-         "size": 210,
+         "size": 150,
          "sizes": []
         },
         "width_mobile": {
          "unit": "px",
-         "size": 210,
+         "size": 150,
          "sizes": []
         },
         "object-fit": "contain",
@@ -302,7 +302,7 @@
        "elements": []
       },
       {
-       "id": "2ac768a",
+       "id": "9b768f9",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -380,7 +380,7 @@
        },
        "elements": [
         {
-         "id": "ff53bf9",
+         "id": "d3f329b",
          "elType": "widget",
          "widgetType": "nav-menu",
          "settings": {
@@ -532,7 +532,7 @@
          "elements": []
         },
         {
-         "id": "bd6c534",
+         "id": "d01cca7",
          "elType": "widget",
          "widgetType": "shortcode",
          "settings": {

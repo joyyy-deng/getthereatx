@@ -39,3 +39,8 @@
   text-transform: none;
   min-height: 0;
 }
+/* Hello Elementor keeps button text on one line; the prototype lets it wrap (a long Resources
+   filter heading ran under its arrow). Buttons that must stay on one line say so themselves. */
+button {
+  white-space: normal;
+}

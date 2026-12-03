@@ -93,6 +93,16 @@
 	display: block;
 	transition: transform 700ms var(--gtatx-ease);
 }
+/* Elementor arrow pictures (cta buttons, cards): the widget is only as tall as the arrow, so the
+   button row centers it on the label. Without this the theme's 26px line height left the arrow
+   at the top of a taller box (the footer's "Join our mailing list"). */
+.elementor-widget.gtatx-arrow-x,
+.gtatx-arrow-x > .elementor-widget-container {
+	line-height: 0;
+}
+.gtatx-arrow-x .gtatx-ax {
+	display: block;
+}
 .gtatx-ax > :is(img, svg) + :is(img, svg) {
 	position: absolute;
 	inset: 0;
@@ -299,6 +309,11 @@
    (class gtatx-cq), like the prototype follows the window. */
 .gtatx-cq {
 	container: gtatx / inline-size;
+	/* A container query keeps everything inside the band in the band's own layer, so the From / To
+	   place list would open behind the next section. Lift the band over what follows it (still
+	   under the sticky header, z-index 1100). */
+	position: relative;
+	z-index: 2;
 }
 .gtatx-app[data-gtatx-mount='tripform']:not(#gtatx-a):not(#gtatx-b):not(#gtatx-c) {
 	container-type: normal;
