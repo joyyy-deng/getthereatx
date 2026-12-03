@@ -1,0 +1,355 @@
+/*
+ * GetThereATX motion for the Elementor pages (Home, Community, header, footer).
+ * The same Motion Lab hovers as the prototype (src/styles/index.css, Joy 2026-11-19 / 12-01),
+ * keyed on classes the Elementor templates carry (scripts/elementor-kit.ts) and on small
+ * pieces js/motion.js adds (the wash layer, the second arrow, the deck sheets, speed lines).
+ * Loaded on every front-end page by includes/motion.php. Everything is off for reduced motion.
+ */
+
+:root {
+	--gtatx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--gtatx-leaf: #74ab60;
+	--gtatx-sky: #d9e8f4;
+	--gtatx-navy: #17324d;
+	--gtatx-ink: #111111;
+}
+
+/* ---------- "Slant wash": a leaf square tilted 35deg rides up from the bottom-left ---------- */
+.gtatx-slant,
+.gtatx-nav .elementor-nav-menu--main .elementor-item {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+}
+.gtatx-wash {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	z-index: -1;
+	width: 320%;
+	aspect-ratio: 1;
+	pointer-events: none;
+	background: var(--gtatx-leaf);
+	transform: translate(-50%, -50%) rotate(35deg) translateY(78%);
+	transition: transform 1200ms var(--gtatx-ease);
+}
+:is(.gtatx-slant, .gtatx-nav .elementor-item):is(:hover, :focus-visible) > .gtatx-wash {
+	transform: translate(-50%, -50%) rotate(35deg) translateY(0);
+}
+/* The outline turns leaf at once. */
+.gtatx-slant:is(:hover, :focus-visible) {
+	border-color: var(--gtatx-leaf) !important;
+}
+/* Desktop: the "Get there together" button starts white (green on phones and tablets). */
+@media (min-width: 1025px) {
+	.gtatx-slant.gtatx-white-desktop {
+		background-color: #ffffff !important;
+	}
+}
+
+/* ---------- Header menu: the current page stays leaf, the others wash on hover ---------- */
+.gtatx-nav .elementor-nav-menu--main .elementor-item {
+	color: var(--gtatx-ink) !important;
+}
+.gtatx-nav .elementor-nav-menu--main .elementor-item.elementor-item-active {
+	background-color: var(--gtatx-leaf) !important;
+}
+
+/* ---------- Underlines that draw out from the left ---------- */
+.gtatx-udraw .elementor-heading-title {
+	display: inline;
+	background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+	padding-bottom: 2px;
+	transition: background-size 700ms var(--gtatx-ease);
+}
+.gtatx-udraw .elementor-heading-title a {
+	color: inherit !important;
+	text-decoration: none !important;
+}
+.gtatx-udraw:is(:hover, :focus-within) .elementor-heading-title,
+:is(a, button):is(:hover, :focus-visible) .gtatx-udraw .elementor-heading-title,
+.gtatx-u {
+	background-size: 100% 1.5px;
+}
+.gtatx-u {
+	background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+	padding-bottom: 2px;
+	transition: background-size 700ms var(--gtatx-ease);
+}
+:is(a, button):is(:hover, :focus-visible) .gtatx-u,
+.gtatx-u:hover {
+	background-size: 100% 1.5px;
+}
+
+/* ---------- "Exit and return" arrows: the arrow flies out top right, a copy comes in bottom left ---------- */
+.gtatx-ax {
+	position: relative;
+	display: inline-block;
+	overflow: hidden;
+	line-height: 0;
+	vertical-align: top;
+}
+.gtatx-ax > :is(img, svg) {
+	display: block;
+	transition: transform 700ms var(--gtatx-ease);
+}
+.gtatx-ax > :is(img, svg) + :is(img, svg) {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	transform: translate(-120%, 120%);
+}
+:is(a, button, .gtatx-host):is(:hover, :focus-visible) .gtatx-ax > :is(img, svg):first-child {
+	transform: translate(120%, -120%);
+}
+:is(a, button, .gtatx-host):is(:hover, :focus-visible) .gtatx-ax > :is(img, svg) + :is(img, svg) {
+	transform: none;
+	transition-delay: 150ms;
+}
+
+/* ---------- "Deck fan" (See all guides): three sheets fan out behind the card ---------- */
+.gtatx-fan-deck {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	width: 100%;
+}
+.gtatx-fan-deck:has(> .elementor-hidden-desktop) {
+	display: none;
+}
+@media (max-width: 1024px) {
+	.gtatx-fan-deck:has(> .elementor-hidden-desktop) {
+		display: flex;
+	}
+	.gtatx-fan-deck:has(> .elementor-hidden-tablet) {
+		display: none;
+	}
+}
+@media (max-width: 767px) {
+	.gtatx-fan-deck:has(> .elementor-hidden-tablet) {
+		display: flex;
+	}
+	.gtatx-fan-deck:has(> .elementor-hidden-mobile) {
+		display: none;
+	}
+}
+.gtatx-fan-sheet {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 1.5px solid var(--gtatx-ink);
+	transform-origin: 50% 110%;
+	transition: transform 1200ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.gtatx-fan-sheet--1 { background: var(--gtatx-sky); }
+.gtatx-fan-sheet--2 { background: #fdc601; }
+.gtatx-fan-sheet--3 { background: var(--gtatx-navy); }
+.gtatx-fan-deck > .gtatx-fan {
+	transition: transform 1200ms var(--gtatx-ease);
+}
+.gtatx-fan-deck:is(:hover, :focus-within) .gtatx-fan-sheet--1 { transform: rotate(-6deg) translateX(-16px); }
+.gtatx-fan-deck:is(:hover, :focus-within) .gtatx-fan-sheet--2 { transform: rotate(-3deg) translateX(-8px); transition-delay: 80ms; }
+.gtatx-fan-deck:is(:hover, :focus-within) .gtatx-fan-sheet--3 { transform: rotate(1.5deg); transition-delay: 160ms; }
+.gtatx-fan-deck:is(:hover, :focus-within) > .gtatx-fan { transform: translateY(8px) rotate(1deg); }
+
+/* ---------- "Scoot forward" (Explore more): the mascot scoots ahead, speed lines behind ---------- */
+.gtatx-scoot-wrap { position: relative; display: block; }
+.gtatx-scoot-mascot {
+	position: relative;
+	display: block;
+	transition: transform 600ms var(--gtatx-ease);
+}
+.gtatx-scoot-lift {
+	display: block;
+	transform-origin: 25% 100%;
+	transition: transform 550ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gtatx-scoot-lines {
+	position: absolute;
+	right: 100%;
+	top: 50%;
+	display: grid;
+	gap: 8px;
+	margin-right: 6px;
+	color: var(--gtatx-navy);
+	opacity: 0;
+	transform: translate(16px, -50%);
+	transition: opacity 600ms var(--gtatx-ease), transform 600ms var(--gtatx-ease);
+	pointer-events: none;
+}
+.gtatx-scoot-lines i { display: block; height: 3px; border-radius: 3px; background: currentColor; }
+.gtatx-scoot-lines i:nth-child(1) { width: 34px; }
+.gtatx-scoot-lines i:nth-child(2) { width: 20px; margin-left: 12px; }
+.gtatx-scoot-lines i:nth-child(3) { width: 28px; margin-left: 4px; }
+.gtatx-scoot:is(:hover, :focus-visible, :focus-within) .gtatx-scoot-mascot { transform: translateX(22px) rotate(-5deg); }
+.gtatx-scoot:is(:hover, :focus-visible, :focus-within) .gtatx-scoot-lift { transform: translateY(-10px) rotate(-4deg); transition-delay: 350ms; }
+.gtatx-scoot:is(:hover, :focus-visible, :focus-within) .gtatx-scoot-lines { opacity: 1; transform: translate(0, -50%); }
+/* Facing left (the Explore dog): scoots all the way left, lines trailing on its right. */
+.gtatx-scoot--left .gtatx-scoot-mascot { transition-duration: 900ms; }
+.gtatx-scoot--left .gtatx-scoot-lift { transform-origin: 75% 100%; }
+.gtatx-scoot--left .gtatx-scoot-lines { right: auto; left: 100%; top: 52%; margin: 0 0 0 6px; transform: translate(-16px, -50%) scaleX(-1); }
+.gtatx-scoot--left .gtatx-scoot-lines i { margin-left: 0 !important; }
+.gtatx-scoot:is(:hover, :focus-visible, :focus-within) .gtatx-scoot--left .gtatx-scoot-mascot { transform: translateX(-48px); }
+.gtatx-scoot:is(:hover, :focus-visible, :focus-within) .gtatx-scoot--left .gtatx-scoot-lift { transform: translateY(-10px) rotate(4deg); }
+.gtatx-scoot:is(:hover, :focus-visible, :focus-within) .gtatx-scoot--left .gtatx-scoot-lines { transform: translate(0, -50%) scaleX(-1); }
+@media (min-width: 1025px) {
+	.gtatx-scoot:is(:hover, :focus-visible, :focus-within) .gtatx-scoot--left .gtatx-scoot-mascot { transform: translateX(-150px); }
+}
+
+/* ---------- "Peek" (Community's Explore Austin): the dogs' car sits half below the edge, pops up ---------- */
+.gtatx-peek-art img {
+	transform: translateY(42%);
+	transform-origin: 70% 100%;
+	transition: transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gtatx-peek:is(:hover, :focus-visible, :focus-within) .gtatx-peek-art img {
+	transform: translateY(-4%) rotate(-4deg);
+}
+
+/* ---------- Program cards: white, sky on hover ---------- */
+.gtatx-card-sky {
+	transition: background-color 150ms ease-out;
+}
+.gtatx-card-sky:is(:hover, :focus-visible) {
+	background-color: var(--gtatx-sky) !important;
+}
+
+/* ---------- Home hero picture ([gtatx_hero_art]), Motion Lab "On the road" ---------- */
+.gtatx-hero-art {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 451 / 448;
+	overflow: hidden;
+}
+.gtatx-hero-art > img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+}
+.gtatx-hero-art > .gtatx-hero-sky {
+	top: 0.24%;
+	object-fit: fill;
+}
+.gtatx-hero-road {
+	position: absolute;
+	inset: auto 0 0 0;
+	width: 100%;
+	height: 18%;
+	background: #b9c9da;
+	overflow: hidden;
+	perspective: 120px;
+}
+.gtatx-hero-road i {
+	position: absolute;
+	left: 50%;
+	top: -40%;
+	width: 4%;
+	height: 40%;
+	margin-left: -2%;
+	background: #fff;
+	animation: gtatx-hero-dash 1s linear infinite;
+}
+.gtatx-hero-road i:nth-child(2) { animation-delay: -0.5s; }
+@keyframes gtatx-hero-dash {
+	from { top: 110%; transform: scaleX(2.4); }
+	to { top: -40%; transform: none; }
+}
+@keyframes gtatx-hero-bump {
+	0%, 100% { transform: translateY(0) scale(1, 1); }
+	30% { transform: translateY(-1%) scale(0.99, 1.015); }
+	55% { transform: translateY(0) scale(1.015, 0.98); }
+	70% { transform: translateY(-0.3%) scale(1, 1); }
+}
+@keyframes gtatx-hero-drift {
+	to { transform: translateX(-6%); }
+}
+.gtatx-hero-art > .gtatx-hero-bus {
+	top: auto;
+	bottom: 8%;
+	transform-origin: 50% 100%;
+	animation: gtatx-hero-bump 1.8s ease-in-out infinite;
+}
+.gtatx-hero-art > .gtatx-hero-skyline {
+	animation: gtatx-hero-drift 28s linear infinite alternate;
+}
+
+/* Home headline: "Austin," / "your way." never wrap further (Home.tsx whitespace-nowrap). */
+.gtatx-nowrap .elementor-heading-title {
+	white-space: nowrap;
+}
+
+/* ---------- Home trip card ([gtatx_trip_form]) ----------
+   The plugin's tools pick phone or desktop layout from their own width. The trip card sits in a column
+   ~700px wide, so it would always look like the phone version. Here it follows the full-width hero band
+   (class gtatx-cq), like the prototype follows the window. */
+.gtatx-cq {
+	container: gtatx / inline-size;
+}
+.gtatx-app[data-gtatx-mount='tripform']:not(#gtatx-a):not(#gtatx-b):not(#gtatx-c) {
+	container-type: normal;
+}
+
+/* ---------- "New to this?" accordion ([gtatx_new_to_this]) ---------- */
+.gtatx-js .gtatx-guides-body-wrap {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 600ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.gtatx-js .gtatx-guides-row[data-open] .gtatx-guides-body-wrap { grid-template-rows: 1fr; }
+.gtatx-guides-body-wrap > div { min-height: 0; overflow: hidden; }
+.gtatx-js .gtatx-guides-panel {
+	clip-path: inset(0 0 100% 100%);
+	transition: clip-path 700ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.gtatx-js .gtatx-guides-row[data-open] .gtatx-guides-panel { clip-path: inset(0 0 0 0); }
+.gtatx-js .gtatx-guides-panel img {
+	transform: scale(1.1);
+	transition: transform 900ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.gtatx-js .gtatx-guides-row[data-open] .gtatx-guides-panel img { transform: none; }
+.gtatx-js .gtatx-guides-words {
+	opacity: 0;
+	transform: translateY(8px);
+	transition: opacity 450ms ease-out, transform 450ms ease-out;
+}
+.gtatx-js .gtatx-guides-row[data-open] .gtatx-guides-words { opacity: 1; transform: none; transition-delay: 250ms; }
+.gtatx-guides-plus path + path {
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: transform 450ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.gtatx-guides-row[data-open] .gtatx-guides-plus path + path { transform: rotate(90deg); }
+
+@media (prefers-reduced-motion: reduce) {
+	.gtatx-wash,
+	.gtatx-udraw .elementor-heading-title,
+	.gtatx-u,
+	.gtatx-ax > :is(img, svg),
+	.gtatx-fan-sheet,
+	.gtatx-fan-deck > .gtatx-fan,
+	.gtatx-scoot-mascot,
+	.gtatx-scoot-lift,
+	.gtatx-scoot-lines,
+	.gtatx-peek-art img,
+	.gtatx-card-sky,
+	.gtatx-js .gtatx-guides-body-wrap,
+	.gtatx-js .gtatx-guides-panel,
+	.gtatx-js .gtatx-guides-panel img,
+	.gtatx-js .gtatx-guides-words,
+	.gtatx-guides-plus path + path {
+		transition: none !important;
+	}
+	.gtatx-hero-road i,
+	.gtatx-hero-art > .gtatx-hero-bus,
+	.gtatx-hero-art > .gtatx-hero-skyline {
+		animation: none;
+	}
+}

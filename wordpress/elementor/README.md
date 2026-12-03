@@ -51,8 +51,15 @@ files.
 
 - **Font.** Widgets ask for Real Text Pro (`ff-real-text-pro`); the site needs the Adobe
   Fonts kit loaded (runbook step 1).
-- **Trip card.** The From / To form belongs to the plugin, so on Home the card is a heading
-  and a button to Plan your trip.
+- **Trip card and hero picture.** Home's "Plan a trip" card is the plugin's `[gtatx_trip_form]`
+  (the real From / To fields; change the words in the shortcode's `title` and `button`), and the
+  picture is `[gtatx_hero_art]` (layers, so the bus bumps along). Both need plugin 0.4.3 or later.
+- **Motion.** The hovers and animations (green slant wash, arrows that fly out and back, drawn
+  underlines, the See all guides deck fan, the Explore dog's scoot, the Community car peek, the
+  "New to this?" rows easing open) come from the plugin's `css/motion.css` and `js/motion.js`,
+  keyed on CSS classes these templates carry (`gtatx-slant`, `gtatx-arrow-x`, `gtatx-udraw`,
+  `gtatx-fan`, `gtatx-scoot`, `gtatx-peek`, `gtatx-card-sky`, `gtatx-nav`, `gtatx-cq`). Don't remove
+  those classes in Elementor (Advanced → CSS Classes) or the motion stops.
 - **Menu.** The header's Nav Menu widget shows the menu with slug `gtatx-main` (Appearance
   -> Menus, runbook step 2).
 - **Re-importing** adds a new copy of the template; delete the old one first.

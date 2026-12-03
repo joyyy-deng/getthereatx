@@ -627,7 +627,8 @@ function gtatx_happening_shortcode( $atts ) {
 		return '';
 	}
 	gtatx_happening_style();
-	$arrow = '<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12 12 4M5 4h7v7"/></svg>';
+	// The site's arrow, with "Exit and return" on hover (includes/motion.php).
+	$arrow = gtatx_arrow_html( 16 );
 	$html  = '<ul class="gtatx-happening">';
 	foreach ( $posts as $p ) {
 		$url   = 'gtatx_resource' === $p->post_type ? gtatx_full_url( get_post_meta( $p->ID, 'gtatx_url', true ) ) : get_permalink( $p );
@@ -664,7 +665,7 @@ function gtatx_happening_style() {
 		. '.gtatx-happening-card:hover img{transform:scale(1.02)}'
 		. '.gtatx-happening-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,transparent 35%,rgba(0,0,0,.85))}'
 		. '.gtatx-happening-title{position:relative;z-index:2;font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.01em}'
-		. '.gtatx-happening-card svg{position:relative;z-index:2;flex:none}'
+		. '.gtatx-happening-card .gtatx-ax{position:relative;z-index:2;flex:none}'
 		. '@media (max-width:1023px){.gtatx-happening{gap:24px}.gtatx-happening-card{height:200px}.gtatx-happening-title{font-size:24px}}'
 	);
 }
@@ -723,15 +724,19 @@ function gtatx_new_to_this_shortcode() {
 		$body  = $body ? $body : ( $res ? get_post_meta( $p->ID, 'gtatx_description', true ) : gtatx_plain( get_the_excerpt( $p ) ) );
 		$label = $label ? $label : ( $out ? 'Visit website' : ( get_post_meta( $p->ID, 'gtatx_hero_video', true ) ? 'Watch the video' : 'Read the guide' ) );
 		$photo = gtatx_card_photo( $p );
-		$html .= sprintf(
-			'<details name="gtatx-guides"%1$s><summary><h3>%2$s</h3><span class="gtatx-guides-icon" aria-hidden="true"></span></summary><div class="gtatx-guides-panel">%3$s%4$s<p class="gtatx-guides-link"><a href="%5$s"%6$s>%7$s <span aria-hidden="true">↗</span></a></p></div></details>',
-			0 === $i ? ' open' : '',
+		$panel  = 'gtatx-guide-' . $p->ID;
+		$html  .= sprintf(
+			'<div class="gtatx-guides-row"%1$s><h3><button type="button" class="gtatx-guides-toggle" aria-expanded="%2$s" aria-controls="%3$s">%4$s<svg class="gtatx-guides-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></h3><div class="gtatx-guides-body-wrap" id="%3$s"><div><div class="gtatx-guides-panel">%5$s<div class="gtatx-guides-words">%6$s<p class="gtatx-guides-link"><a href="%7$s"%8$s>%9$s %10$s</a></p></div></div></div></div></div>',
+			0 === $i ? ' data-open' : '',
+			0 === $i ? 'true' : 'false',
+			esc_attr( $panel ),
 			esc_html( $name ),
-			$photo ? sprintf( '<img src="%s" alt="" loading="lazy" decoding="async">', esc_url( $photo ) ) : '',
+			$photo ? sprintf( '<div class="gtatx-guides-photo"><img src="%s" alt="" loading="lazy" decoding="async"></div>', esc_url( $photo ) ) : '',
 			$body ? '<p class="gtatx-guides-body">' . esc_html( $body ) . '</p>' : '',
 			esc_url( $url ),
 			$out ? ' target="_blank" rel="noopener noreferrer"' : '',
-			esc_html( $label )
+			esc_html( $label ),
+			gtatx_arrow_html( 12 )
 		);
 	}
 	return $html . '</div>';
@@ -750,19 +755,20 @@ function gtatx_new_to_this_style() {
 	wp_add_inline_style(
 		'gtatx-guides',
 		'.gtatx-guides{border-bottom:1px solid #151515}'
-		. '.gtatx-guides details{border-top:1px solid #151515}'
-		. '.gtatx-guides summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 20px 16px;cursor:pointer;list-style:none;color:#111}'
-		. '.gtatx-guides summary::-webkit-details-marker{display:none}'
-		. '.gtatx-guides summary h3{margin:0;font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:inherit}'
-		. '.gtatx-guides-icon{position:relative;width:32px;height:32px;flex:none}'
-		. '.gtatx-guides-icon::before,.gtatx-guides-icon::after{content:"";position:absolute;left:8px;right:8px;top:15px;height:2px;border-radius:2px;background:currentColor}'
-		. '.gtatx-guides-icon::after{transform:rotate(90deg)}'
-		. '.gtatx-guides details[open] .gtatx-guides-icon::after{display:none}'
+		. '.gtatx-guides-row{border-top:1px solid #151515}'
+		. '.gtatx-guides h3{margin:0}'
+		. '.gtatx-guides button.gtatx-guides-toggle,.gtatx-guides button.gtatx-guides-toggle:is(:hover,:focus){display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:20px 0 20px 16px!important;border:0!important;border-radius:0!important;background:none!important;color:#111!important;text-align:left;cursor:pointer;font-family:inherit;font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.01em;text-transform:none;box-shadow:none}'
+		. '.gtatx-guides-plus{width:32px;height:32px;flex:none}'
 		. '.gtatx-guides-panel{display:flex;flex-direction:column;gap:16px;padding:24px;background:#d9e8f4}'
+		. '.gtatx-guides-photo{overflow:hidden;border:1px solid #d9e8f4}'
 		. '.gtatx-guides-panel img{display:block;width:100%;height:180px;object-fit:cover;margin:0}'
+		. '.gtatx-guides-words{display:flex;flex-direction:column;gap:16px}'
 		. '.gtatx-guides-body{margin:0;font-size:22px;line-height:28px;color:#17324d}'
 		. '.gtatx-guides-link{margin:0;font-size:14px;line-height:20px;letter-spacing:.01em}'
-		. '.gtatx-guides-link a{color:#1268b3;text-decoration:underline;text-underline-offset:4px}'
-		. '@media (max-width:1023px){.gtatx-guides summary{padding:16px 0}.gtatx-guides summary h3{font-size:22px;font-weight:400;line-height:28px}.gtatx-guides-icon{width:24px;height:24px}.gtatx-guides-icon::before,.gtatx-guides-icon::after{left:6px;right:6px;top:11px}.gtatx-guides-panel{padding:16px}.gtatx-guides-panel img{height:150px}.gtatx-guides-body{font-size:16px;line-height:24px}.gtatx-guides-link{font-size:12px;line-height:16px}}'
+		. '.gtatx-guides-link a{color:#1268b3!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}'
+		. '.gtatx-guides-link a:hover{text-decoration-thickness:2px}'
+		. '.gtatx-guides-link .gtatx-ax{margin-left:4px;vertical-align:baseline}'
+		. '.gtatx-js .gtatx-guides-row:not([data-open]) .gtatx-guides-body-wrap{visibility:hidden;transition:grid-template-rows 600ms cubic-bezier(.7,0,.2,1),visibility 0s 600ms}'
+		. '@media (max-width:1023px){.gtatx-guides button.gtatx-guides-toggle,.gtatx-guides button.gtatx-guides-toggle:is(:hover,:focus){padding:16px 0!important;font-size:22px;font-weight:400;line-height:28px;letter-spacing:0}.gtatx-guides-plus{width:24px;height:24px}.gtatx-guides-panel{padding:16px}.gtatx-guides-photo{border:0}.gtatx-guides-panel img{height:150px}.gtatx-guides-body{font-size:16px;line-height:24px}.gtatx-guides-link{font-size:12px;line-height:16px}}'
 	);
 }

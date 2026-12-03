@@ -202,13 +202,18 @@ export function pic(src: string, alt: string, o: { w?: [Len, Len, Len] | Len; h?
   });
 }
 
-/** Figma's angled arrow as a small image (ink / navy / white), sized per breakpoint. */
+/**
+ * Figma's angled arrow as a small image (ink / navy / white), sized per breakpoint. Class
+ * gtatx-arrow-x: the plugin's motion script adds a second copy, so hovering the link it sits in
+ * plays the prototype's "Exit and return" (wordpress/gtatx-tools/css/motion.css).
+ */
 export const arrow = (color: 'ink' | 'navy' | 'white', d: number, m = d, extra: Settings = {}) =>
-  pic(`art-arrow-${color}.png`, '', { w: [d, d, m], h: [d, d, m], ...extra });
+  pic(`art-arrow-${color}.png`, '', { w: [d, d, m], h: [d, d, m], _css_classes: 'gtatx-arrow-x', ...extra });
 
 /**
  * A call-to-action link: a container that is one link (React: 56px tall, 20px
  * side padding, label 14/20 Demibold, 12px arrow 28px after it). Hugs its text.
+ * Hover: the green slant wash (class gtatx-slant, plugin css/motion.css), as React's .btn-slant.
  */
 export function cta(label: string, url: string, bg: string, fg: string, arrowColor: 'ink' | 'navy' | 'white', external = false, extra: Settings = {}): El {
   return box_(
@@ -223,6 +228,7 @@ export function cta(label: string, url: string, bg: string, fg: string, arrowCol
       background_color: bg,
       html_tag: 'a',
       link: { url, is_external: external ? 'on' : '', nofollow: '', custom_attributes: '' },
+      css_classes: 'gtatx-slant',
       ...extra,
     },
     [heading(label, 'span', fg, ty(14, 14, '600', { lh: '20px', ls: 0.01 })), arrow(arrowColor, 12)],
@@ -278,6 +284,8 @@ export function together(copy: TogetherCopy, variant: 'home' | 'community'): El 
         background_color: '#ffffff',
         overflow: 'hidden',
         html_tag: 'a',
+        // Hover: the card turns sky (React TogetherBand hover:bg-sky).
+        css_classes: 'gtatx-card-sky',
         // Our own guide (Bike Bus): the post on this site (relative, so staging and live both work).
         link: r.postSlug ? { url: `/${r.postSlug}/`, is_external: '', nofollow: '', custom_attributes: '' } : { url: r.url, is_external: 'on', nofollow: '', custom_attributes: '' },
       },
@@ -321,9 +329,9 @@ export function together(copy: TogetherCopy, variant: 'home' | 'community'): El 
       box_({ ...wd('38.6%', '100%', '100%'), ...gap(24), ...align('flex-start') }, [
         heading(copy.title, variant === 'home' ? 'h2' : 'h1', '#ffffff', home ? ty(57, 32, '600', { lh: [1.05, 1.15], ls: -0.01 }) : ty(45, 32, '600', { lh: [1.05, 1.15], ls: -0.01 })),
         // Green on phones and tablets, white on desktop (TogetherBand.tsx, Joy 2026-12-01). Elementor has no
-        // per-screen background color, so desktop gets it from the element's own CSS (Elementor Pro).
+        // per-screen background color, so desktop gets it from the plugin's css/motion.css (.gtatx-white-desktop).
         cta(copy.button.label, href(copy.button.to), c('color-leaf'), c('color-ink'), 'ink', false, {
-          custom_css: '@media (min-width: 1025px) { selector { background-color: #ffffff; } }',
+          css_classes: 'gtatx-slant gtatx-white-desktop',
         }),
       ]),
       box_({ ...dir('row', 'row', 'column'), ...gap(6, 16, 16), ...wd('56%', '100%', '100%'), ...align('stretch') }, cards.map(card)),
@@ -347,14 +355,25 @@ export function mascotCard(o: {
   art: string;
   layout: 'stacked' | 'side';
   titleSize?: [number, number];
+  /**
+   * Motion Lab hover (React MascotCard `hover`, plugin css/motion.css): 'fan' = colored sheets fan out
+   * behind the card (See all guides), 'scoot' = the mascot scoots left with speed lines (Explore more;
+   * the art faces left), 'peek' = the art sits half below the bottom edge and pops up (Community).
+   */
+  hover?: 'fan' | 'scoot' | 'peek';
   extra?: Settings;
 }): El {
   const [tm, td] = o.titleSize ?? [28, 45];
   const stacked = o.layout === 'stacked';
+  const artClass = o.hover === 'scoot' ? { _css_classes: 'gtatx-scoot-art gtatx-scoot-art--left' } : o.hover === 'peek' ? { _css_classes: 'gtatx-peek-art' } : {};
+  const cardClass = o.hover ? { css_classes: `gtatx-${o.hover}` } : {};
   const title = heading(lines(o.title), 'h3', c('color-navy'), ty(td, tm, '600', { lh: [1.05, 1.15], ls: -0.01 }));
   const phoneArt = stacked
-    ? pic(o.art, '', { w: 100, align: 'center', ...hide('desktop') })
-    : pic(o.art, '', { w: 120, align: 'center', ...hide('desktop') });
+    ? pic(o.art, '', { w: 100, align: 'center', ...hide('desktop'), ...artClass })
+    : o.hover === 'peek'
+      ? // Peek: the car sits on the card's bottom edge (React: -mb-6, 130px wide).
+        pic(o.art, '', { w: 130, align: 'right', ...hide('desktop'), ...artClass, ...rs('_margin', box(0), { unit: 'px', top: '0', right: '0', bottom: '-24', left: '0', isLinked: false }, { unit: 'px', top: '0', right: '0', bottom: '-24', left: '0', isLinked: false }) })
+      : pic(o.art, '', { w: 120, align: 'center', ...hide('desktop'), ...artClass });
   return box_(
     {
       ...dir('row'),
@@ -367,6 +386,7 @@ export function mascotCard(o: {
       background_color: c(o.tone === 'leaf' ? 'color-leaf' : 'color-sky'),
       html_tag: 'a',
       link: { url: href(o.to), is_external: '', nofollow: '', custom_attributes: '' },
+      ...cardClass,
       ...o.extra,
     },
     [
@@ -376,22 +396,35 @@ export function mascotCard(o: {
       ]),
       // Phones: the small mascot on the right. Stacked desktop: the arrow at the bottom right.
       // Side desktop: the card is one column and the mascot sits on its bottom right edge.
-      box_({ ...align('flex-end', 'center', 'center'), ...justify('flex-end', 'center', 'center'), ...wd('25%', '40%', '40%'), ...(stacked ? {} : hide('desktop')) }, [
+      box_({ ...align('flex-end', 'center', 'center'), ...justify('flex-end', o.hover === 'peek' ? 'flex-end' : 'center', o.hover === 'peek' ? 'flex-end' : 'center'), ...wd('25%', '40%', '40%'), ...(stacked ? {} : hide('desktop')) }, [
         phoneArt,
         ...(stacked ? [arrow('navy', 40, 24, hide('tablet', 'mobile'))] : []),
       ]),
       ...(stacked
         ? []
         : [
-            pic(o.art, '', {
-              w: 310,
-              _position: 'absolute',
-              _offset_orientation_h: 'end',
-              _offset_x_end: px(-80),
-              _offset_orientation_v: 'end',
-              _offset_y_end: px(36),
-              ...hide('tablet', 'mobile'),
-            }),
+            o.hover === 'peek'
+              ? // React: lg:absolute lg:bottom-0 lg:right-9 lg:w-[300px], half below the edge until hovered.
+                pic(o.art, '', {
+                  w: 300,
+                  _position: 'absolute',
+                  _offset_orientation_h: 'end',
+                  _offset_x_end: px(36),
+                  _offset_orientation_v: 'end',
+                  _offset_y_end: px(0),
+                  ...hide('tablet', 'mobile'),
+                  ...artClass,
+                })
+              : pic(o.art, '', {
+                  w: 310,
+                  _position: 'absolute',
+                  _offset_orientation_h: 'end',
+                  _offset_x_end: px(-80),
+                  _offset_orientation_v: 'end',
+                  _offset_y_end: px(36),
+                  ...hide('tablet', 'mobile'),
+                  ...artClass,
+                }),
           ]),
     ],
   );

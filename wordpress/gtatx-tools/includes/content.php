@@ -404,57 +404,7 @@ add_action(
 	}
 );
 
-/**
- * [gtatx_event_list count="5"]: Community's upcoming events as a date list (Figma phone 865:6214,
- * React EventsSection.tsx): NOV / 08 / SUN on the left, then title, time and blurb, and an arrow.
- * The Community template shows it on phones only; tablets and desktop keep the picture cards.
- */
-function gtatx_event_list_shortcode( $atts ) {
-	if ( ! function_exists( 'tribe_get_start_date' ) ) {
-		return '';
-	}
-	$atts   = shortcode_atts( array( 'count' => 5 ), $atts );
-	$events = get_posts(
-		array(
-			'post_type'   => 'tribe_events',
-			'post_status' => 'publish',
-			'numberposts' => max( 1, min( 12, (int) $atts['count'] ) ),
-			'meta_key'    => '_EventStartDate', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'orderby'     => 'meta_value',
-			'order'       => 'ASC',
-			'meta_query'  => array( array( 'key' => '_EventEndDate', 'value' => current_time( 'mysql' ), 'compare' => '>=', 'type' => 'DATETIME' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
-		)
-	);
-	if ( ! $events ) {
-		return '<p class="gtatx-event-list-empty">No upcoming events right now.</p>';
-	}
-	$out = '';
-	foreach ( $events as $e ) {
-		$time = tribe_event_is_all_day( $e->ID ) ? '' : tribe_get_start_date( $e->ID, false, 'g:i A' ) . '–' . tribe_get_end_date( $e->ID, false, 'g:i A' );
-		$out .= sprintf(
-			'<li><a class="gtatx-event-row" href="%1$s"><span class="gtatx-event-rail" aria-hidden="true"><span>%2$s</span><span class="gtatx-event-day">%3$s</span><span class="gtatx-event-wd">%4$s</span></span><span class="gtatx-event-text"><span class="gtatx-event-title">%5$s</span><span class="gtatx-event-time">%6$s</span><span class="gtatx-event-blurb">%7$s</span></span><span class="gtatx-event-arrow" aria-hidden="true">→</span></a></li>',
-			esc_url( get_permalink( $e ) ),
-			esc_html( strtoupper( tribe_get_start_date( $e->ID, false, 'M' ) ) ),
-			esc_html( tribe_get_start_date( $e->ID, false, 'd' ) ),
-			esc_html( strtoupper( tribe_get_start_date( $e->ID, false, 'D' ) ) ),
-			esc_html( wp_strip_all_tags( get_the_title( $e ) ) ),
-			esc_html( trim( tribe_get_start_date( $e->ID, false, 'D, M j' ) . ( $time ? ' · ' . $time : '' ) ) ),
-			esc_html( html_entity_decode( wp_strip_all_tags( get_the_excerpt( $e ) ), ENT_QUOTES, 'UTF-8' ) )
-		);
-	}
-	$css = '.gtatx-event-list{margin:0;padding:0;list-style:none}'
-		. '.gtatx-event-row{display:flex;align-items:flex-start;gap:24px;padding:22px 0;border-top:1px solid #f4f4f4;color:#000!important;text-decoration:none!important}'
-		. '.gtatx-event-rail{display:flex;flex-direction:column;gap:3px;width:64px;flex:none;font-size:12px;font-weight:600;line-height:16px;letter-spacing:.01em}'
-		. '.gtatx-event-day{font-size:44px;line-height:1.05;letter-spacing:-.01em}'
-		. '.gtatx-event-wd{color:#595959}'
-		. '.gtatx-event-text{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}'
-		. '.gtatx-event-title{font-size:22px;line-height:28px}'
-		. '.gtatx-event-time{font-size:14px;line-height:20px;letter-spacing:.01em}'
-		. '.gtatx-event-blurb{font-size:16px;line-height:24px;letter-spacing:.01em;color:#595959}'
-		. '.gtatx-event-arrow{display:flex;align-items:center;min-height:44px;font-size:18px}';
-	return '<style>' . $css . '</style><ul class="gtatx-event-list">' . $out . '</ul>';
-}
-add_shortcode( 'gtatx_event_list', 'gtatx_event_list_shortcode' );
+/* [gtatx_event_list] and [gtatx_event_featured]: includes/motion.php. */
 
 /**
  * Hide empty optional parts of the Elementor event and blog templates.

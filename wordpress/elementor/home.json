@@ -8,7 +8,7 @@
  },
  "content": [
   {
-   "id": "0dc27b4",
+   "id": "17dea28",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -82,6 +82,7 @@
      "size": 1184,
      "sizes": []
     },
+    "css_classes": "gtatx-cq",
     "border_border": "solid",
     "border_width": {
      "unit": "px",
@@ -95,7 +96,7 @@
    },
    "elements": [
     {
-     "id": "6f5c0a8",
+     "id": "e8f905a",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -170,7 +171,7 @@
      },
      "elements": [
       {
-       "id": "04d14b9",
+       "id": "931ed3b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -203,25 +204,25 @@
          "isLinked": true
         },
         "flex_gap": {
-         "column": "16",
-         "row": "16",
+         "column": "32",
+         "row": "32",
          "isLinked": true,
          "unit": "px",
-         "size": 16
+         "size": 32
         },
         "flex_gap_tablet": {
-         "column": "20",
-         "row": "20",
+         "column": "32",
+         "row": "32",
          "isLinked": true,
          "unit": "px",
-         "size": 20
+         "size": 32
         },
         "flex_gap_mobile": {
-         "column": "20",
-         "row": "20",
+         "column": "32",
+         "row": "32",
          "isLinked": true,
          "unit": "px",
-         "size": 20
+         "size": 32
         },
         "width": {
          "unit": "%",
@@ -242,7 +243,7 @@
        },
        "elements": [
         {
-         "id": "07723c3",
+         "id": "ff66261",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -312,19 +313,19 @@
           },
           "flex_wrap": "nowrap",
           "flex_align_items": "flex-start",
-          "flex_align_items_tablet": "flex-start",
-          "flex_align_items_mobile": "flex-start",
+          "flex_align_items_tablet": "flex-end",
+          "flex_align_items_mobile": "flex-end",
           "flex_justify_content": "space-between",
           "flex_justify_content_tablet": "space-between",
           "flex_justify_content_mobile": "space-between"
          },
          "elements": [
           {
-           "id": "6633d09",
+           "id": "33944ad",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Austin, your way.",
+            "title": "Austin,<br>your way.",
             "header_size": "h1",
             "title_color": "#111111",
             "typography_typography": "custom",
@@ -347,17 +348,17 @@
             },
             "typography_line_height": {
              "unit": "em",
-             "size": 1.05,
+             "size": 0.9,
              "sizes": []
             },
             "typography_line_height_tablet": {
              "unit": "em",
-             "size": 1.05,
+             "size": 0.9,
              "sizes": []
             },
             "typography_line_height_mobile": {
              "unit": "em",
-             "size": 1.05,
+             "size": 0.9,
              "sizes": []
             },
             "typography_letter_spacing": {
@@ -390,12 +391,13 @@
              "unit": "%",
              "size": 59,
              "sizes": []
-            }
+            },
+            "_css_classes": "gtatx-nowrap"
            },
            "elements": []
           },
           {
-           "id": "93286e7",
+           "id": "15ba650",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -464,47 +466,15 @@
              "sizes": []
             },
             "flex_wrap": "nowrap",
-            "background_background": "classic",
-            "background_image": {
-             "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/hero-sky.webp",
-             "id": "",
-             "alt": "",
-             "source": "library"
-            },
-            "background_size": "cover",
-            "background_position": "bottom center",
             "hide_desktop": "hidden-desktop"
            },
            "elements": [
             {
-             "id": "4877e73",
+             "id": "57d197b",
              "elType": "widget",
-             "widgetType": "image",
+             "widgetType": "shortcode",
              "settings": {
-              "image": {
-               "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-hero-sloth-bus.png",
-               "id": "",
-               "alt": "A sloth driving a blue bus past the Texas Capitol and the downtown skyline",
-               "source": "library"
-              },
-              "image_size": "full",
-              "align": "left",
-              "width": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "width_tablet": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "width_mobile": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "object-fit": "contain"
+              "shortcode": "[gtatx_hero_art alt=\"A sloth driving a blue bus past the Texas Capitol and the downtown skyline\"]"
              },
              "elements": []
             }
@@ -513,375 +483,18 @@
          ]
         },
         {
-         "id": "8d33b87",
-         "elType": "container",
-         "isInner": true,
+         "id": "85f86c0",
+         "elType": "widget",
+         "widgetType": "shortcode",
          "settings": {
-          "content_width": "full",
-          "flex_direction": "column",
-          "flex_direction_tablet": "column",
-          "flex_direction_mobile": "column",
-          "padding": {
-           "unit": "px",
-           "top": "20",
-           "right": "20",
-           "bottom": "32",
-           "left": "20",
-           "isLinked": false
-          },
-          "padding_tablet": {
-           "unit": "px",
-           "top": "16",
-           "right": "16",
-           "bottom": "16",
-           "left": "16",
-           "isLinked": true
-          },
-          "padding_mobile": {
-           "unit": "px",
-           "top": "16",
-           "right": "16",
-           "bottom": "16",
-           "left": "16",
-           "isLinked": true
-          },
-          "flex_gap": {
-           "column": "20",
-           "row": "20",
-           "isLinked": true,
-           "unit": "px",
-           "size": 20
-          },
-          "flex_gap_tablet": {
-           "column": "14",
-           "row": "14",
-           "isLinked": true,
-           "unit": "px",
-           "size": 14
-          },
-          "flex_gap_mobile": {
-           "column": "14",
-           "row": "14",
-           "isLinked": true,
-           "unit": "px",
-           "size": 14
-          },
-          "width": {
-           "unit": "%",
-           "size": 100,
-           "sizes": []
-          },
-          "width_tablet": {
-           "unit": "%",
-           "size": 100,
-           "sizes": []
-          },
-          "width_mobile": {
-           "unit": "%",
-           "size": 100,
-           "sizes": []
-          },
-          "flex_wrap": "nowrap",
-          "background_background": "classic",
-          "background_color": "#d9e8f4",
-          "border_radius": {
-           "unit": "px",
-           "top": "0",
-           "right": "37",
-           "bottom": "0",
-           "left": "0",
-           "isLinked": false
-          },
-          "border_radius_tablet": {
-           "unit": "px",
-           "top": "0",
-           "right": "30",
-           "bottom": "0",
-           "left": "0",
-           "isLinked": false
-          },
-          "border_radius_mobile": {
-           "unit": "px",
-           "top": "0",
-           "right": "30",
-           "bottom": "0",
-           "left": "0",
-           "isLinked": false
-          }
+          "shortcode": "[gtatx_trip_form title=\"Plan a trip\" button=\"Plan your trip\"]"
          },
-         "elements": [
-          {
-           "id": "5791de7",
-           "elType": "widget",
-           "widgetType": "heading",
-           "settings": {
-            "title": "Plan a trip",
-            "header_size": "h2",
-            "title_color": "#111111",
-            "typography_typography": "custom",
-            "typography_font_family": "ff-real-text-pro",
-            "typography_font_weight": "600",
-            "typography_font_size": {
-             "unit": "px",
-             "size": 57,
-             "sizes": []
-            },
-            "typography_font_size_tablet": {
-             "unit": "px",
-             "size": 41,
-             "sizes": []
-            },
-            "typography_font_size_mobile": {
-             "unit": "px",
-             "size": 32,
-             "sizes": []
-            },
-            "typography_line_height": {
-             "unit": "em",
-             "size": 1.05,
-             "sizes": []
-            },
-            "typography_line_height_tablet": {
-             "unit": "em",
-             "size": 1.15,
-             "sizes": []
-            },
-            "typography_line_height_mobile": {
-             "unit": "em",
-             "size": 1.15,
-             "sizes": []
-            },
-            "typography_letter_spacing": {
-             "unit": "px",
-             "size": -0.57,
-             "sizes": []
-            },
-            "typography_letter_spacing_tablet": {
-             "unit": "px",
-             "size": -0.41,
-             "sizes": []
-            },
-            "typography_letter_spacing_mobile": {
-             "unit": "px",
-             "size": -0.32,
-             "sizes": []
-            }
-           },
-           "elements": []
-          },
-          {
-           "id": "33a2167",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "content_width": "full",
-            "flex_direction": "row",
-            "flex_direction_tablet": "row",
-            "flex_direction_mobile": "row",
-            "padding": {
-             "unit": "px",
-             "top": "0",
-             "right": "20",
-             "bottom": "0",
-             "left": "20",
-             "isLinked": false
-            },
-            "padding_tablet": {
-             "unit": "px",
-             "top": "0",
-             "right": "20",
-             "bottom": "0",
-             "left": "20",
-             "isLinked": false
-            },
-            "padding_mobile": {
-             "unit": "px",
-             "top": "0",
-             "right": "20",
-             "bottom": "0",
-             "left": "20",
-             "isLinked": false
-            },
-            "flex_gap": {
-             "column": "28",
-             "row": "28",
-             "isLinked": true,
-             "unit": "px",
-             "size": 28
-            },
-            "flex_gap_tablet": {
-             "column": "28",
-             "row": "28",
-             "isLinked": true,
-             "unit": "px",
-             "size": 28
-            },
-            "flex_gap_mobile": {
-             "column": "28",
-             "row": "28",
-             "isLinked": true,
-             "unit": "px",
-             "size": 28
-            },
-            "width": {
-             "unit": "custom",
-             "size": "fit-content",
-             "sizes": []
-            },
-            "width_tablet": {
-             "unit": "custom",
-             "size": "fit-content",
-             "sizes": []
-            },
-            "width_mobile": {
-             "unit": "custom",
-             "size": "fit-content",
-             "sizes": []
-            },
-            "flex_wrap": "nowrap",
-            "flex_align_items": "center",
-            "flex_align_items_tablet": "center",
-            "flex_align_items_mobile": "center",
-            "min_height": {
-             "unit": "px",
-             "size": 56,
-             "sizes": []
-            },
-            "min_height_tablet": {
-             "unit": "px",
-             "size": 56,
-             "sizes": []
-            },
-            "min_height_mobile": {
-             "unit": "px",
-             "size": 56,
-             "sizes": []
-            },
-            "background_background": "classic",
-            "background_color": "#17324d",
-            "html_tag": "a",
-            "link": {
-             "url": "/plan-your-trip/",
-             "is_external": "",
-             "nofollow": "",
-             "custom_attributes": ""
-            }
-           },
-           "elements": [
-            {
-             "id": "5264fbe",
-             "elType": "widget",
-             "widgetType": "heading",
-             "settings": {
-              "title": "Plan your trip",
-              "header_size": "span",
-              "title_color": "#ffffff",
-              "typography_typography": "custom",
-              "typography_font_family": "ff-real-text-pro",
-              "typography_font_weight": "600",
-              "typography_font_size": {
-               "unit": "px",
-               "size": 14,
-               "sizes": []
-              },
-              "typography_font_size_tablet": {
-               "unit": "px",
-               "size": 14,
-               "sizes": []
-              },
-              "typography_font_size_mobile": {
-               "unit": "px",
-               "size": 14,
-               "sizes": []
-              },
-              "typography_line_height": {
-               "unit": "px",
-               "size": 20,
-               "sizes": []
-              },
-              "typography_line_height_tablet": {
-               "unit": "px",
-               "size": 20,
-               "sizes": []
-              },
-              "typography_line_height_mobile": {
-               "unit": "px",
-               "size": 20,
-               "sizes": []
-              },
-              "typography_letter_spacing": {
-               "unit": "px",
-               "size": 0.14,
-               "sizes": []
-              },
-              "typography_letter_spacing_tablet": {
-               "unit": "px",
-               "size": 0.14,
-               "sizes": []
-              },
-              "typography_letter_spacing_mobile": {
-               "unit": "px",
-               "size": 0.14,
-               "sizes": []
-              }
-             },
-             "elements": []
-            },
-            {
-             "id": "bfde908",
-             "elType": "widget",
-             "widgetType": "image",
-             "settings": {
-              "image": {
-               "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-arrow-white.png",
-               "id": "",
-               "alt": "",
-               "source": "library"
-              },
-              "image_size": "full",
-              "align": "left",
-              "width": {
-               "unit": "px",
-               "size": 12,
-               "sizes": []
-              },
-              "width_tablet": {
-               "unit": "px",
-               "size": 12,
-               "sizes": []
-              },
-              "width_mobile": {
-               "unit": "px",
-               "size": 12,
-               "sizes": []
-              },
-              "height": {
-               "unit": "px",
-               "size": 12,
-               "sizes": []
-              },
-              "height_tablet": {
-               "unit": "px",
-               "size": 12,
-               "sizes": []
-              },
-              "height_mobile": {
-               "unit": "px",
-               "size": 12,
-               "sizes": []
-              },
-              "object-fit": "contain"
-             },
-             "elements": []
-            }
-           ]
-          }
-         ]
+         "elements": []
         }
        ]
       },
       {
-       "id": "99aea7e",
+       "id": "04f4346",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -950,48 +563,16 @@
          "sizes": []
         },
         "flex_wrap": "nowrap",
-        "background_background": "classic",
-        "background_image": {
-         "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/hero-sky.webp",
-         "id": "",
-         "alt": "",
-         "source": "library"
-        },
-        "background_size": "cover",
-        "background_position": "bottom center",
         "hide_tablet": "hidden-tablet",
         "hide_mobile": "hidden-mobile"
        },
        "elements": [
         {
-         "id": "cb08151",
+         "id": "0725314",
          "elType": "widget",
-         "widgetType": "image",
+         "widgetType": "shortcode",
          "settings": {
-          "image": {
-           "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-hero-sloth-bus.png",
-           "id": "",
-           "alt": "A sloth driving a blue bus past the Texas Capitol and the downtown skyline",
-           "source": "library"
-          },
-          "image_size": "full",
-          "align": "left",
-          "width": {
-           "unit": "%",
-           "size": 100,
-           "sizes": []
-          },
-          "width_tablet": {
-           "unit": "%",
-           "size": 100,
-           "sizes": []
-          },
-          "width_mobile": {
-           "unit": "%",
-           "size": 100,
-           "sizes": []
-          },
-          "object-fit": "contain"
+          "shortcode": "[gtatx_hero_art alt=\"A sloth driving a blue bus past the Texas Capitol and the downtown skyline\"]"
          },
          "elements": []
         }
@@ -1002,7 +583,7 @@
    ]
   },
   {
-   "id": "0239f70",
+   "id": "d6bc7e2",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1082,7 +663,7 @@
    },
    "elements": [
     {
-     "id": "d3f9d59",
+     "id": "2a53ef4",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1157,7 +738,7 @@
      },
      "elements": [
       {
-       "id": "abfbfaf",
+       "id": "2e0d1f9",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {
@@ -1216,7 +797,7 @@
        "elements": []
       },
       {
-       "id": "cf2b6dd",
+       "id": "698d0d8",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1313,12 +894,13 @@
          "nofollow": "",
          "custom_attributes": ""
         },
+        "css_classes": "gtatx-fan",
         "hide_tablet": "hidden-tablet",
         "hide_mobile": "hidden-mobile"
        },
        "elements": [
         {
-         "id": "9f41ff1",
+         "id": "c111a1b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1393,7 +975,7 @@
          },
          "elements": [
           {
-           "id": "7b05ffc",
+           "id": "db78205",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1452,7 +1034,7 @@
            "elements": []
           },
           {
-           "id": "82fd990",
+           "id": "0abf176",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1486,7 +1068,7 @@
            "elements": []
           },
           {
-           "id": "b19d48d",
+           "id": "b92d5bb",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1529,6 +1111,7 @@
              "sizes": []
             },
             "object-fit": "contain",
+            "_css_classes": "gtatx-arrow-x",
             "hide_desktop": "hidden-desktop"
            },
            "elements": []
@@ -1536,7 +1119,7 @@
          ]
         },
         {
-         "id": "56024e3",
+         "id": "ae09a82",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1614,7 +1197,7 @@
          },
          "elements": [
           {
-           "id": "67887e7",
+           "id": "12f944d",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1649,7 +1232,7 @@
            "elements": []
           },
           {
-           "id": "f025b21",
+           "id": "0b776b2",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1692,6 +1275,7 @@
              "sizes": []
             },
             "object-fit": "contain",
+            "_css_classes": "gtatx-arrow-x",
             "hide_tablet": "hidden-tablet",
             "hide_mobile": "hidden-mobile"
            },
@@ -1704,7 +1288,7 @@
      ]
     },
     {
-     "id": "c62d4c0",
+     "id": "c86ce29",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1786,7 +1370,7 @@
      },
      "elements": [
       {
-       "id": "fdae948",
+       "id": "33afb4f",
        "elType": "widget",
        "widgetType": "shortcode",
        "settings": {
@@ -1797,7 +1381,7 @@
      ]
     },
     {
-     "id": "b9931a6",
+     "id": "8f823d3",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1894,11 +1478,12 @@
        "nofollow": "",
        "custom_attributes": ""
       },
+      "css_classes": "gtatx-fan",
       "hide_desktop": "hidden-desktop"
      },
      "elements": [
       {
-       "id": "e16e1a3",
+       "id": "7eeda4b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1973,7 +1558,7 @@
        },
        "elements": [
         {
-         "id": "983cd8b",
+         "id": "d6262d6",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -2032,7 +1617,7 @@
          "elements": []
         },
         {
-         "id": "846956a",
+         "id": "6e5515a",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
@@ -2066,7 +1651,7 @@
          "elements": []
         },
         {
-         "id": "40e2a16",
+         "id": "de578a2",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
@@ -2109,6 +1694,7 @@
            "sizes": []
           },
           "object-fit": "contain",
+          "_css_classes": "gtatx-arrow-x",
           "hide_desktop": "hidden-desktop"
          },
          "elements": []
@@ -2116,7 +1702,7 @@
        ]
       },
       {
-       "id": "792009c",
+       "id": "041c910",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2194,7 +1780,7 @@
        },
        "elements": [
         {
-         "id": "8a99a27",
+         "id": "b63e7dc",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
@@ -2229,7 +1815,7 @@
          "elements": []
         },
         {
-         "id": "dfd7cf2",
+         "id": "195a9f9",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
@@ -2272,6 +1858,7 @@
            "sizes": []
           },
           "object-fit": "contain",
+          "_css_classes": "gtatx-arrow-x",
           "hide_tablet": "hidden-tablet",
           "hide_mobile": "hidden-mobile"
          },
@@ -2284,7 +1871,7 @@
    ]
   },
   {
-   "id": "cc4b79a",
+   "id": "fd997ce",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2371,7 +1958,7 @@
    },
    "elements": [
     {
-     "id": "90b37ab",
+     "id": "21ccbb2",
      "elType": "widget",
      "widgetType": "heading",
      "settings": {
@@ -2430,7 +2017,7 @@
      "elements": []
     },
     {
-     "id": "7c24a68",
+     "id": "e6f1396",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2505,7 +2092,7 @@
      },
      "elements": [
       {
-       "id": "41da58d",
+       "id": "2c7fa87",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2577,7 +2164,7 @@
        },
        "elements": [
         {
-         "id": "a96af32",
+         "id": "3e50216",
          "elType": "widget",
          "widgetType": "shortcode",
          "settings": {
@@ -2588,7 +2175,7 @@
        ]
       },
       {
-       "id": "8fe26a5",
+       "id": "405379b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2684,11 +2271,12 @@
          "is_external": "",
          "nofollow": "",
          "custom_attributes": ""
-        }
+        },
+        "css_classes": "gtatx-scoot"
        },
        "elements": [
         {
-         "id": "81f05d5",
+         "id": "b7d2bca",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2763,7 +2351,7 @@
          },
          "elements": [
           {
-           "id": "cf7a610",
+           "id": "782b20e",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2822,7 +2410,7 @@
            "elements": []
           },
           {
-           "id": "59aa176",
+           "id": "b74566c",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -2864,14 +2452,15 @@
              "size": 24,
              "sizes": []
             },
-            "object-fit": "contain"
+            "object-fit": "contain",
+            "_css_classes": "gtatx-arrow-x"
            },
            "elements": []
           }
          ]
         },
         {
-         "id": "f329bb4",
+         "id": "33e3814",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2950,7 +2539,7 @@
          },
          "elements": [
           {
-           "id": "521a236",
+           "id": "9868c43",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -2980,14 +2569,15 @@
              "sizes": []
             },
             "object-fit": "contain",
-            "hide_desktop": "hidden-desktop"
+            "hide_desktop": "hidden-desktop",
+            "_css_classes": "gtatx-scoot-art gtatx-scoot-art--left"
            },
            "elements": []
           }
          ]
         },
         {
-         "id": "70cf369",
+         "id": "3cbb672",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
@@ -3029,7 +2619,8 @@
            "sizes": []
           },
           "hide_tablet": "hidden-tablet",
-          "hide_mobile": "hidden-mobile"
+          "hide_mobile": "hidden-mobile",
+          "_css_classes": "gtatx-scoot-art gtatx-scoot-art--left"
          },
          "elements": []
         }
@@ -3040,7 +2631,7 @@
    ]
   },
   {
-   "id": "c4bf26f",
+   "id": "55c66f6",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -3122,7 +2713,7 @@
    },
    "elements": [
     {
-     "id": "70c404f",
+     "id": "d9ccdb2",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -3197,7 +2788,7 @@
      },
      "elements": [
       {
-       "id": "10afb93",
+       "id": "948907f",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {
@@ -3256,7 +2847,7 @@
        "elements": []
       },
       {
-       "id": "9be7762",
+       "id": "404358a",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3352,11 +2943,11 @@
          "nofollow": "",
          "custom_attributes": ""
         },
-        "custom_css": "@media (min-width: 1025px) { selector { background-color: #ffffff; } }"
+        "css_classes": "gtatx-slant gtatx-white-desktop"
        },
        "elements": [
         {
-         "id": "13e4b16",
+         "id": "42eadd7",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -3415,7 +3006,7 @@
          "elements": []
         },
         {
-         "id": "03b6829",
+         "id": "ee60fd2",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
@@ -3457,7 +3048,8 @@
            "size": 12,
            "sizes": []
           },
-          "object-fit": "contain"
+          "object-fit": "contain",
+          "_css_classes": "gtatx-arrow-x"
          },
          "elements": []
         }
@@ -3466,7 +3058,7 @@
      ]
     },
     {
-     "id": "55e50d2",
+     "id": "5f442a8",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -3541,7 +3133,7 @@
      },
      "elements": [
       {
-       "id": "f2a88f0",
+       "id": "b404e71",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3614,6 +3206,7 @@
         "background_color": "#ffffff",
         "overflow": "hidden",
         "html_tag": "a",
+        "css_classes": "gtatx-card-sky",
         "link": {
          "url": "https://parking.utexas.edu/transportation/carpool",
          "is_external": "on",
@@ -3623,7 +3216,7 @@
        },
        "elements": [
         {
-         "id": "7766a84",
+         "id": "87ed2c7",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -3721,7 +3314,7 @@
          "elements": []
         },
         {
-         "id": "d98204d",
+         "id": "0448901",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -3811,7 +3404,7 @@
          },
          "elements": [
           {
-           "id": "b93b9ea",
+           "id": "fb897a4",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -3870,7 +3463,7 @@
            "elements": []
           },
           {
-           "id": "b56a34e",
+           "id": "a91e644",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -3933,7 +3526,7 @@
        ]
       },
       {
-       "id": "5d2ba55",
+       "id": "cff9118",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4006,6 +3599,7 @@
         "background_color": "#ffffff",
         "overflow": "hidden",
         "html_tag": "a",
+        "css_classes": "gtatx-card-sky",
         "link": {
          "url": "https://www.capmetro.org/access",
          "is_external": "on",
@@ -4015,7 +3609,7 @@
        },
        "elements": [
         {
-         "id": "5972e59",
+         "id": "bd9feae",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -4113,7 +3707,7 @@
          "elements": []
         },
         {
-         "id": "ec4a459",
+         "id": "cb33770",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -4203,7 +3797,7 @@
          },
          "elements": [
           {
-           "id": "1069522",
+           "id": "d53b789",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -4262,7 +3856,7 @@
            "elements": []
           },
           {
-           "id": "a63c646",
+           "id": "3450478",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -4325,7 +3919,7 @@
        ]
       },
       {
-       "id": "a6ac138",
+       "id": "374c567",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4398,6 +3992,7 @@
         "background_color": "#ffffff",
         "overflow": "hidden",
         "html_tag": "a",
+        "css_classes": "gtatx-card-sky",
         "link": {
          "url": "/austin-bike-bus-pilot-program/",
          "is_external": "",
@@ -4407,7 +4002,7 @@
        },
        "elements": [
         {
-         "id": "ef6a520",
+         "id": "fd69f9c",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -4505,7 +4100,7 @@
          "elements": []
         },
         {
-         "id": "0fb68a9",
+         "id": "6171475",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -4595,7 +4190,7 @@
          },
          "elements": [
           {
-           "id": "d2e6fe3",
+           "id": "d94f028",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -4654,7 +4249,7 @@
            "elements": []
           },
           {
-           "id": "1f9d5d6",
+           "id": "1aed427",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {

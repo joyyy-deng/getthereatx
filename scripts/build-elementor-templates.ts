@@ -95,9 +95,15 @@ const heading = (title: string, tag_: string, color: string, t: Settings, extra:
   widget('heading', { title, header_size: tag_, title_color: color, ...t, ...extra });
 const text = (html: string, color: string, t: Settings, extra: Settings = {}) => widget('text-editor', { editor: html, text_color: color, ...t, ...extra });
 
-/** Figma buttons: 16px bold, 16/20 padding, the arrow added by blog.css (.gtatx-arrow). */
+/**
+ * Figma buttons: 16px bold, 16/20 padding, the arrow added by blog.css (.gtatx-arrow).
+ * As on the prototype (article/parts.tsx, Joy 2026-11-19): every button starts white with dark text.
+ * 'green' and 'outline' have a 2px dark outline and the green slant wash on hover (.gtatx-slant-btn);
+ * 'black' is the "Ready to plan your trip?" panel's button: plain white, no outline, no wash.
+ */
 function button(label: string, url: string, tone: 'green' | 'black' | 'outline', extra: Settings = {}, external = false) {
-  const colors = { green: [c('color-leaf'), c('color-ink')], black: [c('color-ink'), '#FFFFFF'], outline: ['#FFFFFF', c('color-ink')] }[tone];
+  const colors = ['#FFFFFF', c('color-ink')];
+  const slant = tone !== 'black';
   return widget('button', {
     text: label,
     link: { url, is_external: external ? 'on' : '', nofollow: '', custom_attributes: '' },
@@ -107,10 +113,10 @@ function button(label: string, url: string, tone: 'green' | 'black' | 'outline',
     button_background_hover_color: colors[0],
     border_radius: box(0),
     text_padding: box(16, 20),
-    ...(tone === 'outline' ? { border_border: 'solid', border_width: box(2), border_color: c('color-ink') } : {}),
+    ...(slant ? { border_border: 'solid', border_width: box(2), border_color: c('color-ink') } : {}),
     ...type(16, 16, '700'),
-    _css_classes: `gtatx-arrow${tone === 'black' ? ' gtatx-arrow-light' : ''}`,
     ...extra,
+    _css_classes: `gtatx-arrow${slant ? ' gtatx-slant-btn' : ''} ${String(extra._css_classes ?? '')}`.trim(),
   });
 }
 
@@ -201,7 +207,7 @@ const blocks = {
     }),
   button: () =>
     container({ padding: box(8, 0, 0, 0), flex_align_items: 'flex-start', flex_align_items_mobile: 'stretch' }, [
-      button('Primary action', '#', 'green', { _css_classes: 'gtatx-arrow gtatx-arrow-spread', align_mobile: 'justify' }),
+      button('Primary action', '#', 'green', { _css_classes: 'gtatx-arrow-spread', align_mobile: 'justify' }),
     ]),
 };
 
@@ -308,23 +314,25 @@ const singlePost = container(
           flex_direction: 'row', flex_direction_tablet: 'column', flex_direction_mobile: 'column',
           flex_align_items: 'center', flex_align_items_tablet: 'stretch',
           flex_gap: gap(48), flex_gap_tablet: gap(24),
-          padding: box(56), padding_tablet: box(32, 24), padding_mobile: box(32, 24),
-          background_background: 'classic', background_color: c('color-leaf-deep'),
+          padding: box(56, 56, 0, 56), padding_tablet: box(32, 24, 0, 24), padding_mobile: box(32, 24, 0, 24),
+          background_background: 'classic', background_color: c('color-leaf'),
+          overflow: 'hidden',
+          // Hover: the axolotl scoots left with a little wheelie (Guide.tsx, plugin css/motion.css).
+          css_classes: 'gtatx-scoot',
         },
         [
-          container({ flex_gap: gap(20), flex_grow: 1, flex_shrink: 1, flex_align_items: 'flex-start', flex_align_items_mobile: 'stretch' }, [
+          container({ flex_gap: gap(20), flex_grow: 1, flex_shrink: 1, flex_align_items: 'flex-start', flex_align_items_mobile: 'stretch', padding: box(0, 0, 56, 0), padding_tablet: box(0, 0, 8, 0), padding_mobile: box(0, 0, 8, 0) }, [
             // Navy, not Figma's white: white on #63ac56 is 2.8:1 (fails WCAG).
             heading(G.cta.title, 'h2', c('color-navy'), type(52, 36, '700', { lh: 1, ls: -2.08 })),
             text(`<p>${G.cta.text}</p>`, c('color-navy'), type(18, 16, '400', { lh: 1.45 })),
-            button(G.cta.button, PAGES.plan, 'black', { _css_classes: 'gtatx-arrow gtatx-arrow-light gtatx-arrow-spread', align_mobile: 'justify' }),
+            button(G.cta.button, PAGES.plan, 'black', { _css_classes: 'gtatx-arrow-spread', align_mobile: 'justify' }),
           ]),
           container(
             {
-              width: px(320), width_tablet: { unit: '%', size: 100 }, min_height: px(240), min_height_tablet: px(160),
-              flex_shrink: 0, flex_justify_content: 'center', flex_align_items: 'center', padding: box(16),
-              background_background: 'classic', background_color: c('color-sky'),
+              width: px(360), width_tablet: { unit: '%', size: 100 }, min_height: px(150),
+              flex_shrink: 0, flex_justify_content: 'flex-end', flex_align_items: 'flex-end', padding: box(0, 0, 56, 0), padding_tablet: box(0, 0, 24, 0), padding_mobile: box(0, 0, 24, 0),
             },
-            [widget('image', { image: image('/images/mascots/guides-kangaroo.svg', ''), image_size: 'full', height: px(208), height_tablet: px(128), 'object-fit': 'contain' })],
+            [widget('image', { image: image('/images/mascots/austin-dog.svg', ''), image_size: 'full', width: px(240), width_tablet: px(140), width_mobile: px(140), 'object-fit': 'contain', _css_classes: 'gtatx-scoot-art gtatx-scoot-art--left gtatx-flip' })],
           ),
         ],
       ),
@@ -338,6 +346,8 @@ const card = (eyebrow: string, action: string, imageHeight: [number, number]) =>
   container(
     {
       html_tag: 'a', link: { url: '', is_external: '', nofollow: '' }, __dynamic__: { link: tag('post-url') },
+      // Hover: the picture zooms a little (prototype related cards, group-hover:scale-[1.02]).
+      css_classes: 'gtatx-zoom',
       background_background: 'classic', background_color: c('color-mist'), padding: box(0), flex_gap: gap(0), min_height: { unit: '%', size: 100 },
     },
     [
@@ -413,8 +423,8 @@ const singleEvent = container(
             eventFact(E.labels.registration, 'event_registration', 'registration'),
             widget('divider', { color: c('color-sky'), weight: px(1), gap: px(0) }),
             container({ flex_gap: gap(12) }, [
-              button(E.bookButton, '', 'green', { _css_classes: 'gtatx-arrow gtatx-arrow-spread gtatx-if-website', __dynamic__: { link: gtUrl('event_website') } }, true),
-              button(E.calendarButton, '', 'outline', { _css_classes: 'gtatx-arrow gtatx-arrow-spread', __dynamic__: { link: gtUrl('event_ical') } }),
+              button(E.bookButton, '', 'green', { _css_classes: 'gtatx-arrow-spread gtatx-if-website', __dynamic__: { link: gtUrl('event_website') } }, true),
+              button(E.calendarButton, '', 'outline', { _css_classes: 'gtatx-arrow-spread', __dynamic__: { link: gtUrl('event_ical') } }),
             ]),
           ],
         ),

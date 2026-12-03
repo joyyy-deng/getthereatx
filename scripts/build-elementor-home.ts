@@ -21,8 +21,7 @@
 
 import { load } from './content';
 import {
-  FULL_WIDTH, IMAGES, PAGES, widget, band, box, box_, c, dir, gap, heading, hide, image, justify, align, lines, pad, pic, rs, sectionTitle, selfW, ty, together, mascotCard, usedImages, wd, writeTemplate, cta,
-  type Settings, type TogetherCopy,
+  FULL_WIDTH, IMAGES, widget, band, box, box_, c, dir, gap, heading, hide, justify, align, lines, pad, sectionTitle, selfW, ty, together, mascotCard, usedImages, wd, writeTemplate, type Settings, type TogetherCopy,
 } from './elementor-kit';
 
 interface HomeCopy {
@@ -37,49 +36,34 @@ const home = pages.home;
 // ---------- 1. Masthead (Home.tsx: first <section>) ----------
 // Desktop: headline + trip card on the left, the 451px picture on the right, bottoms
 // aligned. Phones and tablets: headline beside a small picture, the trip card under them.
-// The From / To form belongs to the trip planner tool (plugin), so the card is its
-// heading plus a button to the Plan Your Trip page.
+// The picture is the plugin's [gtatx_hero_art] (sky, skyline, sun, road and bus in layers, so the bus
+// bumps along, the lane lines rush and the skyline drifts, as on the prototype). The trip card is the
+// plugin's [gtatx_trip_form]: the prototype's real From / To fields and round button; staff can change
+// its title and button words in the shortcode.
+const attr = (v: string) => v.replace(/"/g, '&quot;');
 const illustration = (settings: Settings) =>
-  box_(
-    {
-      background_background: 'classic',
-      background_image: image('/images/home/hero-sky.webp', ''),
-      background_size: 'cover',
-      background_position: 'bottom center',
-      ...settings,
-    },
-    [pic('art-hero-sloth-bus.png', home.hero.illustrationAlt, { w: '100%' })],
-  );
+  box_(settings, [widget('shortcode', { shortcode: `[gtatx_hero_art alt="${attr(home.hero.illustrationAlt)}"]` })]);
 
 // Shorter than Figma so "New to this?" shows on the first screen (Home.tsx, Joy 2026-11-17).
 const masthead = band(
   {
     ...pad(box(40, 48), box(24, 48), box(24, 24)),
+    // The trip card's phone / desktop layout follows this full-width band (plugin css/motion.css).
+    css_classes: 'gtatx-cq',
     border_border: 'solid',
     border_width: box(0, 0, 1, 0),
     border_color: c('color-ink'),
   },
   [
     box_({ ...dir('row', 'column', 'column'), ...gap(40, 24, 24), ...align('flex-end', 'stretch', 'stretch') }, [
-      box_({ ...wd('60%', '100%', '100%'), ...gap(16, 20, 20) }, [
-        box_({ ...dir('row'), ...gap(4), ...align('flex-start'), ...justify('space-between') }, [
-          heading(home.hero.title.join(' '), 'h1', c('color-ink'), ty(80, 45, '600', { lh: 1.05, ls: -0.01 }), selfW('400px', '59%', '59%')),
+      box_({ ...wd('60%', '100%', '100%'), ...gap(32) }, [
+        box_({ ...dir('row'), ...gap(4), ...align('flex-start', 'flex-end', 'flex-end'), ...justify('space-between') }, [
+          // "Austin," then "your way." on its own line, on every screen (Home.tsx).
+          heading(home.hero.title.join(' ').split(/(?<=,)\s+/).join('<br>'), 'h1', c('color-ink'), ty(80, 45, '600', { lh: 0.9, ls: -0.01 }), { ...selfW('400px', '59%', '59%'), _css_classes: 'gtatx-nowrap' }),
           // Phones and tablets: 138px picture beside the headline.
           illustration({ ...wd('138px', '138px', '40%'), ...hide('desktop') }),
         ]),
-        box_(
-          {
-            ...gap(20, 14, 14),
-            ...pad(box(20, 20, 32, 20), box(16), box(16)),
-            background_background: 'classic',
-            background_color: c('color-sky'),
-            ...rs('border_radius', { unit: 'px', top: '0', right: '37', bottom: '0', left: '0', isLinked: false }, { unit: 'px', top: '0', right: '30', bottom: '0', left: '0', isLinked: false }),
-          },
-          [
-            heading(home.hero.planTitle, 'h2', c('color-ink'), ty(57, 32, '600', { lh: [1.05, 1.15], ls: -0.01 })),
-            cta(home.hero.button, PAGES.plan, c('color-navy'), '#ffffff', 'white'),
-          ],
-        ),
+        widget('shortcode', { shortcode: `[gtatx_trip_form title="${attr(home.hero.planTitle)}" button="${attr(home.hero.button)}"]` }),
       ]),
       // Desktop: the 451px picture (38% of the 1184 column) on the right.
       illustration({ ...wd('38%', '100%', '100%'), ...hide('tablet', 'mobile') }),
@@ -95,7 +79,7 @@ const masthead = band(
 const accordion = widget('shortcode', { shortcode: '[gtatx_new_to_this]' });
 
 const seeAll = (extra: Settings) =>
-  mascotCard({ title: home.guides.seeAll.title, to: home.guides.seeAll.to, tone: 'leaf', art: 'art-guides-kangaroo.png', layout: 'stacked', extra });
+  mascotCard({ title: home.guides.seeAll.title, to: home.guides.seeAll.to, tone: 'leaf', art: 'art-guides-kangaroo.png', layout: 'stacked', hover: 'fan', extra });
 
 // Desktop: the left column is as tall as the accordion, title at the top and the card at the bottom,
 // so opening a row moves the card down with it (Joy, 2026-12-01).
@@ -125,7 +109,7 @@ const discover = band(
     sectionTitle(home.discover.title, c('color-ink')),
     box_({ ...dir('row', 'column', 'column'), ...gap(40, 24, 24), ...align('stretch') }, [
       box_({ ...wd('59%', '100%', '100%'), ...gap(32, 24, 24) }, [happening]),
-      mascotCard({ title: home.discover.explore.title, to: home.discover.explore.to, tone: 'sky', art: 'art-austin-dog.png', layout: 'side', extra: wd('41%', '100%', '100%') }),
+      mascotCard({ title: home.discover.explore.title, to: home.discover.explore.to, tone: 'sky', art: 'art-austin-dog.png', layout: 'side', hover: 'scoot', extra: wd('41%', '100%', '100%') }),
     ]),
   ],
 );

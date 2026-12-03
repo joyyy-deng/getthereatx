@@ -10,6 +10,7 @@ import { applyTheme } from '../lib/theme';
 import { PlanTrip } from '../pages/PlanTrip';
 import { QuizTool } from '../pages/Quiz';
 import { Resources } from '../pages/Resources';
+import { TripFormTool } from './TripFormTool';
 
 // WordPress entry (gtatx-tools plugin). Each shortcode prints
 // <div class="gtatx-app" data-gtatx-mount="plan|resources|quiz">; this mounts the
@@ -48,10 +49,12 @@ setPageUrls({ ...DEFAULT_PAGES, ...config.pages });
 if (config.directory) setWpDirectory(config.directory);
 if (config.featured?.quiz) setWpQuizPicks(config.featured.quiz);
 
-const TOOLS: Record<string, () => ReactNode> = {
+const TOOLS: Record<string, (el: HTMLElement) => ReactNode> = {
   plan: () => <PlanTrip />,
   resources: () => <Resources />,
   quiz: () => <QuizTool />,
+  // Home's "Plan a trip" card ([gtatx_trip_form], includes/motion.php).
+  tripform: (el) => <TripFormTool title={el.dataset.title} button={el.dataset.button} />,
 };
 
 /**
@@ -85,7 +88,7 @@ document.querySelectorAll<HTMLElement>('[data-gtatx-mount]').forEach((el) => {
   // (?from=…&to=…), so the WordPress page URL keeps its own path.
   createRoot(el).render(
     <StrictMode>
-      <BrowserRouter>{tool()}</BrowserRouter>
+      <BrowserRouter>{tool(el)}</BrowserRouter>
     </StrictMode>,
   );
 });

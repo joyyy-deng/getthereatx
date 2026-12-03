@@ -4,7 +4,7 @@
  "type": "section",
  "content": [
   {
-   "id": "b880ebd",
+   "id": "fc70f37",
    "elType": "container",
    "isInner": true,
    "settings": {
@@ -28,7 +28,7 @@
    },
    "elements": [
     {
-     "id": "855524c",
+     "id": "7dca2b9",
      "elType": "widget",
      "widgetType": "text-editor",
      "settings": {

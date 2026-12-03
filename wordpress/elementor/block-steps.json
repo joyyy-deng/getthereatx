@@ -4,7 +4,7 @@
  "type": "section",
  "content": [
   {
-   "id": "f85af62",
+   "id": "9214b23",
    "elType": "container",
    "isInner": true,
    "settings": {
@@ -28,28 +28,28 @@
    },
    "elements": [
     {
-     "id": "0628de9",
+     "id": "0252c66",
      "elType": "widget",
      "widgetType": "gtatx-steps",
      "settings": {
       "steps": [
        {
-        "_id": "f63cedf",
+        "_id": "a428f69",
         "title": "Find a station",
         "text": "Open the map or app to see nearby bikes and open docks."
        },
        {
-        "_id": "a4f9676",
+        "_id": "8c1710e",
         "title": "Unlock a bike",
         "text": "Scan the code or enter your account details at the dock."
        },
        {
-        "_id": "21f753c",
+        "_id": "0530581",
         "title": "Ride to your stop",
         "text": "Use bike lanes and trails when you can, and follow traffic signals."
        },
        {
-        "_id": "dc660cd",
+        "_id": "4652517",
         "title": "Return it",
         "text": "Dock the bike at any open station and check that it locked."
        }

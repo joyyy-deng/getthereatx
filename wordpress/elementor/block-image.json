@@ -4,7 +4,7 @@
  "type": "section",
  "content": [
   {
-   "id": "439c4c9",
+   "id": "4dad8cc",
    "elType": "container",
    "isInner": true,
    "settings": {
@@ -28,7 +28,7 @@
    },
    "elements": [
     {
-     "id": "0f48ed5",
+     "id": "6fc894c",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -68,7 +68,7 @@
      },
      "elements": [
       {
-       "id": "924107b",
+       "id": "ce17a7c",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -88,7 +88,7 @@
        },
        "elements": [
         {
-         "id": "dbb8710",
+         "id": "6fdc8d5",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
@@ -108,7 +108,7 @@
        ]
       },
       {
-       "id": "5d299e8",
+       "id": "81acd71",
        "elType": "widget",
        "widgetType": "text-editor",
        "settings": {

@@ -7,7 +7,7 @@
  },
  "content": [
   {
-   "id": "a37c42e",
+   "id": "d1c92c8",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -28,8 +28,9 @@
      "nofollow": ""
     },
     "__dynamic__": {
-     "link": "[elementor-tag id=\"b81589b\" name=\"post-url\" settings=\"%7B%7D\"]"
+     "link": "[elementor-tag id=\"5b540a8\" name=\"post-url\" settings=\"%7B%7D\"]"
     },
+    "css_classes": "gtatx-zoom",
     "background_background": "classic",
     "background_color": "#f0f4f8",
     "flex_gap": {
@@ -46,7 +47,7 @@
    },
    "elements": [
     {
-     "id": "dfbfd70",
+     "id": "593f8b6",
      "elType": "widget",
      "widgetType": "theme-post-featured-image",
      "settings": {
@@ -71,7 +72,7 @@
      "elements": []
     },
     {
-     "id": "93cbba8",
+     "id": "c737b95",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -96,7 +97,7 @@
      },
      "elements": [
       {
-       "id": "24fed5d",
+       "id": "6517cd1",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {
@@ -128,13 +129,13 @@
         },
         "typography_text_transform": "uppercase",
         "__dynamic__": {
-         "title": "[elementor-tag id=\"2f0161b\" name=\"post-terms\" settings=\"%7B%22taxonomy%22%3A%22category%22%2C%22separator%22%3A%22%2C%20%22%7D\"]"
+         "title": "[elementor-tag id=\"712c0fc\" name=\"post-terms\" settings=\"%7B%22taxonomy%22%3A%22category%22%2C%22separator%22%3A%22%2C%20%22%7D\"]"
         }
        },
        "elements": []
       },
       {
-       "id": "650aab3",
+       "id": "ed61a59",
        "elType": "widget",
        "widgetType": "theme-post-title",
        "settings": {
@@ -172,7 +173,7 @@
        "elements": []
       },
       {
-       "id": "5e16ef7",
+       "id": "25a3d46",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {

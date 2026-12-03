@@ -8,7 +8,7 @@
  },
  "content": [
   {
-   "id": "4e65f71",
+   "id": "05f1a36",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -80,7 +80,7 @@
    },
    "elements": [
     {
-     "id": "7ca6a99",
+     "id": "610c85b",
      "elType": "widget",
      "widgetType": "shortcode",
      "settings": {

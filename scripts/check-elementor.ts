@@ -17,7 +17,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { CONTENT_DIR, FILES } from './content';
-import { DIRECTORY, LEGAL, SOCIAL, NAV_LINKS } from '../src/components/layout/siteLinks';
+import { DIRECTORY, LEGAL, MAILING_LIST, SOCIAL, NAV_LINKS } from '../src/components/layout/siteLinks';
 import { DEFAULT_IMAGES, IMG_DIR, OUT_DIR } from './elementor-kit';
 
 const BASE = (process.argv.find((a) => a.startsWith('--images='))?.slice(9) ?? DEFAULT_IMAGES).replace(/\/$/, '');
@@ -44,7 +44,7 @@ const collect = (v: unknown) => {
   else if (v && typeof v === 'object') Object.values(v).forEach(collect);
 };
 for (const f of FILES) collect(JSON.parse(readFileSync(join(CONTENT_DIR, `${f}.json`), 'utf8')));
-for (const l of [...DIRECTORY.flat(), ...LEGAL, ...SOCIAL, ...NAV_LINKS]) corpus.add(l.label);
+for (const l of [...DIRECTORY.flat(), ...LEGAL, ...SOCIAL, ...NAV_LINKS, MAILING_LIST]) corpus.add(l.label);
 EXTRA_TEXT.forEach((t) => corpus.add(t));
 const inCorpus = (t: string) => corpus.has(t);
 
@@ -127,7 +127,11 @@ function walk(el: El, path: string, strict: boolean, ids: Set<string>, top: bool
     if (el.widgetType === 'text-editor' && typeof s.editor === 'string') texts.push(s.editor);
     if (el.widgetType === 'button' && typeof s.text === 'string') texts.push(s.text);
     if (el.widgetType === 'nested-accordion' && Array.isArray(s.items)) for (const i of s.items as { item_title?: string }[]) if (i.item_title) texts.push(i.item_title);
-    for (const t of texts) for (const f of fragments(t)) if (!inCorpus(f)) err(where, `text not found in the content files: "${f}"`);
+    for (const t of texts) {
+      // One content string split over lines with <br> (Home's "Austin,<br>your way.") counts as found.
+      if (inCorpus(fragments(t).join(' '))) continue;
+      for (const f of fragments(t)) if (!inCorpus(f)) err(where, `text not found in the content files: "${f}"`);
+    }
   }
 
   for (const [i, child] of (el.elements ?? []).entries()) walk(child, `${path}/${i}`, strict, ids, false);

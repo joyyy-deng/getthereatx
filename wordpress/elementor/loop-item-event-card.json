@@ -7,7 +7,7 @@
  },
  "content": [
   {
-   "id": "fbe90e9",
+   "id": "d906acf",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -28,8 +28,9 @@
      "nofollow": ""
     },
     "__dynamic__": {
-     "link": "[elementor-tag id=\"bc9131c\" name=\"post-url\" settings=\"%7B%7D\"]"
+     "link": "[elementor-tag id=\"b088f73\" name=\"post-url\" settings=\"%7B%7D\"]"
     },
+    "css_classes": "gtatx-zoom",
     "background_background": "classic",
     "background_color": "#f0f4f8",
     "flex_gap": {
@@ -46,7 +47,7 @@
    },
    "elements": [
     {
-     "id": "c49bd5b",
+     "id": "6abcad7",
      "elType": "widget",
      "widgetType": "theme-post-featured-image",
      "settings": {
@@ -71,7 +72,7 @@
      "elements": []
     },
     {
-     "id": "c8f047e",
+     "id": "542f890",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -96,7 +97,7 @@
      },
      "elements": [
       {
-       "id": "4b0ac10",
+       "id": "c58fa1f",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {
@@ -128,13 +129,13 @@
         },
         "typography_text_transform": "uppercase",
         "__dynamic__": {
-         "title": "[elementor-tag id=\"509839b\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_date_short%22%7D\"]"
+         "title": "[elementor-tag id=\"10b64ef\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_date_short%22%7D\"]"
         }
        },
        "elements": []
       },
       {
-       "id": "d97259e",
+       "id": "8e668c9",
        "elType": "widget",
        "widgetType": "theme-post-title",
        "settings": {
@@ -172,7 +173,7 @@
        "elements": []
       },
       {
-       "id": "f4e03f9",
+       "id": "73d968b",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {

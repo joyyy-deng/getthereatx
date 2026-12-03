@@ -4,6 +4,7 @@ import type { Place, Resource } from '../../content/schema';
 import { Arrow } from '../ui/Arrow';
 import { text } from '../../lib/i18n';
 import { PlaceCombobox } from '../plan/PlaceCombobox';
+import { pageHref } from '../../lib/pageLinks';
 
 /** How long the arrow's fly-out and return take before Plan opens (index.css .arrow-exit: 700ms + 150ms delay). */
 const ARROW_EXIT_MS = 850;
@@ -46,7 +47,10 @@ export function HeroTripForm({
     if (from) p.set('from', from.id);
     if (to) p.set('to', to.id);
     const qs = p.toString();
-    const go = () => navigate(qs ? `/plan?${qs}` : '/plan');
+    const planTo = qs ? `/plan?${qs}` : '/plan';
+    // Inside WordPress the Plan page is another page: a plain page load (lib/pageLinks.ts).
+    const wp = pageHref(planTo);
+    const go = () => (wp ? window.location.assign(wp) : navigate(planTo));
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
     setGoing(true);
     window.setTimeout(go, ARROW_EXIT_MS);

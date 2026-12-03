@@ -16,15 +16,15 @@
 // Every size has tablet and phone values; see elementor-kit.ts and scripts/check-elementor.ts.
 
 import { load } from './content';
-import { DIRECTORY, LEGAL, SOCIAL } from '../src/components/layout/siteLinks';
+import { DIRECTORY, LEGAL, MAILING_LIST, SOCIAL } from '../src/components/layout/siteLinks';
 import {
-  FULL_WIDTH, IMAGES, PAGES, align, band, box, box_, c, dir, gap, heading, hide, href, justify, mascotCard, minH, pad, pic, prefixed, px, rs, together, ty, usedImages, wd, widget, writeTemplate,
+  FULL_WIDTH, IMAGES, PAGES, align, band, box, box_, c, cta, dir, gap, heading, hide, href, justify, mascotCard, minH, pad, pic, prefixed, px, rs, together, ty, usedImages, wd, widget, writeTemplate,
   type El, type Settings, type TogetherCopy,
 } from './elementor-kit';
 
 interface CommunityCopy {
   together: { title: string; button: { label: string; to: string }; cardBodies: Record<string, string> };
-  events: { title: string };
+  events: { title: string; linkLabel: string; empty: string };
   explore: { title: string[]; to: string };
 }
 const community = (load('pages') as { community: CommunityCopy }).community;
@@ -48,11 +48,9 @@ const navMenu = widget('nav-menu', {
   color_menu_item: c('color-ink'),
   color_menu_item_hover: c('color-ink'),
   color_menu_item_active: c('color-ink'),
-  pointer: 'background',
-  // Hover: leaf green sweeps up from the bottom (React Nav does the same).
-  animation_background: 'sweep-up',
-  pointer_color_menu_item_hover: c('color-leaf'),
-  pointer_color_menu_item_active: c('color-sky'),
+  // Hover: React Nav's green slant wash; the current page stays leaf (plugin css/motion.css, .gtatx-nav).
+  pointer: 'none',
+  _css_classes: 'gtatx-nav',
   padding_horizontal_menu_item: px(24),
   padding_vertical_menu_item: px(24),
   menu_space_between: px(4),
@@ -119,6 +117,8 @@ const isExternal = (l: SiteLink) => 'href' in l && l.href.startsWith('http') && 
 /** A text link that is 44px tall (tap target) whatever the screen. */
 const textLink = (l: SiteLink, color: string, t: Settings, padY: [number, number]) =>
   heading(l.label, 'p', color, t, {
+    // The underline draws out from the left on hover (React Footer .u-draw, plugin css/motion.css).
+    _css_classes: 'gtatx-udraw',
     link: { url: linkUrl(l), is_external: isExternal(l) ? 'on' : '', nofollow: '', custom_attributes: '' },
     ...rs('_padding', box(padY[0], 0), box(padY[0], 0), box(padY[1], 0)),
   });
@@ -143,7 +143,7 @@ const socialLink = (s: (typeof SOCIAL)[number]) => {
     },
     [
       widget('icon', { selected_icon: icon, view: 'default', primary_color: navy, ...rs('size', px(24)), align: 'left' }),
-      heading(s.label, 'span', navy, ty(14, 12, '600', { lh: ['20px', '16px'], ls: 0.01 })),
+      heading(s.label, 'span', navy, ty(14, 12, '600', { lh: ['20px', '16px'], ls: 0.01 }), { _css_classes: 'gtatx-udraw' }),
     ],
   );
 };
@@ -161,6 +161,15 @@ const footer = box_(
     box_({ ...wd('38.9%', '100%', '100%'), ...gap(12, 24, 24), ...pad(box(40, 64), box(24), box(24)) }, [
       pic('art-logo-footer.png', 'Get There ATX', { w: [330, 248, 248], link: PAGES.home }),
       heading('Keep Austin<br>Moving.', 'p', c('color-ink'), ty(32, 22, '600', { lh: [1.15, '28px'], ls: -0.01 })),
+      // Mailing list (React Footer, Joy 2026-11-19): white with a dark outline, green slant wash on hover.
+      cta(MAILING_LIST.label, MAILING_LIST.href, '#ffffff', c('color-ink'), 'ink', true, {
+        ...gap(12),
+        ...minH(44),
+        border_border: 'solid',
+        border_width: box(2),
+        border_color: c('color-ink'),
+        ...rs('_margin', { unit: 'px', top: '12', right: '0', bottom: '0', left: '0', isLinked: false }, box(0), box(0)),
+      }),
     ]),
     box_(
       {
@@ -185,23 +194,12 @@ const footer = box_(
 );
 
 // ---------- Community (Community.tsx) ----------
-// "Get there together" band, then "Trade a little screen time for outside time." with the
-// upcoming events (a Loop Grid using [WKRM] Event card, Query ID gtatx_upcoming_events), then
-// the green "Explore Austin" card.
+// "Get there together" band, then "Trade a little screen time for outside time." as on the prototype
+// (EventsSection.tsx): tablets and desktop show the featured event (the next one with a picture) with a
+// white RSVP button, then the date list of the next events beside the green "Explore Austin" card whose
+// dog car peeks up on hover. Phones: the date list (with the featured event in it), then the card.
+// Both lists come from The Events Calendar through the plugin ([gtatx_event_featured], [gtatx_event_list]).
 const togetherCopy: TogetherCopy = community.together;
-const eventsGrid = widget('loop-grid', {
-  template_id: '__LOOP_EVENT__',
-  ...rs('columns', '3', '2', '1'),
-  posts_per_page: 6,
-  column_gap: px(24),
-  row_gap: px(24),
-  row_gap_mobile: px(16),
-  post_query_post_type: 'tribe_events',
-  post_query_posts_per_page: 6,
-  post_query_query_id: 'gtatx_upcoming_events',
-  pagination_type: '',
-  ...hide('mobile'),
-});
 const eventsSection = band(
   {
     _element_id: 'events',
@@ -210,10 +208,13 @@ const eventsSection = band(
   },
   [
     heading(community.events.title, 'h2', c('color-ink'), ty(36, 28, '600', { lh: [1.05, 1.15], ls: -0.01 })),
-    // Tablet and desktop: the picture cards. Phones: the date list (plugin [gtatx_event_list], Figma 865:6214).
-    eventsGrid,
-    widget('shortcode', { shortcode: '[gtatx_event_list count="5"]', ...hide('desktop', 'tablet') }),
-    mascotCard({ title: community.explore.title, to: community.explore.to, tone: 'leaf', art: 'art-austin-dog.png', layout: 'side' }),
+    widget('shortcode', { shortcode: `[gtatx_event_featured label="${community.events.linkLabel}"]`, ...hide('mobile') }),
+    box_({ ...dir('row', 'column', 'column'), ...align('flex-start', 'stretch', 'stretch'), ...gap(56, 28, 28) }, [
+      box_({ ...wd('44%', '100%', '100%') }, [
+        widget('shortcode', { shortcode: `[gtatx_event_list count="5" empty="${community.events.empty}"]` }),
+      ]),
+      mascotCard({ title: community.explore.title, to: community.explore.to, tone: 'leaf', art: 'art-drive-dogs.png', layout: 'side', hover: 'peek', extra: wd('52%', '100%', '100%') }),
+    ]),
   ],
 );
 

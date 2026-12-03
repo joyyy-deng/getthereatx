@@ -8,7 +8,7 @@
  },
  "content": [
   {
-   "id": "09da9fc",
+   "id": "d87aba0",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -90,7 +90,7 @@
    },
    "elements": [
     {
-     "id": "9faaf05",
+     "id": "51c37d1",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -165,7 +165,7 @@
      },
      "elements": [
       {
-       "id": "a722cea",
+       "id": "dc6ebd0",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {
@@ -224,7 +224,7 @@
        "elements": []
       },
       {
-       "id": "2a25ff0",
+       "id": "80f60da",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -320,11 +320,11 @@
          "nofollow": "",
          "custom_attributes": ""
         },
-        "custom_css": "@media (min-width: 1025px) { selector { background-color: #ffffff; } }"
+        "css_classes": "gtatx-slant gtatx-white-desktop"
        },
        "elements": [
         {
-         "id": "a2f4f1b",
+         "id": "647710d",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -383,7 +383,7 @@
          "elements": []
         },
         {
-         "id": "fa015f7",
+         "id": "7529f99",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
@@ -425,7 +425,8 @@
            "size": 12,
            "sizes": []
           },
-          "object-fit": "contain"
+          "object-fit": "contain",
+          "_css_classes": "gtatx-arrow-x"
          },
          "elements": []
         }
@@ -434,7 +435,7 @@
      ]
     },
     {
-     "id": "f070312",
+     "id": "c168b4c",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -509,7 +510,7 @@
      },
      "elements": [
       {
-       "id": "581102d",
+       "id": "180e433",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -582,6 +583,7 @@
         "background_color": "#ffffff",
         "overflow": "hidden",
         "html_tag": "a",
+        "css_classes": "gtatx-card-sky",
         "link": {
          "url": "https://parking.utexas.edu/transportation/carpool",
          "is_external": "on",
@@ -591,7 +593,7 @@
        },
        "elements": [
         {
-         "id": "609ba1b",
+         "id": "eabb628",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -689,7 +691,7 @@
          "elements": []
         },
         {
-         "id": "872708f",
+         "id": "17f982e",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -779,7 +781,7 @@
          },
          "elements": [
           {
-           "id": "6dc8d4b",
+           "id": "c60f44f",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -838,7 +840,7 @@
            "elements": []
           },
           {
-           "id": "fae3f64",
+           "id": "a5d63b9",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -901,7 +903,7 @@
        ]
       },
       {
-       "id": "afa58ff",
+       "id": "b19e201",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -974,6 +976,7 @@
         "background_color": "#ffffff",
         "overflow": "hidden",
         "html_tag": "a",
+        "css_classes": "gtatx-card-sky",
         "link": {
          "url": "https://www.capmetro.org/access",
          "is_external": "on",
@@ -983,7 +986,7 @@
        },
        "elements": [
         {
-         "id": "a581d5b",
+         "id": "23d7f4b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1081,7 +1084,7 @@
          "elements": []
         },
         {
-         "id": "b72a8fc",
+         "id": "9f3dda1",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1171,7 +1174,7 @@
          },
          "elements": [
           {
-           "id": "5b7936d",
+           "id": "2543726",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1230,7 +1233,7 @@
            "elements": []
           },
           {
-           "id": "aac94d2",
+           "id": "5b2adb6",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1293,7 +1296,7 @@
        ]
       },
       {
-       "id": "2022537",
+       "id": "2cd2b46",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1366,6 +1369,7 @@
         "background_color": "#ffffff",
         "overflow": "hidden",
         "html_tag": "a",
+        "css_classes": "gtatx-card-sky",
         "link": {
          "url": "/austin-bike-bus-pilot-program/",
          "is_external": "",
@@ -1375,7 +1379,7 @@
        },
        "elements": [
         {
-         "id": "0ccbf46",
+         "id": "b33469c",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1473,7 +1477,7 @@
          "elements": []
         },
         {
-         "id": "9f7e181",
+         "id": "6684f2f",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1563,7 +1567,7 @@
          },
          "elements": [
           {
-           "id": "56204e7",
+           "id": "535c6d1",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1622,7 +1626,7 @@
            "elements": []
           },
           {
-           "id": "936eded",
+           "id": "8c852eb",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1689,7 +1693,7 @@
    ]
   },
   {
-   "id": "1ffa2ee",
+   "id": "54bc83f",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1767,7 +1771,7 @@
    },
    "elements": [
     {
-     "id": "7658d1f",
+     "id": "593fade",
      "elType": "widget",
      "widgetType": "heading",
      "settings": {
@@ -1826,102 +1830,68 @@
      "elements": []
     },
     {
-     "id": "6fb07e5",
+     "id": "4253453",
      "elType": "widget",
-     "widgetType": "loop-grid",
+     "widgetType": "shortcode",
      "settings": {
-      "template_id": "__LOOP_EVENT__",
-      "columns": "3",
-      "columns_tablet": "2",
-      "columns_mobile": "1",
-      "posts_per_page": 6,
-      "column_gap": {
-       "unit": "px",
-       "size": 24,
-       "sizes": []
-      },
-      "row_gap": {
-       "unit": "px",
-       "size": 24,
-       "sizes": []
-      },
-      "row_gap_mobile": {
-       "unit": "px",
-       "size": 16,
-       "sizes": []
-      },
-      "post_query_post_type": "tribe_events",
-      "post_query_posts_per_page": 6,
-      "post_query_query_id": "gtatx_upcoming_events",
-      "pagination_type": "",
+      "shortcode": "[gtatx_event_featured label=\"RSVP\"]",
       "hide_mobile": "hidden-mobile"
      },
      "elements": []
     },
     {
-     "id": "ad704e2",
-     "elType": "widget",
-     "widgetType": "shortcode",
-     "settings": {
-      "shortcode": "[gtatx_event_list count=\"5\"]",
-      "hide_desktop": "hidden-desktop",
-      "hide_tablet": "hidden-tablet"
-     },
-     "elements": []
-    },
-    {
-     "id": "308e2a5",
+     "id": "3c475e0",
      "elType": "container",
      "isInner": true,
      "settings": {
       "content_width": "full",
       "flex_direction": "row",
-      "flex_direction_tablet": "row",
-      "flex_direction_mobile": "row",
+      "flex_direction_tablet": "column",
+      "flex_direction_mobile": "column",
       "padding": {
        "unit": "px",
-       "top": "36",
-       "right": "36",
-       "bottom": "36",
-       "left": "36",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
        "isLinked": true
       },
       "padding_tablet": {
        "unit": "px",
-       "top": "24",
-       "right": "24",
-       "bottom": "24",
-       "left": "24",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
        "isLinked": true
       },
       "padding_mobile": {
        "unit": "px",
-       "top": "24",
-       "right": "24",
-       "bottom": "24",
-       "left": "24",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
        "isLinked": true
       },
       "flex_gap": {
-       "column": "16",
-       "row": "16",
+       "column": "56",
+       "row": "56",
        "isLinked": true,
        "unit": "px",
-       "size": 16
+       "size": 56
       },
       "flex_gap_tablet": {
-       "column": "16",
-       "row": "16",
+       "column": "28",
+       "row": "28",
        "isLinked": true,
        "unit": "px",
-       "size": 16
+       "size": 28
       },
       "flex_gap_mobile": {
-       "column": "16",
-       "row": "16",
+       "column": "28",
+       "row": "28",
        "isLinked": true,
        "unit": "px",
-       "size": 16
+       "size": 28
       },
       "width": {
        "unit": "%",
@@ -1939,38 +1909,13 @@
        "sizes": []
       },
       "flex_wrap": "nowrap",
-      "flex_justify_content": "space-between",
-      "flex_justify_content_tablet": "space-between",
-      "flex_justify_content_mobile": "space-between",
-      "min_height": {
-       "unit": "px",
-       "size": 303,
-       "sizes": []
-      },
-      "min_height_tablet": {
-       "unit": "px",
-       "size": 0,
-       "sizes": []
-      },
-      "min_height_mobile": {
-       "unit": "px",
-       "size": 0,
-       "sizes": []
-      },
-      "overflow": "hidden",
-      "background_background": "classic",
-      "background_color": "#74ab60",
-      "html_tag": "a",
-      "link": {
-       "url": "/resources/?type=HappeninginAustin#directory",
-       "is_external": "",
-       "nofollow": "",
-       "custom_attributes": ""
-      }
+      "flex_align_items": "flex-start",
+      "flex_align_items_tablet": "stretch",
+      "flex_align_items_mobile": "stretch"
      },
      "elements": [
       {
-       "id": "c6468aa",
+       "id": "f913b80",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2003,6 +1948,89 @@
          "isLinked": true
         },
         "flex_gap": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_tablet": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "flex_gap_mobile": {
+         "column": "0",
+         "row": "0",
+         "isLinked": true,
+         "unit": "px",
+         "size": 0
+        },
+        "width": {
+         "unit": "%",
+         "size": 44,
+         "sizes": []
+        },
+        "width_tablet": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "width_mobile": {
+         "unit": "%",
+         "size": 100,
+         "sizes": []
+        },
+        "flex_wrap": "nowrap"
+       },
+       "elements": [
+        {
+         "id": "147c77f",
+         "elType": "widget",
+         "widgetType": "shortcode",
+         "settings": {
+          "shortcode": "[gtatx_event_list count=\"5\" empty=\"No upcoming events right now.\"]"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "55c882f",
+       "elType": "container",
+       "isInner": true,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "row",
+        "flex_direction_tablet": "row",
+        "flex_direction_mobile": "row",
+        "padding": {
+         "unit": "px",
+         "top": "36",
+         "right": "36",
+         "bottom": "36",
+         "left": "36",
+         "isLinked": true
+        },
+        "padding_tablet": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "padding_mobile": {
+         "unit": "px",
+         "top": "24",
+         "right": "24",
+         "bottom": "24",
+         "left": "24",
+         "isLinked": true
+        },
+        "flex_gap": {
          "column": "16",
          "row": "16",
          "isLinked": true,
@@ -2025,91 +2053,383 @@
         },
         "width": {
          "unit": "%",
-         "size": 100,
+         "size": 52,
          "sizes": []
         },
         "width_tablet": {
          "unit": "%",
-         "size": 60,
+         "size": 100,
          "sizes": []
         },
         "width_mobile": {
          "unit": "%",
-         "size": 60,
+         "size": 100,
          "sizes": []
         },
         "flex_wrap": "nowrap",
         "flex_justify_content": "space-between",
         "flex_justify_content_tablet": "space-between",
-        "flex_justify_content_mobile": "space-between"
+        "flex_justify_content_mobile": "space-between",
+        "min_height": {
+         "unit": "px",
+         "size": 303,
+         "sizes": []
+        },
+        "min_height_tablet": {
+         "unit": "px",
+         "size": 0,
+         "sizes": []
+        },
+        "min_height_mobile": {
+         "unit": "px",
+         "size": 0,
+         "sizes": []
+        },
+        "overflow": "hidden",
+        "background_background": "classic",
+        "background_color": "#74ab60",
+        "html_tag": "a",
+        "link": {
+         "url": "/resources/?type=HappeninginAustin#directory",
+         "is_external": "",
+         "nofollow": "",
+         "custom_attributes": ""
+        },
+        "css_classes": "gtatx-peek"
        },
        "elements": [
         {
-         "id": "81fd562",
-         "elType": "widget",
-         "widgetType": "heading",
+         "id": "58a1cad",
+         "elType": "container",
+         "isInner": true,
          "settings": {
-          "title": "Explore<br>Austin",
-          "header_size": "h3",
-          "title_color": "#17324d",
-          "typography_typography": "custom",
-          "typography_font_family": "ff-real-text-pro",
-          "typography_font_weight": "600",
-          "typography_font_size": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_direction_tablet": "column",
+          "flex_direction_mobile": "column",
+          "padding": {
            "unit": "px",
-           "size": 45,
-           "sizes": []
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
           },
-          "typography_font_size_tablet": {
+          "padding_tablet": {
            "unit": "px",
-           "size": 34,
-           "sizes": []
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
           },
-          "typography_font_size_mobile": {
+          "padding_mobile": {
            "unit": "px",
-           "size": 28,
-           "sizes": []
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
           },
-          "typography_line_height": {
-           "unit": "em",
-           "size": 1.05,
-           "sizes": []
-          },
-          "typography_line_height_tablet": {
-           "unit": "em",
-           "size": 1.15,
-           "sizes": []
-          },
-          "typography_line_height_mobile": {
-           "unit": "em",
-           "size": 1.15,
-           "sizes": []
-          },
-          "typography_letter_spacing": {
+          "flex_gap": {
+           "column": "16",
+           "row": "16",
+           "isLinked": true,
            "unit": "px",
-           "size": -0.45,
+           "size": 16
+          },
+          "flex_gap_tablet": {
+           "column": "16",
+           "row": "16",
+           "isLinked": true,
+           "unit": "px",
+           "size": 16
+          },
+          "flex_gap_mobile": {
+           "column": "16",
+           "row": "16",
+           "isLinked": true,
+           "unit": "px",
+           "size": 16
+          },
+          "width": {
+           "unit": "%",
+           "size": 100,
            "sizes": []
           },
-          "typography_letter_spacing_tablet": {
-           "unit": "px",
-           "size": -0.34,
+          "width_tablet": {
+           "unit": "%",
+           "size": 60,
            "sizes": []
           },
-          "typography_letter_spacing_mobile": {
-           "unit": "px",
-           "size": -0.28,
+          "width_mobile": {
+           "unit": "%",
+           "size": 60,
            "sizes": []
-          }
+          },
+          "flex_wrap": "nowrap",
+          "flex_justify_content": "space-between",
+          "flex_justify_content_tablet": "space-between",
+          "flex_justify_content_mobile": "space-between"
          },
-         "elements": []
+         "elements": [
+          {
+           "id": "0da1f71",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Explore<br>Austin",
+            "header_size": "h3",
+            "title_color": "#17324d",
+            "typography_typography": "custom",
+            "typography_font_family": "ff-real-text-pro",
+            "typography_font_weight": "600",
+            "typography_font_size": {
+             "unit": "px",
+             "size": 45,
+             "sizes": []
+            },
+            "typography_font_size_tablet": {
+             "unit": "px",
+             "size": 34,
+             "sizes": []
+            },
+            "typography_font_size_mobile": {
+             "unit": "px",
+             "size": 28,
+             "sizes": []
+            },
+            "typography_line_height": {
+             "unit": "em",
+             "size": 1.05,
+             "sizes": []
+            },
+            "typography_line_height_tablet": {
+             "unit": "em",
+             "size": 1.15,
+             "sizes": []
+            },
+            "typography_line_height_mobile": {
+             "unit": "em",
+             "size": 1.15,
+             "sizes": []
+            },
+            "typography_letter_spacing": {
+             "unit": "px",
+             "size": -0.45,
+             "sizes": []
+            },
+            "typography_letter_spacing_tablet": {
+             "unit": "px",
+             "size": -0.34,
+             "sizes": []
+            },
+            "typography_letter_spacing_mobile": {
+             "unit": "px",
+             "size": -0.28,
+             "sizes": []
+            }
+           },
+           "elements": []
+          },
+          {
+           "id": "53e4a08",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-arrow-navy.png",
+             "id": "",
+             "alt": "",
+             "source": "library"
+            },
+            "image_size": "full",
+            "align": "left",
+            "width": {
+             "unit": "px",
+             "size": 40,
+             "sizes": []
+            },
+            "width_tablet": {
+             "unit": "px",
+             "size": 40,
+             "sizes": []
+            },
+            "width_mobile": {
+             "unit": "px",
+             "size": 24,
+             "sizes": []
+            },
+            "height": {
+             "unit": "px",
+             "size": 40,
+             "sizes": []
+            },
+            "height_tablet": {
+             "unit": "px",
+             "size": 40,
+             "sizes": []
+            },
+            "height_mobile": {
+             "unit": "px",
+             "size": 24,
+             "sizes": []
+            },
+            "object-fit": "contain",
+            "_css_classes": "gtatx-arrow-x"
+           },
+           "elements": []
+          }
+         ]
         },
         {
-         "id": "e59b240",
+         "id": "f26316c",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_direction_tablet": "column",
+          "flex_direction_mobile": "column",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "padding_tablet": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "flex_gap": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_gap_tablet": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "flex_gap_mobile": {
+           "column": "0",
+           "row": "0",
+           "isLinked": true,
+           "unit": "px",
+           "size": 0
+          },
+          "width": {
+           "unit": "%",
+           "size": 25,
+           "sizes": []
+          },
+          "width_tablet": {
+           "unit": "%",
+           "size": 40,
+           "sizes": []
+          },
+          "width_mobile": {
+           "unit": "%",
+           "size": 40,
+           "sizes": []
+          },
+          "flex_wrap": "nowrap",
+          "flex_align_items": "flex-end",
+          "flex_align_items_tablet": "center",
+          "flex_align_items_mobile": "center",
+          "flex_justify_content": "flex-end",
+          "flex_justify_content_tablet": "flex-end",
+          "flex_justify_content_mobile": "flex-end",
+          "hide_desktop": "hidden-desktop"
+         },
+         "elements": [
+          {
+           "id": "a8bf785",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-drive-dogs.png",
+             "id": "",
+             "alt": "",
+             "source": "library"
+            },
+            "image_size": "full",
+            "align": "right",
+            "align_tablet": "right",
+            "align_mobile": "right",
+            "width": {
+             "unit": "px",
+             "size": 130,
+             "sizes": []
+            },
+            "width_tablet": {
+             "unit": "px",
+             "size": 130,
+             "sizes": []
+            },
+            "width_mobile": {
+             "unit": "px",
+             "size": 130,
+             "sizes": []
+            },
+            "object-fit": "contain",
+            "hide_desktop": "hidden-desktop",
+            "_css_classes": "gtatx-peek-art",
+            "_margin": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "_margin_tablet": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "-24",
+             "left": "0",
+             "isLinked": false
+            },
+            "_margin_mobile": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "-24",
+             "left": "0",
+             "isLinked": false
+            }
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "b5804e6",
          "elType": "widget",
          "widgetType": "image",
          "settings": {
           "image": {
-           "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-arrow-navy.png",
+           "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-drive-dogs.png",
            "id": "",
            "alt": "",
            "source": "library"
@@ -2118,202 +2438,40 @@
           "align": "left",
           "width": {
            "unit": "px",
-           "size": 40,
+           "size": 300,
            "sizes": []
           },
           "width_tablet": {
            "unit": "px",
-           "size": 40,
+           "size": 300,
            "sizes": []
           },
           "width_mobile": {
            "unit": "px",
-           "size": 24,
-           "sizes": []
-          },
-          "height": {
-           "unit": "px",
-           "size": 40,
-           "sizes": []
-          },
-          "height_tablet": {
-           "unit": "px",
-           "size": 40,
-           "sizes": []
-          },
-          "height_mobile": {
-           "unit": "px",
-           "size": 24,
-           "sizes": []
-          },
-          "object-fit": "contain"
-         },
-         "elements": []
-        }
-       ]
-      },
-      {
-       "id": "5d53486",
-       "elType": "container",
-       "isInner": true,
-       "settings": {
-        "content_width": "full",
-        "flex_direction": "column",
-        "flex_direction_tablet": "column",
-        "flex_direction_mobile": "column",
-        "padding": {
-         "unit": "px",
-         "top": "0",
-         "right": "0",
-         "bottom": "0",
-         "left": "0",
-         "isLinked": true
-        },
-        "padding_tablet": {
-         "unit": "px",
-         "top": "0",
-         "right": "0",
-         "bottom": "0",
-         "left": "0",
-         "isLinked": true
-        },
-        "padding_mobile": {
-         "unit": "px",
-         "top": "0",
-         "right": "0",
-         "bottom": "0",
-         "left": "0",
-         "isLinked": true
-        },
-        "flex_gap": {
-         "column": "0",
-         "row": "0",
-         "isLinked": true,
-         "unit": "px",
-         "size": 0
-        },
-        "flex_gap_tablet": {
-         "column": "0",
-         "row": "0",
-         "isLinked": true,
-         "unit": "px",
-         "size": 0
-        },
-        "flex_gap_mobile": {
-         "column": "0",
-         "row": "0",
-         "isLinked": true,
-         "unit": "px",
-         "size": 0
-        },
-        "width": {
-         "unit": "%",
-         "size": 25,
-         "sizes": []
-        },
-        "width_tablet": {
-         "unit": "%",
-         "size": 40,
-         "sizes": []
-        },
-        "width_mobile": {
-         "unit": "%",
-         "size": 40,
-         "sizes": []
-        },
-        "flex_wrap": "nowrap",
-        "flex_align_items": "flex-end",
-        "flex_align_items_tablet": "center",
-        "flex_align_items_mobile": "center",
-        "flex_justify_content": "flex-end",
-        "flex_justify_content_tablet": "center",
-        "flex_justify_content_mobile": "center",
-        "hide_desktop": "hidden-desktop"
-       },
-       "elements": [
-        {
-         "id": "123bcc9",
-         "elType": "widget",
-         "widgetType": "image",
-         "settings": {
-          "image": {
-           "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-austin-dog.png",
-           "id": "",
-           "alt": "",
-           "source": "library"
-          },
-          "image_size": "full",
-          "align": "center",
-          "align_tablet": "center",
-          "align_mobile": "center",
-          "width": {
-           "unit": "px",
-           "size": 120,
-           "sizes": []
-          },
-          "width_tablet": {
-           "unit": "px",
-           "size": 120,
-           "sizes": []
-          },
-          "width_mobile": {
-           "unit": "px",
-           "size": 120,
+           "size": 300,
            "sizes": []
           },
           "object-fit": "contain",
-          "hide_desktop": "hidden-desktop"
+          "_position": "absolute",
+          "_offset_orientation_h": "end",
+          "_offset_x_end": {
+           "unit": "px",
+           "size": 36,
+           "sizes": []
+          },
+          "_offset_orientation_v": "end",
+          "_offset_y_end": {
+           "unit": "px",
+           "size": 0,
+           "sizes": []
+          },
+          "hide_tablet": "hidden-tablet",
+          "hide_mobile": "hidden-mobile",
+          "_css_classes": "gtatx-peek-art"
          },
          "elements": []
         }
        ]
-      },
-      {
-       "id": "d29e13b",
-       "elType": "widget",
-       "widgetType": "image",
-       "settings": {
-        "image": {
-         "url": "https://raw.githubusercontent.com/joyyy-deng/getthereatx/main/wordpress/elementor/images/art-austin-dog.png",
-         "id": "",
-         "alt": "",
-         "source": "library"
-        },
-        "image_size": "full",
-        "align": "left",
-        "width": {
-         "unit": "px",
-         "size": 310,
-         "sizes": []
-        },
-        "width_tablet": {
-         "unit": "px",
-         "size": 310,
-         "sizes": []
-        },
-        "width_mobile": {
-         "unit": "px",
-         "size": 310,
-         "sizes": []
-        },
-        "object-fit": "contain",
-        "_position": "absolute",
-        "_offset_orientation_h": "end",
-        "_offset_x_end": {
-         "unit": "px",
-         "size": -80,
-         "sizes": []
-        },
-        "_offset_orientation_v": "end",
-        "_offset_y_end": {
-         "unit": "px",
-         "size": 36,
-         "sizes": []
-        },
-        "hide_tablet": "hidden-tablet",
-        "hide_mobile": "hidden-mobile"
-       },
-       "elements": []
       }
      ]
     }

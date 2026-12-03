@@ -862,3 +862,81 @@ table.gtatx-table {
 		gap: 25px;
 	}
 }
+
+/* ---------- Motion (prototype Motion Lab, Joy 2026-11-19), the same as css/motion.css ---------- */
+
+/* Joy's Semibold arrow (prototype Arrow.tsx), drawn twice: on hover the first flies out to the top
+   right and the copy comes in from the bottom left ("Exit and return"). */
+.gtatx-arrow .elementor-button-content-wrapper::after,
+.gtatx-arrow .elementor-heading-title::after {
+	--gtatx-arrow-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 179.89 179.89' fill='none'%3E%3Cg stroke='%23111111' stroke-width='30.03' stroke-linecap='square' stroke-miterlimit='7.2'%3E%3Cline x1='21.23' y1='158.66' x2='153.86' y2='26.03'/%3E%3Cpolyline points='37.02 15.01 164.88 15.01 164.88 142.87'/%3E%3C/g%3E%3C/svg%3E");
+	background: var(--gtatx-arrow-img) 0 0 / 16px 16px no-repeat, var(--gtatx-arrow-img) -20px 20px / 16px 16px no-repeat;
+	transition: background-position 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gtatx-arrow .elementor-button:is(:hover, :focus-visible) .elementor-button-content-wrapper::after,
+a:is(:hover, :focus-visible) .gtatx-arrow .elementor-heading-title::after {
+	background-position: 20px -20px, 0 0;
+}
+
+/* Slant wash on the outlined buttons: a leaf square tilted 35deg rides up from the bottom left;
+   the outline turns leaf at once. */
+.gtatx-slant-btn .elementor-button {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+}
+.gtatx-slant-btn .elementor-button::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	z-index: -1;
+	width: 320%;
+	aspect-ratio: 1;
+	pointer-events: none;
+	background: var(--gtatx-leaf, #74ab60);
+	transform: translate(-50%, -50%) rotate(35deg) translateY(78%);
+	transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gtatx-slant-btn .elementor-button:is(:hover, :focus-visible)::before {
+	transform: translate(-50%, -50%) rotate(35deg) translateY(0);
+}
+.gtatx-slant-btn .elementor-button:is(:hover, :focus-visible) {
+	border-color: var(--gtatx-leaf, #74ab60) !important;
+}
+
+/* Back link: the underline draws out from the left. */
+.gtatx-back-link .elementor-button-text {
+	background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+	padding-bottom: 2px;
+	transition: background-size 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gtatx-back-link .elementor-button:is(:hover, :focus-visible) .elementor-button-text {
+	background-size: 100% 1.5px;
+}
+
+/* Related and event cards: the picture zooms a little. */
+.gtatx-zoom .elementor-widget-theme-post-featured-image {
+	overflow: hidden;
+}
+.gtatx-zoom img {
+	transition: transform 150ms ease-out;
+}
+.gtatx-zoom:is(:hover, :focus-visible) img {
+	transform: scale(1.02);
+}
+
+/* A mascot drawn facing right, shown facing left. */
+.gtatx-flip img {
+	transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gtatx-arrow .elementor-button-content-wrapper::after,
+	.gtatx-arrow .elementor-heading-title::after,
+	.gtatx-slant-btn .elementor-button::before,
+	.gtatx-back-link .elementor-button-text,
+	.gtatx-zoom img {
+		transition: none;
+	}
+}

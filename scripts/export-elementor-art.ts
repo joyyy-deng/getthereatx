@@ -5,8 +5,9 @@
 //
 //   art-hero-sloth-bus.png   Home hero picture (hero-sloth-bus.svg; the sky is hero-sky.webp)
 //   art-guides-kangaroo.png  "See all guides" mascot
-//   art-austin-dog.png       "Explore more" / "Explore Austin" mascot (already mirrored, as on the site)
-//   art-arrow-{ink,navy,white}.png   Figma's angled arrow (↗), 16px design size at 6×
+//   art-austin-dog.png       Home "Explore more" mascot (already mirrored, as on the site)
+//   art-drive-dogs.png       Community "Explore Austin" dogs' car (peeks up on hover)
+//   art-arrow-{ink,navy,white}.png   Joy's angled arrow (↗, prototype Arrow.tsx), 16px design size at 6×
 //   art-logo-nav.png         desktop nav logo (188 × 36 crop of logo-2027.png)
 //   art-logo-footer.png      footer / phone-nav logo (330 × 106 crop)
 //
@@ -51,12 +52,15 @@ async function svg(file: string, src: string, scale: number, flip = false) {
 await svg('art-hero-sloth-bus.png', 'images/home/hero-sloth-bus.svg', 2);
 await svg('art-guides-kangaroo.png', 'images/mascots/guides-kangaroo.svg', 2);
 await svg('art-austin-dog.png', 'images/mascots/austin-dog.svg', 2, true);
+// Community "Explore Austin" card: the dogs' car that peeks up on hover (Community.tsx, MascotCard hover="peek").
+await svg('art-drive-dogs.png', 'images/mascots/mode-drive-dogs.svg', 2);
 
-// Angled arrow in the three text colors used on the pages (theme.json: ink, navy, white).
+// Angled arrow in the three text colors used on the pages (theme.json: ink, navy, white): Joy's
+// Semibold arrow, the same drawing as the prototype's Arrow.tsx.
 for (const [name, color] of [['ink', '#111111'], ['navy', '#17324d'], ['white', '#ffffff']] as const) {
   await render(
     `art-arrow-${name}.png`, 16, 16,
-    `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="display:block"><path d="M3 13L13 3M13 11V3H5" stroke="${color}" stroke-width="2" stroke-linecap="square"/></svg>`,
+    `<svg width="16" height="16" viewBox="0 0 179.89 179.89" fill="none" style="display:block"><g stroke="${color}" stroke-width="30.03" stroke-linecap="square" stroke-miterlimit="7.2"><line x1="21.23" y1="158.66" x2="153.86" y2="26.03"/><polyline points="37.02 15.01 164.88 15.01 164.88 142.87"/></g></svg>`,
     6,
   );
 }

@@ -7,7 +7,7 @@
  },
  "content": [
   {
-   "id": "9ccea9f",
+   "id": "01077ef",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -32,7 +32,7 @@
    },
    "elements": [
     {
-     "id": "5d05642",
+     "id": "c22f4ae",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -74,7 +74,7 @@
      },
      "elements": [
       {
-       "id": "923a777",
+       "id": "a69754e",
        "elType": "widget",
        "widgetType": "theme-post-featured-image",
        "settings": {
@@ -101,7 +101,7 @@
      ]
     },
     {
-     "id": "7f957db",
+     "id": "dfef99b",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -145,7 +145,7 @@
      },
      "elements": [
       {
-       "id": "1edd924",
+       "id": "b5d1d5f",
        "elType": "widget",
        "widgetType": "button",
        "settings": {
@@ -199,7 +199,7 @@
        "elements": []
       },
       {
-       "id": "d01f271",
+       "id": "60b8c8b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -230,7 +230,7 @@
        },
        "elements": [
         {
-         "id": "580e6db",
+         "id": "5486b00",
          "elType": "widget",
          "widgetType": "theme-post-title",
          "settings": {
@@ -268,7 +268,7 @@
          "elements": []
         },
         {
-         "id": "ac86244",
+         "id": "9ca5272",
          "elType": "widget",
          "widgetType": "theme-post-excerpt",
          "settings": {
@@ -314,7 +314,7 @@
      ]
     },
     {
-     "id": "3838427",
+     "id": "6002c35",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -362,7 +362,7 @@
      },
      "elements": [
       {
-       "id": "e2c0c89",
+       "id": "5f5319b",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -403,7 +403,7 @@
        },
        "elements": [
         {
-         "id": "cecbf96",
+         "id": "2f68e4b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -428,7 +428,7 @@
          },
          "elements": [
           {
-           "id": "9847016",
+           "id": "ff9c8c0",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -467,7 +467,7 @@
            "elements": []
           },
           {
-           "id": "34f5ad3",
+           "id": "c0116c6",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -497,7 +497,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "editor": "[elementor-tag id=\"55d07d1\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_what_to_bring%22%7D\"]"
+             "editor": "[elementor-tag id=\"b71b6e1\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_what_to_bring%22%7D\"]"
             }
            },
            "elements": []
@@ -505,7 +505,7 @@
          ]
         },
         {
-         "id": "651eaf4",
+         "id": "c6072cf",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -530,7 +530,7 @@
          },
          "elements": [
           {
-           "id": "44e9c8a",
+           "id": "1715b01",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -569,7 +569,7 @@
            "elements": []
           },
           {
-           "id": "db488f7",
+           "id": "4ddb114",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -599,13 +599,13 @@
              "sizes": []
             },
             "__dynamic__": {
-             "editor": "[elementor-tag id=\"2a7533b\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_hosted_by%22%7D\"]"
+             "editor": "[elementor-tag id=\"d50593d\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_hosted_by%22%7D\"]"
             }
            },
            "elements": []
           },
           {
-           "id": "9b7e4ff",
+           "id": "810b19b",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -635,7 +635,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "editor": "[elementor-tag id=\"45bc5f9\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_contact%22%7D\"]"
+             "editor": "[elementor-tag id=\"6a6c7ba\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_contact%22%7D\"]"
             },
             "_css_classes": "gtatx-if-contact"
            },
@@ -644,7 +644,7 @@
          ]
         },
         {
-         "id": "57f134a",
+         "id": "3f5bc56",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -669,7 +669,7 @@
          },
          "elements": [
           {
-           "id": "a404f92",
+           "id": "5631184",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -708,7 +708,7 @@
            "elements": []
           },
           {
-           "id": "4fbeb63",
+           "id": "a5db628",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -738,7 +738,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "editor": "[elementor-tag id=\"9623b8f\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_accessibility%22%7D\"]"
+             "editor": "[elementor-tag id=\"2a28371\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_accessibility%22%7D\"]"
             }
            },
            "elements": []
@@ -746,7 +746,7 @@
          ]
         },
         {
-         "id": "48dac00",
+         "id": "a57e7c0",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -771,7 +771,7 @@
          },
          "elements": [
           {
-           "id": "8105d92",
+           "id": "8f02789",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -810,7 +810,7 @@
            "elements": []
           },
           {
-           "id": "fa49636",
+           "id": "f66839f",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -835,7 +835,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "editor": "[elementor-tag id=\"5ca844e\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_getting_there%22%7D\"]"
+             "editor": "[elementor-tag id=\"e046cd9\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_getting_there%22%7D\"]"
             }
            },
            "elements": []
@@ -845,7 +845,7 @@
        ]
       },
       {
-       "id": "dde2fad",
+       "id": "2f616a7",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -896,7 +896,7 @@
        },
        "elements": [
         {
-         "id": "eca94ad",
+         "id": "8af7415",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -920,7 +920,7 @@
          },
          "elements": [
           {
-           "id": "7d55fbc",
+           "id": "fb3e843",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -955,7 +955,7 @@
            "elements": []
           },
           {
-           "id": "8d77086",
+           "id": "b900aec",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -986,7 +986,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "title": "[elementor-tag id=\"fa82d0b\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_date%22%7D\"]"
+             "title": "[elementor-tag id=\"5c59a53\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_date%22%7D\"]"
             }
            },
            "elements": []
@@ -994,7 +994,7 @@
          ]
         },
         {
-         "id": "9648d39",
+         "id": "86fb311",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1019,7 +1019,7 @@
          },
          "elements": [
           {
-           "id": "758870c",
+           "id": "1f49589",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1054,7 +1054,7 @@
            "elements": []
           },
           {
-           "id": "f821e1a",
+           "id": "dbcbb6f",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1085,7 +1085,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "title": "[elementor-tag id=\"06d5566\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_time%22%7D\"]"
+             "title": "[elementor-tag id=\"70b0407\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_time%22%7D\"]"
             }
            },
            "elements": []
@@ -1093,7 +1093,7 @@
          ]
         },
         {
-         "id": "fd3b258",
+         "id": "24443fb",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1117,7 +1117,7 @@
          },
          "elements": [
           {
-           "id": "783680a",
+           "id": "9236970",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1152,7 +1152,7 @@
            "elements": []
           },
           {
-           "id": "42ba5e4",
+           "id": "f56d952",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1183,13 +1183,13 @@
              "sizes": []
             },
             "__dynamic__": {
-             "title": "[elementor-tag id=\"b1ada39\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_venue%22%7D\"]"
+             "title": "[elementor-tag id=\"b1664c8\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_venue%22%7D\"]"
             }
            },
            "elements": []
           },
           {
-           "id": "86f12b4",
+           "id": "222d377",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1220,7 +1220,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "title": "[elementor-tag id=\"bc95811\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_address%22%7D\"]"
+             "title": "[elementor-tag id=\"15645b6\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_address%22%7D\"]"
             }
            },
            "elements": []
@@ -1228,7 +1228,7 @@
          ]
         },
         {
-         "id": "ce122ac",
+         "id": "6d3ff4c",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1253,7 +1253,7 @@
          },
          "elements": [
           {
-           "id": "3b1c1e7",
+           "id": "9c2734c",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1288,7 +1288,7 @@
            "elements": []
           },
           {
-           "id": "1390abc",
+           "id": "096cfbb",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1319,7 +1319,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "title": "[elementor-tag id=\"6e8556e\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_cost%22%7D\"]"
+             "title": "[elementor-tag id=\"484587c\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_cost%22%7D\"]"
             }
            },
            "elements": []
@@ -1327,7 +1327,7 @@
          ]
         },
         {
-         "id": "a3f6c50",
+         "id": "c3fe822",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1352,7 +1352,7 @@
          },
          "elements": [
           {
-           "id": "74d879f",
+           "id": "9cf5c70",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1387,7 +1387,7 @@
            "elements": []
           },
           {
-           "id": "3559f14",
+           "id": "4b07dd3",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1418,7 +1418,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "title": "[elementor-tag id=\"5899054\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_ages%22%7D\"]"
+             "title": "[elementor-tag id=\"9e8793d\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_ages%22%7D\"]"
             }
            },
            "elements": []
@@ -1426,7 +1426,7 @@
          ]
         },
         {
-         "id": "d930213",
+         "id": "2a8feca",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1451,7 +1451,7 @@
          },
          "elements": [
           {
-           "id": "4c727d6",
+           "id": "578fbab",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1486,7 +1486,7 @@
            "elements": []
           },
           {
-           "id": "6ed033a",
+           "id": "44d4ae6",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1517,7 +1517,7 @@
              "sizes": []
             },
             "__dynamic__": {
-             "title": "[elementor-tag id=\"6d9615e\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_registration%22%7D\"]"
+             "title": "[elementor-tag id=\"b46e5a4\" name=\"gtatx-text\" settings=\"%7B%22field%22%3A%22event_registration%22%7D\"]"
             }
            },
            "elements": []
@@ -1525,7 +1525,7 @@
          ]
         },
         {
-         "id": "a27bdc0",
+         "id": "1938ce4",
          "elType": "widget",
          "widgetType": "divider",
          "settings": {
@@ -1544,7 +1544,7 @@
          "elements": []
         },
         {
-         "id": "009de6b",
+         "id": "4c78cf3",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1568,7 +1568,7 @@
          },
          "elements": [
           {
-           "id": "aa68938",
+           "id": "5c88fee",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -1579,10 +1579,10 @@
              "nofollow": "",
              "custom_attributes": ""
             },
-            "background_color": "#74ab60",
+            "background_color": "#FFFFFF",
             "button_text_color": "#111111",
             "hover_color": "#111111",
-            "button_background_hover_color": "#74ab60",
+            "button_background_hover_color": "#FFFFFF",
             "border_radius": {
              "unit": "px",
              "top": "0",
@@ -1599,6 +1599,16 @@
              "left": "20",
              "isLinked": false
             },
+            "border_border": "solid",
+            "border_width": {
+             "unit": "px",
+             "top": "2",
+             "right": "2",
+             "bottom": "2",
+             "left": "2",
+             "isLinked": true
+            },
+            "border_color": "#111111",
             "typography_typography": "custom",
             "typography_font_family": "ff-real-text-pro",
             "typography_font_weight": "700",
@@ -1617,15 +1627,15 @@
              "size": 16,
              "sizes": []
             },
-            "_css_classes": "gtatx-arrow gtatx-arrow-spread gtatx-if-website",
+            "_css_classes": "gtatx-arrow gtatx-slant-btn gtatx-arrow-spread gtatx-if-website",
             "__dynamic__": {
-             "link": "[elementor-tag id=\"d8b8f2f\" name=\"gtatx-url\" settings=\"%7B%22field%22%3A%22event_website%22%7D\"]"
+             "link": "[elementor-tag id=\"eb5971e\" name=\"gtatx-url\" settings=\"%7B%22field%22%3A%22event_website%22%7D\"]"
             }
            },
            "elements": []
           },
           {
-           "id": "9f65c05",
+           "id": "9c3f98f",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -1684,9 +1694,9 @@
              "size": 16,
              "sizes": []
             },
-            "_css_classes": "gtatx-arrow gtatx-arrow-spread",
+            "_css_classes": "gtatx-arrow gtatx-slant-btn gtatx-arrow-spread",
             "__dynamic__": {
-             "link": "[elementor-tag id=\"13bddb8\" name=\"gtatx-url\" settings=\"%7B%22field%22%3A%22event_ical%22%7D\"]"
+             "link": "[elementor-tag id=\"a1d2701\" name=\"gtatx-url\" settings=\"%7B%22field%22%3A%22event_ical%22%7D\"]"
             }
            },
            "elements": []
@@ -1698,7 +1708,7 @@
      ]
     },
     {
-     "id": "806eebf",
+     "id": "e6756be",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1755,7 +1765,7 @@
      },
      "elements": [
       {
-       "id": "3d82128",
+       "id": "cfe0a7a",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {
@@ -1794,7 +1804,7 @@
        "elements": []
       },
       {
-       "id": "c5e9ed6",
+       "id": "9022cef",
        "elType": "widget",
        "widgetType": "loop-grid",
        "settings": {

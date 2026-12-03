@@ -4,7 +4,7 @@
  "type": "section",
  "content": [
   {
-   "id": "6fd5030",
+   "id": "11e6e5b",
    "elType": "container",
    "isInner": true,
    "settings": {
@@ -28,7 +28,7 @@
    },
    "elements": [
     {
-     "id": "30b4f90",
+     "id": "ed8bcd8",
      "elType": "widget",
      "widgetType": "gtatx-table",
      "settings": {
@@ -39,21 +39,21 @@
       "heading_4": "",
       "rows": [
        {
-        "_id": "dbe4f98",
+        "_id": "131592b",
         "cell_1": "Row label",
         "cell_2": "Detail text",
         "cell_3": "Detail text",
         "cell_4": ""
        },
        {
-        "_id": "6745cfa",
+        "_id": "8def478",
         "cell_1": "Row label",
         "cell_2": "Detail text",
         "cell_3": "Detail text",
         "cell_4": ""
        },
        {
-        "_id": "5f4b440",
+        "_id": "1a789ff",
         "cell_1": "Row label",
         "cell_2": "Detail text",
         "cell_3": "Detail text",

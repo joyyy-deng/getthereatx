@@ -4,7 +4,7 @@
  "type": "section",
  "content": [
   {
-   "id": "2f5c211",
+   "id": "dced4a7",
    "elType": "container",
    "isInner": true,
    "settings": {
@@ -28,7 +28,7 @@
    },
    "elements": [
     {
-     "id": "61b0e3d",
+     "id": "c857aca",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -63,7 +63,7 @@
      },
      "elements": [
       {
-       "id": "ba5ce17",
+       "id": "5e3a711",
        "elType": "widget",
        "widgetType": "button",
        "settings": {
@@ -74,10 +74,10 @@
          "nofollow": "",
          "custom_attributes": ""
         },
-        "background_color": "#74ab60",
+        "background_color": "#FFFFFF",
         "button_text_color": "#111111",
         "hover_color": "#111111",
-        "button_background_hover_color": "#74ab60",
+        "button_background_hover_color": "#FFFFFF",
         "border_radius": {
          "unit": "px",
          "top": "0",
@@ -94,6 +94,16 @@
          "left": "20",
          "isLinked": false
         },
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": "2",
+         "right": "2",
+         "bottom": "2",
+         "left": "2",
+         "isLinked": true
+        },
+        "border_color": "#111111",
         "typography_typography": "custom",
         "typography_font_family": "ff-real-text-pro",
         "typography_font_weight": "700",
@@ -112,7 +122,7 @@
          "size": 16,
          "sizes": []
         },
-        "_css_classes": "gtatx-arrow gtatx-arrow-spread",
+        "_css_classes": "gtatx-arrow gtatx-slant-btn gtatx-arrow-spread",
         "align_mobile": "justify"
        },
        "elements": []

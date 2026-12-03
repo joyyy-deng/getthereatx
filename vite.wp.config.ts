@@ -35,6 +35,11 @@ const TOOL_IMAGES = [
   'icons/arrow-left-right.svg',
   // Resources hero.
   'images/resources/commuter.jpg',
+  // Home picture in layers ([gtatx_hero_art], includes/motion.php).
+  'images/home/hero-sky.webp',
+  'images/home/hero-skyline.svg',
+  'images/home/hero-sun.svg',
+  'images/home/hero-bus.svg',
   // Commute quiz ([gtatx_quiz]): the scene and the six critters.
   'images/quiz/hero-scene.svg',
   'images/quiz/walk.svg',
@@ -57,7 +62,7 @@ function scopeCss(scope: string): PostcssPlugin {
     if (root.test(s)) return scope;
     const lead = /^(html|body|:root)\s+/.exec(s);
     if (lead) return `${scope} ${s.slice(lead[0].length)}`;
-    if (s === '*') return `${scope}, ${scope} *`;
+    if (s === '*') return [scope, `${scope} *`];
     return `${scope} ${s}`;
   };
   return {
@@ -67,7 +72,9 @@ function scopeCss(scope: string): PostcssPlugin {
       for (let p: Node | undefined = rule.parent; p; p = p.parent) {
         if (p.type === 'atrule' && /keyframes$/.test((p as AtRule).name)) return;
       }
-      rule.selectors = [...new Set(rule.selectors.map(scopeSelector).flatMap((s) => s.split(', ')))];
+      // Flatten '*' (which becomes two selectors). Never split on commas: they also sit inside
+      // :is(:hover, :focus-visible), and splitting there broke the tools' hover rules.
+      rule.selectors = [...new Set(rule.selectors.flatMap(scopeSelector))];
       (rule as Rule & { scoped?: boolean }).scoped = true;
     },
   };
