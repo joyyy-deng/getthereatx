@@ -60,7 +60,7 @@ files.
   keyed on CSS classes these templates carry (`gtatx-slant`, `gtatx-arrow-x`, `gtatx-udraw`,
   `gtatx-fan`, `gtatx-scoot`, `gtatx-peek`, `gtatx-card-sky`, `gtatx-nav`, `gtatx-cq`). Don't remove
   those classes in Elementor (Advanced → CSS Classes) or the motion stops.
-- **Menu.** The header's Nav Menu widget shows the menu with slug `gtatx-main` (Appearance
+- **Menu.** The header's Nav Menu widget shows the menu with slug `getthereatx-main` (Appearance
   -> Menus, runbook step 2).
 - **Re-importing** adds a new copy of the template; delete the old one first.
 - **Local testing** (no Pro): `wordpress/.wp-env.json` serves this folder at

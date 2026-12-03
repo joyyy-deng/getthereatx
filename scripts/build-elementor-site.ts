@@ -33,8 +33,9 @@ const community = (load('pages') as { community: CommunityCopy }).community;
 // 72px bar on desktop with the logo (188 wide) and three 16px Demibold tabs, the current page
 // tinted sky. Tablets and phones: 80px bar with a rule under it, the larger logo and a menu
 // button (44px) that opens the menu as a list of big rows. Staff manage the links in
-// Appearance → Menus (the widget shows the menu named below).
-export const MENU_NAME = 'gtatx-main';
+// Appearance → Menus (the widget shows the menu named below: the live site's "GetThereATX Main" menu,
+// whose slug WordPress made getthereatx-main; Dec 2 2026).
+export const MENU_NAME = 'getthereatx-main';
 const navMenu = widget('nav-menu', {
   menu: MENU_NAME,
   layout: 'horizontal',

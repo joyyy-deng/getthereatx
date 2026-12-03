@@ -68,8 +68,10 @@ export function Home() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-10">
           <div className="flex min-w-0 flex-col gap-8 lg:flex-1 lg:gap-8">
             <div className="flex items-end gap-1 lg:items-start">
-              <h1 className="m-0 min-w-0 flex-1 whitespace-nowrap text-fluid font-semibold leading-[0.9] tracking-[-0.01em] text-ink [--d:80] [--m:45] lg:max-w-[400px]">
-                {/* "Austin," then "your way." on its own line, on every screen. */}
+              <h1 className="m-0 min-w-0 flex-1 whitespace-nowrap text-fluid font-semibold leading-[0.9] tracking-[-0.01em] text-ink [--d:80] [--m:45] max-[408px]:text-[11vw] lg:max-w-[400px]">
+                {/* "Austin," then "your way." on its own line, on every screen. Phones narrower than
+                    409px shrink it with the screen so it never runs under the picture (Joy 2026-12-02;
+                    same rule as the WordPress plugin's css/motion.css). */}
                 {copy.hero.title.join(' ').split(/(?<=,)\s+/).map((line, i) => (
                   <Fragment key={i}>
                     {i > 0 && <br />}

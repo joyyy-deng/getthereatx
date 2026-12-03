@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       GetThereATX Tools
  * Description:       The GetThereATX trip planner, resources directory and commute quiz (shortcodes [gtatx_trip_planner], [gtatx_resources] and [gtatx_quiz]), WP admin → Featured Posts, plus the fields and Elementor dynamic tags for blog posts and community events.
- * Version:           0.4.3
+ * Version:           0.4.4
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            WKRM (UT Austin) for Austin Transportation and Public Works
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const GTATX_TOOLS_VERSION = '0.4.3';
+const GTATX_TOOLS_VERSION = '0.4.4';
 const GTATX_TOOLS_FILE    = __FILE__;
 const GTATX_TOOLS_HANDLE  = 'gtatx-tools';
 

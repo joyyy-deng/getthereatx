@@ -285,6 +285,13 @@
 .gtatx-nowrap .elementor-heading-title {
 	white-space: nowrap;
 }
+/* Phones narrower than 393px: shrink the Home headline with the screen so "your way." never runs
+   under the 138px picture beside it (it stays 45px from 409px up). */
+@media (max-width: 767px) {
+	.gtatx-nowrap .elementor-heading-title {
+		font-size: min(45px, 11vw) !important;
+	}
+}
 
 /* ---------- Home trip card ([gtatx_trip_form]) ----------
    The plugin's tools pick phone or desktop layout from their own width. The trip card sits in a column
