@@ -94,7 +94,13 @@ const header = box_(
     box_({ ...dir('row'), ...align('center'), ...justify('space-between'), ...gap(16), ...pad(box(0, 0, 0, 16), box(8, 24), box(8, 24)), ...minH(72, 80, 80) }, [
       pic('art-logo-nav.png', 'Get There ATX', { w: 188, link: PAGES.home, ...hide('tablet', 'mobile') }),
       pic('art-logo-footer.png', 'Get There ATX', { w: [210, 210, 210], link: PAGES.home, ...hide('desktop') }),
-      navMenu,
+      // The links (or the menu button), then the language menu: GTranslate's own [gtranslate] widget,
+      // styled by the plugin (content.php, .gtatx-lang) as a small "English" dropdown on desktop and a
+      // globe before the menu button on tablets and phones (Joy, 2026-12-02).
+      box_({ ...dir('row'), ...align('center'), ...justify('flex-end'), ...gap(8, 4, 4), ...wd('fit-content') }, [
+        navMenu,
+        widget('shortcode', { shortcode: '[gtranslate]', _css_classes: 'gtatx-lang' }),
+      ]),
     ]),
   ],
   false,

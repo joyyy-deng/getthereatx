@@ -82,6 +82,14 @@ describe('quizItems (which posts a result shows)', () => {
   it('puts posts with the person\'s "Who are you?" tag first', () => {
     expect(quizItems(items, { picks: [], tags: ['Biking'], who: 'Students' }).map((i) => i.id)).toEqual(['post:student-bike', 'post:new-bike', 'post:old-bike']);
   });
+  it('brings in posts for the person\'s group even when the style picked others', () => {
+    const more = [...items, post('family-bike', ['Biking', 'Families/youth']), post('family-school', ['Families/youth'])];
+    expect(quizItems(more, { picks: ['post:old-bike'], tags: ['Biking'], who: 'Families/youth' }).map((i) => i.id)).toEqual(['post:family-bike', 'post:family-school', 'post:old-bike']);
+  });
+  it('adds at most one group post that is off the style', () => {
+    const more = [...items, post('family-a', ['Families/youth']), post('family-b', ['Families/youth'])];
+    expect(quizItems(more, { picks: [], tags: ['Biking'], who: 'Families/youth' }).map((i) => i.id)).toEqual(['post:family-a', 'post:new-bike', 'post:student-bike']);
+  });
   it('drops picks that are missing and falls back when none are left', () => {
     expect(quizItems(items, { picks: ['post:deleted'], tags: ['Biking'] })[0]?.id).toBe('post:new-bike');
   });

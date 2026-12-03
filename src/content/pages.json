@@ -33,9 +33,9 @@
         },
         { "id": "post:biking-101", "title": "Bike" },
         {
-          "id": "list:urban-trails",
+          "id": "list:pedestrian-program",
           "title": "Walk",
-          "body": "The Urban Trails Program creates, promotes, and maintains Austin’s urban trails network."
+          "body": "Austin's pedestrian program is focused on expanding our sidewalk network, developing pedestrian crossings, and implementing other programmatic efforts to improve the comfort, safety, and connectivity of our city’s pedestrian network."
         },
         {
           "id": "list:austin-shared-mobility",
@@ -44,10 +44,10 @@
           "linkLabel": "Find scooters & e-bikes"
         },
         {
-          "id": "list:drivetexas",
+          "id": "list:ctxgo",
           "title": "Drive",
-          "body": "Live road closures, construction and traffic conditions across Texas.",
-          "linkLabel": "Check traffic & road conditions"
+          "body": "Get real-time Central Texas traffic updates, automatic commute logging, work zone alerts, multimodal trip planning, carpool matching, transit options, and rewards for eligible commutes.",
+          "linkLabel": "Plan your drive with CTXGO"
         }
       ]
     },

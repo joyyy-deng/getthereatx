@@ -773,3 +773,25 @@ add_action(
 	},
 	5
 );
+
+/*
+ * Header language menu ([WKRM] Header: GTranslate's [gtranslate] widget in a .gtatx-lang box).
+ * Desktop: a small outlined "English" dropdown with a globe after the nav links. Tablets and
+ * phones: just a globe before the menu button; tapping it opens the phone's own language list.
+ * GTranslate's flags are hidden (they don't fit the new header). Joy, 2026-12-02.
+ */
+function gtatx_lang_menu_style() {
+	$globe   = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/%3E%3C/svg%3E\")";
+	$chevron = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E\")";
+	echo '<style id="gtatx-lang">'
+		. '.gtatx-lang a.glink,.gtatx-lang .gt_flag{display:none!important}'
+		. '.gtatx-lang select{-webkit-appearance:none;appearance:none;height:32px;margin:0;padding:0 28px 0 30px;border:1px solid #888;border-radius:0;'
+		. 'background:#fff ' . $globe . ' no-repeat 9px center/15px;background-image:' . $globe . ',' . $chevron . ';background-repeat:no-repeat;background-position:9px center,right 8px center;background-size:15px,13px;'
+		. 'font:inherit;font-size:14px;line-height:20px;color:#111;cursor:pointer}'
+		. '.gtatx-lang select option{color:#111}'
+		. '.gtatx-lang select:focus-visible{outline:2px solid #424a9e;outline-offset:2px}'
+		. '@media (max-width:1024px){.gtatx-lang{order:-1}'
+		. '.gtatx-lang select{width:44px;height:44px;padding:0;border:0;background-color:transparent;background-image:' . $globe . ';background-position:center;background-size:22px;color:transparent;font-size:16px}}'
+		. '</style>';
+}
+add_action( 'wp_head', 'gtatx_lang_menu_style' );

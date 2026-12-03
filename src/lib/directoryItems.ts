@@ -218,21 +218,24 @@ export function newToThisItems(items: DirectoryItem[], picks: HomeGuidePick[], c
 }
 
 /**
- * A commute quiz result's posts (up to `count`): the ones picked for that style (Featured Posts
- * in WordPress, quiz.json here), else the newest posts tagged with any of the style's "Ways of
- * getting around" tags, else the newest How-tos / guides. Then, when the person said who they
- * are (Student, Family…), posts with that "Who are you?" tag move to the front, otherwise in the
- * same order. The first card is the best match.
+ * A commute quiz result's posts (up to `count`). When the person said who they are (Student,
+ * Family, Older adult…), posts with that "Who are you?" tag come first: the ones that also share
+ * one of the style's "Ways of getting around" tags, then at most one more for that group on any
+ * mode. The rest are the style's own posts: the ones picked for it (Featured Posts in WordPress,
+ * quiz.json here), else the newest with the style's tags, else the newest How-tos / guides.
+ * The first card is the best match.
  */
 export function quizItems(
   items: DirectoryItem[],
   { picks, tags, who, count = 3 }: { picks: string[]; tags: string[]; who?: string; count?: number },
 ): DirectoryItem[] {
   const posts = items.filter(isPostItem);
-  let chosen = pickedItems(posts, picks);
-  if (!chosen.length) chosen = posts.filter((i) => i.tags.some((t) => tags.includes(t)));
-  if (!chosen.length) chosen = posts.filter((i) => i.tags.includes(GUIDES_TAG));
-  chosen = chosen.slice(0, count);
-  if (!who) return chosen;
-  return [...chosen.filter((i) => i.tags.includes(who)), ...chosen.filter((i) => !i.tags.includes(who))];
+  const onStyle = (i: DirectoryItem) => i.tags.some((t) => tags.includes(t));
+  let style = pickedItems(posts, picks);
+  if (!style.length) style = posts.filter(onStyle);
+  if (!style.length) style = posts.filter((i) => i.tags.includes(GUIDES_TAG));
+  if (!who) return style.slice(0, count);
+  const forWho = posts.filter((i) => i.tags.includes(who));
+  const group = [...forWho.filter(onStyle), ...forWho.filter((i) => !onStyle(i)).slice(0, 1)];
+  return [...new Set([...group, ...style])].slice(0, count);
 }
